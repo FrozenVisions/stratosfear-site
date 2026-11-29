@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a1020">
+  <title>Stratosfear Records — preview</title>
+  <meta name="description" content="A records-only vinyl shop from Mansfield, UK. An experience, not a website. Prototype preview with example stock only.">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="preload" as="image" href="img/logo.webp" type="image/webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#launch">Skip to launch</a>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+  <div id="nebula" aria-hidden="true"></div>
+  <div id="bloom" aria-hidden="true"></div>
+  <div id="warp" class="warp" hidden aria-hidden="true"></div>
+
+  <button type="button" id="sound-toggle" class="hud-btn sound-btn" aria-pressed="false" title="Ambient sound is off">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+      <path d="M4 10v4h3l5 4V6L7 10H4z" fill="currentColor"/>
+      <path class="waves" d="M14.5 9.5a4 4 0 0 1 0 5M17 8a6.5 6.5 0 0 1 0 8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+    </svg>
+    <span id="sound-label">Ambient off</span>
+  </button>
+
+  <button type="button" id="cargo-toggle" class="hud-btn cargo-btn">
+    Cargo hold <span id="cargo-count" class="count">0</span>
+  </button>
+
+  <main>
+    <section id="gate" class="gate">
+      <p class="badge">Example stock — prototype</p>
+      <picture>
+        <source srcset="img/logo.webp" type="image/webp">
+        <img src="img/logo.png" alt="Stratosfear Records" class="logo-hero" width="512" height="512">
+      </picture>
+      <p class="tagline">Vinyl from the far side of the sky</p>
+      <p class="sub">A records-only shop · Mansfield, UK</p>
+      <button type="button" id="launch" class="btn-launch">Launch</button>
+    </section>
+
+    <section id="cosmos" class="cosmos" hidden>
+      <header class="topbar">
+        <picture>
+          <source srcset="img/logo.webp" type="image/webp">
+          <img src="img/logo.png" alt="Stratosfear Records" class="logo-mark" width="512" height="512">
+        </picture>
+        <p class="badge">Example stock — prototype</p>
+      </header>
+
+      <div class="tools">
+        <label class="search-wrap" for="record-search">
+          <span class="visually-hidden">Search artist or title</span>
+          <input type="search" id="record-search" placeholder="Search artist or title" autocomplete="off" enterkeyhint="search">
+        </label>
+        <button type="button" id="view-toggle" class="hud-btn" aria-pressed="false">Browse as list</button>
+      </div>
+
+      <nav class="constellations" aria-label="Genre constellations">
+        <button type="button" data-genre="all" class="is-active">All skies</button>
+        <span class="star-dot" aria-hidden="true"></span>
+        <button type="button" data-genre="Jazz">Jazz</button>
+        <span class="star-dot" aria-hidden="true"></span>
+        <button type="button" data-genre="Soul">Soul</button>
+        <span class="star-dot" aria-hidden="true"></span>
+        <button type="button" data-genre="Electronic">Electronic</button>
+        <span class="star-dot" aria-hidden="true"></span>
+        <button type="button" data-genre="Rock">Rock</button>
+        <span class="star-dot" aria-hidden="true"></span>
+        <button type="button" data-genre="Prog">Prog / Krautrock</button>
+      </nav>
+      <p class="sky-label" id="sky-label" aria-live="polite">Drifting the whole sky</p>
+
+      <div id="orbit" class="orbit" aria-label="Example records"></div>
+      <p id="no-results" class="no-results" hidden>No records match that search.</p>
+
+      <p class="foot">Stratosfear Records · Prototype preview · Mansfield, UK · Example items, not for sale yet</p>
+    </section>
+  </main>
+
+  <button type="button" id="backdrop" class="backdrop" hidden aria-label="Close panel"></button>
+
+  <aside id="record-panel" class="drawer" hidden role="dialog" aria-modal="true" aria-labelledby="rp-title">
+    <button type="button" class="drawer-close" data-close="record-panel" aria-label="Close">Close</button>
+    <div class="turntable" id="turntable">
+      <div class="tt-platter">
+        <div id="rp-cover" class="rp-cover" aria-hidden="true"></div>
+      </div>
+      <div class="tt-arm" aria-hidden="true"></div>
+    </div>
+    <p class="badge">Example stock — prototype</p>
+    <p id="rp-artist" class="rp-artist"></p>
+    <h2 id="rp-title" class="rp-title"></h2>
+    <p id="rp-meta" class="rp-meta"></p>
+    <p id="rp-grade" class="rp-grade"></p>
+    <p id="rp-price" class="rp-price"></p>
+    <p id="rp-blurb" class="rp-blurb"></p>
+    <button type="button" id="add-cargo" class="btn-primary">Add to cargo</button>
+  </aside>
+
+  <aside id="cargo-panel" class="drawer" hidden role="dialog" aria-modal="true" aria-labelledby="cargo-title">
+    <button type="button" class="drawer-close" data-close="cargo-panel" aria-label="Close">Close</button>
+    <h2 id="cargo-title">Cargo hold</h2>
+    <p class="badge">Example stock — prototype</p>
+    <ul id="cargo-list" class="cargo-list"></ul>
+    <p id="cargo-empty" class="cargo-empty">Cargo hold is empty. Choose a record from the sky.</p>
+    <div id="cargo-footer" class="cargo-footer" hidden>
+      <p class="total">Total <span id="cargo-total">£0.00</span></p>
+      <button type="button" id="dock" class="btn-primary">Dock &amp; checkout</button>
+    </div>
+  </aside>
+
+  <div id="notice" class="notice" hidden role="alertdialog" aria-modal="true" aria-labelledby="notice-text">
+    <p id="notice-text"></p>
+    <div id="notice-links" class="notice-links" hidden></div>
+    <button type="button" id="notice-ok" class="btn-primary">Close</button>
+  </div>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>
