@@ -1,0 +1,14 @@
+import { createApp } from "./app.ts";
+import { D1Store } from "./d1.ts";
+
+export interface Env {
+  DB: D1Database;
+  ADMIN_TOKEN?: string;
+}
+
+export default {
+  async fetch(request: Request, env: Env): Promise<Response> {
+    const store = new D1Store(env.DB);
+    return createApp(store).fetch(request, env);
+  },
+};

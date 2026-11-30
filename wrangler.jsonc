@@ -1,0 +1,24 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "stratosfear-records",
+  "main": "worker/src/index.ts",
+  "compatibility_date": "2026-11-30",
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "workers_dev": true,
+  "preview_urls": false,
+  // Replace database_id after `wrangler d1 create stratosfear`.
+  // The placeholder is enough for `wrangler dev --local`. Do not deploy until it is real.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "stratosfear",
+      "database_id": "00000000-0000-0000-0000-000000000001",
+      "migrations_dir": "worker/migrations"
+    }
+  ]
+}

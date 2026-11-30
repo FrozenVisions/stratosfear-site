@@ -1,0 +1,229 @@
+import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { EXAMPLE_PRODUCTS, productById } from "../shared/catalog.ts";
+import { isUuid, type Product } from "../shared/types.ts";
+
+const API = (import.meta.env.VITE_API_BASE || "").replace(/\/$/, "");
+const SESSION_KEY = "stratosfear-session";
+const CARGO_KEY = "stratosfear-cargo-v2";
+
+function sessionId(): string {
+  try {
+    const existing = localStorage.getItem(SESSION_KEY);
+    if (existing && isUuid(existing)) return existing;
+    const id = crypto.randomUUID();
+    localStorage.setItem(SESSION_KEY, id);
+    return id;
+  } catch {
+    return "6b9f1c2e-8a4d-4e1b-9c3a-1d2e3f4a5b6c";
+  }
+}
+
+function readCargo(): string[] {
+  try {
+    const raw = JSON.parse(localStorage.getItem(CARGO_KEY) || "[]") as unknown;
+    return Array.isArray(raw) ? raw.filter((id): id is string => typeof id === "string") : [];
+  } catch {
+    return [];
+  }
+}
+
+function writeCargo(ids: string[]): void {
+  try {
+    localStorage.setItem(CARGO_KEY, JSON.stringify(ids));
+  } catch {
+    /* private mode */
+  }
+}
+
+async function request(path: string, init?: RequestInit): Promise<unknown> {
+  const response = await fetch(`${API}${path}`, {
+    ...init,
+    headers: {
+      accept: "application/json",
+      ...(init?.body ? { "content-type": "application/json" } : {}),
+      ...init?.headers,
+    },
+  });
+  const body = (await response.json().catch(() => ({}))) as { error?: string };
+  if (!response.ok) {
+    const error = new Error(body.error || response.statusText) as Error & { status: number };
+    error.status = response.status;
+    throw error;
+  }
+  return body;
+}
+
+type CatalogValue = {
+  products: Product[];
+  source: "example" | "api";
+  ready: boolean;
+};
+
+const CatalogContext = createContext<CatalogValue>({
+  products: [...EXAMPLE_PRODUCTS],
+  source: "example",
+  ready: false,
+});
+
+export function CatalogProvider({ children }: { children: ReactNode }) {
+  const [products, setProducts] = useState<Product[]>([...EXAMPLE_PRODUCTS]);
+  const [source, setSource] = useState<"example" | "api">("example");
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    let cancel = false;
+    request("/api/products")
+      .then((body) => {
+        const list = (body as { products?: Product[] }).products;
+        if (!cancel && Array.isArray(list) && list.length) {
+          setProducts(list);
+          setSource("api");
+        }
+      })
+      .catch(() => {
+        /* GitHub Pages and offline preview keep the bundled example catalogue. */
+      })
+      .finally(() => {
+        if (!cancel) setReady(true);
+      });
+    return () => {
+      cancel = true;
+    };
+  }, []);
+
+  const value = useMemo(() => ({ products, source, ready }), [products, source, ready]);
+  return <CatalogContext.Provider value={value}>{children}</CatalogContext.Provider>;
+}
+
+export function useCatalog(): CatalogValue {
+  return useContext(CatalogContext);
+}
+
+type AddResult = "added" | "duplicate" | "sold" | "missing";
+
+type CargoValue = {
+  ids: string[];
+  records: Product[];
+  totalPence: number;
+  add: (id: string) => Promise<AddResult>;
+  remove: (id: string) => Promise<void>;
+  message: string | null;
+};
+
+const CargoContext = createContext<CargoValue | null>(null);
+
+export function CargoProvider({ children }: { children: ReactNode }) {
+  const { products } = useCatalog();
+  const [ids, setIds] = useState<string[]>(readCargo);
+  const [message, setMessage] = useState<string | null>(null);
+
+  function note(text: string) {
+    setMessage(text);
+    window.setTimeout(() => setMessage((current) => (current === text ? null : current)), 2600);
+  }
+
+  useEffect(() => {
+    let cancel = false;
+    const sid = sessionId();
+    request(`/api/cargo?sessionId=${sid}`)
+      .then(async (body) => {
+        const remote = (body as { productIds?: string[] }).productIds ?? [];
+        if (cancel) return;
+        const local = readCargo();
+        const merged = [...remote];
+        for (const id of local) if (!merged.includes(id)) merged.push(id);
+        setIds(merged);
+        writeCargo(merged);
+        for (const id of merged) {
+          if (!remote.includes(id)) {
+            await request("/api/cargo", {
+              method: "POST",
+              body: JSON.stringify({ sessionId: sid, productId: id }),
+            }).catch(() => undefined);
+          }
+        }
+      })
+      .catch(() => undefined);
+    return () => {
+      cancel = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    const known = new Set(products.map((product) => product.id));
+    setIds((current) => {
+      const next = current.filter((id) => known.has(id));
+      if (next.length !== current.length) writeCargo(next);
+      return next.length === current.length ? current : next;
+    });
+  }, [products]);
+
+  const records = ids.map((id) => productById(products, id)).filter((item): item is Product => Boolean(item));
+  const totalPence = records.reduce((sum, product) => sum + product.pricePence, 0);
+
+  async function add(id: string): Promise<AddResult> {
+    const product = productById(products, id);
+    if (!product) return "missing";
+    if (product.status !== "in_stock") {
+      note(`${product.title} is already marked sold.`);
+      return "sold";
+    }
+    if (ids.includes(id)) {
+      note(`${product.title} is already in the cargo hold.`);
+      return "duplicate";
+    }
+    const next = [...ids, id];
+    setIds(next);
+    writeCargo(next);
+    note(`Added ${product.title} to cargo.`);
+    try {
+      await request("/api/cargo", {
+        method: "POST",
+        body: JSON.stringify({ sessionId: sessionId(), productId: id }),
+      });
+    } catch (error) {
+      const status = (error as { status?: number }).status;
+      if (status === 404 || status === 409) {
+        const rolled = next.filter((item) => item !== id);
+        setIds(rolled);
+        writeCargo(rolled);
+        note(status === 409 ? `${product.title} is already marked sold.` : "That record is no longer listed.");
+        return status === 409 ? "sold" : "missing";
+      }
+    }
+    return "added";
+  }
+
+  async function remove(id: string): Promise<void> {
+    const next = ids.filter((item) => item !== id);
+    setIds(next);
+    writeCargo(next);
+    try {
+      await request("/api/cargo", {
+        method: "DELETE",
+        body: JSON.stringify({ sessionId: sessionId(), productId: id }),
+      });
+    } catch {
+      /* local cargo still updated */
+    }
+  }
+
+  const value: CargoValue = { ids, records, totalPence, add, remove, message };
+
+  return (
+    <CargoContext.Provider value={value}>
+      {children}
+      {message ? (
+        <p className="toast" role="status">
+          {message}
+        </p>
+      ) : null}
+    </CargoContext.Provider>
+  );
+}
+
+export function useCargo(): CargoValue {
+  const value = useContext(CargoContext);
+  if (!value) throw new Error("Cargo is only available inside the shop");
+  return value;
+}
