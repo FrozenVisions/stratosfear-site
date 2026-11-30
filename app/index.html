@@ -24,6 +24,9 @@
       />
     </noscript>
     <link rel="icon" type="image/png" href="%BASE_URL%img/favicon.png" />
+    <script>
+      if (new URLSearchParams(location.search).get("view") === "store") document.documentElement.classList.add("show-boot");
+    </script>
     <link rel="preload" as="image" href="%BASE_URL%sleeves/s0-320.webp" fetchpriority="high" />
   </head>
   <body>
