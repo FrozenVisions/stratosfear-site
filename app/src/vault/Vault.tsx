@@ -78,7 +78,6 @@ export function Vault({ route }: { route: Route }) {
 
   return (
     <div className={`${arrived ? "vault is-here" : "vault is-arriving"}${list ? " is-list" : ""}`}>
-      <Starfield />
       <div className="nebula" aria-hidden="true" />
       <button
         type="button"
@@ -344,57 +343,3 @@ export function Vault({ route }: { route: Route }) {
   );
 }
 
-function Starfield() {
-  const [node, setNode] = useState<HTMLCanvasElement | null>(null);
-  const [ready, setReady] = useState(false);
-  useEffect(() => {
-    const id = window.setTimeout(() => setReady(true), 1);
-    return () => window.clearTimeout(id);
-  }, []);
-  useEffect(() => {
-    if (!node) return;
-    const canvas = node;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-    let alive = true;
-    const stars = Array.from({ length: 140 }, () => ({
-      x: Math.random(),
-      y: Math.random(),
-      r: Math.random() * 1.3 + 0.2,
-      s: Math.random() * 0.15 + 0.02,
-      a: 0.25 + Math.random() * 0.75,
-    }));
-    function resize() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      canvas.width = Math.floor(window.innerWidth * dpr);
-      canvas.height = Math.floor(window.innerHeight * dpr);
-      ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-    function paint() {
-      if (!alive) return;
-      const w = window.innerWidth;
-      const h = window.innerHeight;
-      ctx!.clearRect(0, 0, w, h);
-      for (const star of stars) {
-        ctx!.globalAlpha = star.a;
-        ctx!.fillStyle = "#e8dcc8";
-        ctx!.beginPath();
-        ctx!.arc(star.x * w, star.y * h, star.r, 0, Math.PI * 2);
-        ctx!.fill();
-      }
-      ctx!.globalAlpha = 1;
-    }
-    function onResize() {
-      resize();
-      paint();
-    }
-    onResize();
-    window.addEventListener("resize", onResize);
-    return () => {
-      alive = false;
-      window.removeEventListener("resize", onResize);
-    };
-  }, [node]);
-  if (!ready) return null;
-  return <canvas ref={setNode} className="starfield" aria-hidden="true" />;
-}

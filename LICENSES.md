@@ -2,13 +2,9 @@
 
 ## Code
 
-The shop, the Worker, and the causeway flight are original to this repository.
+The shop, the Worker, and the space backdrop are original to this repository.
 
-The spaceship, stone causeway, sleeve art and flat-flight fallback are generated in code. Stone colour, normal and roughness maps, the hull panel map, the nebula and the planet are procedural canvases, not photographs and not Temple Run or film textures. Stratosfear is also the name of a Tangerine Dream album; that artwork is not used.
-
-## three.js
-
-The flight uses [three.js](https://github.com/mrdoob/three.js) (MIT), including its bloom pass and the RoomEnvironment lighting probe. See `node_modules/three/LICENSE`.
+The spaceship, planets, atoms and stars in the backdrop are drawn on a canvas in code. Sleeve art is generated, not photographed. Stratosfear is also the name of a Tangerine Dream album; that artwork is not used.
 
 ## Fonts
 
