@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
-import { EXAMPLE_PRODUCTS, productById } from "../shared/catalog.ts";
-import { isUuid, type Product } from "../shared/types.ts";
+import { EXAMPLE_PRODUCTS, productById } from "../../shared/catalog.ts";
+import { isUuid, type Product } from "../../shared/types.ts";
 
 const API = (import.meta.env.VITE_API_BASE || "").replace(/\/$/, "");
 const SESSION_KEY = "stratosfear-session";

@@ -1,18 +1,23 @@
+import { fileURLToPath, URL } from "node:url";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
-const pages = process.env.GITHUB_PAGES === "true";
+const root = fileURLToPath(new URL(".", import.meta.url));
 
 export default defineConfig({
+  root,
   plugins: [react()],
-  // Project Pages is served at /stratosfear-site/. Local dev and preview stay at /.
-  base: pages ? "/stratosfear-site/" : "/",
+  // Legacy GitHub Pages serves this repo at /stratosfear-site/.
+  base: "/stratosfear-site/",
+  publicDir: "public",
   resolve: {
     alias: {
-      "@shared": new URL("./shared", import.meta.url).pathname,
+      "@shared": fileURLToPath(new URL("../shared", import.meta.url)),
     },
   },
   build: {
+    outDir: "dist",
+    emptyOutDir: true,
     sourcemap: false,
     rollupOptions: {
       output: {

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { formatPrice } from "../../shared/types.ts";
+import { formatPrice } from "../../../shared/types.ts";
 import { Dialog } from "../components/Dialog.tsx";
 import { coverUrl } from "../lib/cover.ts";
 import { useCargo } from "../state.tsx";

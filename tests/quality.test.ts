@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { isSoftwareRenderer, nextQualityTier, qualityFromSignals, type GpuSignals } from "../src/lib/quality.ts";
+import { isSoftwareRenderer, nextQualityTier, qualityFromSignals, type GpuSignals } from "../app/src/lib/quality.ts";
 
 const capable: GpuSignals = {
   forced: null,

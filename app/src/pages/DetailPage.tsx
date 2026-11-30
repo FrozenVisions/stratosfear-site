@@ -1,4 +1,4 @@
-import { formatPrice, genreLabel } from "../../shared/types.ts";
+import { formatPrice, genreLabel } from "../../../shared/types.ts";
 import { Pressing } from "../components/Pressing.tsx";
 import { useCargo, useCatalog } from "../state.tsx";
 

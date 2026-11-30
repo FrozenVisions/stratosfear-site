@@ -1,4 +1,4 @@
-import type { Product } from "../../shared/types.ts";
+import type { Product } from "../../../shared/types.ts";
 import { coverUrl } from "../lib/cover.ts";
 
 export function Pressing({ product, drawn = false }: { product: Product; drawn?: boolean }) {

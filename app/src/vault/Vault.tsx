@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { filterProducts, formatPrice, GENRES, genreLabel, PRICE_BANDS } from "../../shared/types.ts";
+import { filterProducts, formatPrice, GENRES, genreLabel, PRICE_BANDS } from "../../../shared/types.ts";
 import { coverUrl } from "../lib/cover.ts";
 import { toggleAmbient } from "../lib/audio.ts";
 import { navigate, type Route } from "../lib/route.ts";

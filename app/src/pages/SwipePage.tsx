@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type PointerEvent } from "react";
-import { filterProducts, formatPrice, GENRES, genreLabel, PRICE_BANDS, type PriceBandId, type Product } from "../../shared/types.ts";
+import { filterProducts, formatPrice, GENRES, genreLabel, PRICE_BANDS, type PriceBandId, type Product } from "../../../shared/types.ts";
 import { Dialog } from "../components/Dialog.tsx";
 import { Pressing } from "../components/Pressing.tsx";
 import { navigate } from "../lib/route.ts";

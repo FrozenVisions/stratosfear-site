@@ -1,4 +1,4 @@
-import { genreLabel, GENRES } from "../../shared/types.ts";
+import { genreLabel, GENRES } from "../../../shared/types.ts";
 import { RecordCard } from "../components/RecordCard.tsx";
 import { useCatalog } from "../state.tsx";
 

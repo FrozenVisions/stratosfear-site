@@ -1,4 +1,4 @@
-import type { Product } from "../../shared/types.ts";
+import type { Product } from "../../../shared/types.ts";
 
 const cache = new Map<string, string>();
 

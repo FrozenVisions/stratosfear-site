@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { filterProducts, formatPrice, GENRES, genreLabel, PRICE_BANDS } from "../../shared/types.ts";
+import { filterProducts, formatPrice, GENRES, genreLabel, PRICE_BANDS } from "../../../shared/types.ts";
 import { RecordCard } from "../components/RecordCard.tsx";
 import { browseHash, navigate, type Route } from "../lib/route.ts";
 import { useCatalog } from "../state.tsx";

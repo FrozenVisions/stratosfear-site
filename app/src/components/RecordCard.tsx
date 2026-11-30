@@ -1,4 +1,4 @@
-import { formatPrice, genreLabel, type Product } from "../../shared/types.ts";
+import { formatPrice, genreLabel, type Product } from "../../../shared/types.ts";
 import { Pressing } from "./Pressing.tsx";
 
 export function RecordCard({ product }: { product: Product }) {

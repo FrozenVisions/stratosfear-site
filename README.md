@@ -11,7 +11,7 @@ npm install
 npm run dev
 ```
 
-Open http://127.0.0.1:4173/
+Open http://127.0.0.1:4173/stratosfear-site/
 
 - The causeway plays for about 8 seconds, then lands in the shop. **Skip** or Escape leaves it early.
 - `?view=store` skips the flight.
@@ -58,7 +58,9 @@ ADMIN_TOKEN=replace-me
 
 The live site is a project page: `https://frozenvisions.github.io/stratosfear-site/`.
 
-`.github/workflows/pages.yml` builds with `base` `/stratosfear-site/` and publishes `dist`. In the repo settings, set **Pages → Build and deployment → Source** to **GitHub Actions**. Until that switch is made, a push to `main` will not update the existing branch-based site, and merging this app removes the old static `index.html` those settings served.
+Pages stays on the existing setting: legacy, branch `main`, folder `/`. The Vite app lives in `app/`. `npm run build` writes the static site to the repo root (`index.html`, `assets/`, `img/`, and an empty `.nojekyll`) with every asset prefixed `/stratosfear-site/`. That root is what Pages serves. Do not switch the source to GitHub Actions.
+
+`.github/workflows/rebuild-pages.yml` runs when `app/` or `shared/` changes on `main`, rebuilds, and commits the root output with `GITHUB_TOKEN` only if it differs. The commit message includes `[skip ci]`, and the workflow does not listen to the root output, so it does not loop. There is no Pages deploy job.
 
 The Pages build has no Worker, so the shop uses the example catalogue in the bundle and keeps cargo in `localStorage`.
 
@@ -75,7 +77,7 @@ No account is wired up in this repo, and no DNS or domain is changed. When you h
 7. Rebuild the site with the Worker origin:
 
 ```bash
-VITE_API_BASE=https://stratosfear-records.<account>.workers.dev npm run build:pages
+VITE_API_BASE=https://stratosfear-records.<account>.workers.dev npm run build
 ```
 
 Leave `VITE_API_BASE` empty when the site and the API share an origin. Do not point a custom domain at this until you mean to go live. `workers.dev` on the free plan is enough for a private preview.
@@ -95,7 +97,7 @@ Still intentionally off:
 
 ## Layout
 
-- `src/` shop UI and the causeway flight
+- `app/` Vite shop and the causeway flight. `app/public/img/` is the shop mark
+- `index.html`, `assets/`, `img/`, `.nojekyll` at the repo root: the site Pages serves
 - `shared/catalog.ts` fictional example stock
 - `worker/` Cloudflare Worker and D1 migration
-- `public/img/` existing shop mark
