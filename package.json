@@ -1,0 +1,34 @@
+{
+  "name": "stratosfear-records",
+  "private": true,
+  "version": "0.2.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --config app/vite.config.ts",
+    "dev:api": "wrangler dev --port 8787 --local",
+    "build": "tsc --noEmit -p tsconfig.json && vite build --config app/vite.config.ts && node scripts/publish-pages.mjs",
+    "preview": "vite preview --config app/vite.config.ts --host 127.0.0.1 --port 4173",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.worker.json",
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "api:migrate": "wrangler d1 migrations apply stratosfear --local",
+    "api:dry-run": "wrangler deploy --dry-run --outdir .wrangler/dry"
+  },
+  "dependencies": {
+    "@fontsource/fraunces": "^5.2.9",
+    "@fontsource/outfit": "^5.2.8",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "three": "^0.181.2"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261127.1",
+    "@types/node": "^24.10.1",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "@types/three": "^0.181.0",
+    "@vitejs/plugin-react": "^5.1.1",
+    "typescript": "^5.9.3",
+    "vite": "^7.2.6",
+    "wrangler": "^4.50.0"
+  }
+}
