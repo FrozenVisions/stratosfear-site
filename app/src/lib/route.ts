@@ -33,10 +33,24 @@ export function browseHash(genre: string, band: string, q: string): string {
   return `/browse${qs ? `?${qs}` : ""}`;
 }
 
+type LocationListener = () => void;
+const locationListeners = new Set<LocationListener>();
+
+export function subscribeLocation(listener: LocationListener): () => void {
+  locationListeners.add(listener);
+  return () => locationListeners.delete(listener);
+}
+
+function emitLocation(): void {
+  for (const listener of locationListeners) listener();
+}
+
 export function navigate(hash: string): void {
   const fragment = hash.startsWith("#") ? hash.slice(1) : hash;
   const url = new URL(location.href);
-  if (url.hash === `#${fragment}`) return;
-  url.hash = fragment;
-  location.assign(url.href);
+  if (url.hash !== `#${fragment}`) {
+    url.hash = fragment;
+    history.pushState(null, "", url.href);
+  }
+  emitLocation();
 }

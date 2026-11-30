@@ -28,12 +28,38 @@ function makeBodies(): Body[] {
   ];
 }
 
+const phoneLegs: [number, number, number][] = [
+  [0.12, 0.72, 1.15],
+  [0.38, 0.9, 1.15],
+  [0.78, 0.84, 1.1],
+  [0.9, 0.58, 0.9],
+  [0.7, 0.36, 0.32],
+  [0.42, 0.1, 0.28],
+  [0.14, 0.28, 0.32],
+  [0.1, 0.52, 0.9],
+];
+
+function alongLegs(t: number, legs: [number, number, number][]): { x: number; y: number } {
+  const span = legs.reduce((sum, leg) => sum + leg[2], 0);
+  let remain = ((t % TAU) / TAU) * span;
+  for (let i = 0; i < legs.length; i += 1) {
+    const here = legs[i]!;
+    const next = legs[(i + 1) % legs.length]!;
+    if (remain <= here[2]) {
+      const u = here[2] === 0 ? 0 : remain / here[2];
+      const ease = u * u * (3 - 2 * u);
+      return { x: here[0] + (next[0] - here[0]) * ease, y: here[1] + (next[1] - here[1]) * ease };
+    }
+    remain -= here[2];
+  }
+  const last = legs[0]!;
+  return { x: last[0], y: last[1] };
+}
+
 function flightPoint(t: number, w: number, h: number, narrow: boolean): { x: number; y: number } {
   if (narrow) {
-    return {
-      x: w * (0.5 + Math.sin(t) * 0.34),
-      y: h * (0.56 + Math.sin(t * 2) * 0.05),
-    };
+    const p = alongLegs(t, phoneLegs);
+    return { x: w * p.x, y: h * p.y };
   }
   return {
     x: w * (0.5 + Math.sin(t) * 0.36),
@@ -127,7 +153,7 @@ export function startSpace(sky: HTMLCanvasElement, craft: HTMLCanvasElement): ()
     const w = window.innerWidth;
     const h = window.innerHeight;
     const narrow = Math.min(w, h) < 800;
-    if (!reduced) t = (now * 0.00042) % TAU;
+    if (!reduced) t = (now * (narrow ? 0.00034 : 0.00042)) % TAU;
     const here = flightPoint(t, w, h, narrow);
     const next = flightPoint(t + 0.08, w, h, narrow);
     const later = flightPoint(t + 0.2, w, h, narrow);
@@ -155,8 +181,8 @@ export function startSpace(sky: HTMLCanvasElement, craft: HTMLCanvasElement): ()
     for (const body of bodies) {
       let x = body.u * w;
       let y = body.v * h;
-      if (narrow) y = h * 0.52 + body.v * h * 0.4;
-      const size = body.size * bodyScale;
+      if (narrow && y < h * 0.5) y = h * 0.5 + body.v * h * 0.42;
+      const size = body.size * (narrow ? 0.48 : bodyScale);
       skyC.save();
       skyC.translate(x, y);
       if (body.kind === "planet") {
@@ -197,25 +223,33 @@ export function startSpace(sky: HTMLCanvasElement, craft: HTMLCanvasElement): ()
     }
 
     if (!reduced) {
-      trail.unshift({ x: here.x, y: here.y });
-      if (trail.length > 22) trail.pop();
+      const last = trail[0];
+      if (!last || Math.hypot(here.x - last.x, here.y - last.y) > (narrow ? 10 : 8)) {
+        trail.unshift({ x: here.x, y: here.y });
+        if (trail.length > 28) trail.pop();
+      }
     } else if (trail.length === 0) {
       trail.push({ x: here.x, y: here.y });
     }
-    for (let i = trail.length - 1; i >= 0; i -= 1) {
+    shipC.lineCap = "round";
+    for (let i = trail.length - 1; i > 0; i -= 1) {
       const bit = trail[i];
-      if (!bit) continue;
-      shipC.globalAlpha = (1 - i / trail.length) * 0.8;
-      shipC.fillStyle = i % 2 === 0 ? "#ffb15a" : "#ff6a22";
+      const prev = trail[i - 1];
+      if (!bit || !prev) continue;
+      const fade = 1 - i / trail.length;
+      shipC.globalAlpha = fade * 0.9;
+      shipC.strokeStyle = i % 2 === 0 ? "#ffb15a" : "#ff6a22";
+      shipC.lineWidth = (narrow ? 6 : 5) * fade;
       shipC.beginPath();
-      shipC.arc(bit.x, bit.y, narrow ? 3.2 : 4.2, 0, TAU);
-      shipC.fill();
+      shipC.moveTo(prev.x, prev.y);
+      shipC.lineTo(bit.x, bit.y);
+      shipC.stroke();
     }
     shipC.globalAlpha = 1;
     shipC.save();
     shipC.translate(here.x, here.y);
     const flicker = 0.65 + 0.35 * Math.sin(now * 0.02);
-    drawShip(shipC, heading, bank, narrow ? 0.72 : 1.02, flicker);
+    drawShip(shipC, heading, bank, narrow ? 1 : 1.02, flicker);
     shipC.restore();
 
     if (!reduced && !document.hidden) raf = requestAnimationFrame(frame);
