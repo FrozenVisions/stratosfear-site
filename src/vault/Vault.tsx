@@ -117,14 +117,9 @@ export function Vault({ route }: { route: Route }) {
         <main id="content" tabIndex={-1}>
           <header className="topbar">
             <img className="logo-mark" src={logo} alt="Stratosfear Records" width={512} height={512} />
-            <p className="badge">Example stock — prototype</p>
+            <p className="badge">Example stock — preview</p>
           </header>
           <h1 className="sr-only">Stratosfear Records</h1>
-          <nav className="shop-nav" aria-label="Shop">
-            <button type="button" className="hud-btn" onClick={() => navigate("/swipe")}>
-              Swipe for records
-            </button>
-          </nav>
           <div className="tools">
             <label className="search-wrap">
               <span className="sr-only">Search artist or title</span>
