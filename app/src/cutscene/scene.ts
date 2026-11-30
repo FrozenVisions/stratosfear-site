@@ -350,7 +350,7 @@ function buildRocket(quality: FlightQuality, hullMap: THREE.Texture, hullRough: 
   finGeo.rotateX(-Math.PI / 2);
   for (let i = 0; i < 3; i += 1) {
     const fin = new THREE.Mesh(finGeo, livery);
-    fin.rotation.z = Math.PI / 2 + (i * Math.PI * 2) / 3;
+    fin.rotation.z = 1.2 + (i * Math.PI * 2) / 3;
     fin.position.z = 0.2;
     craft.add(fin);
   }
@@ -666,12 +666,9 @@ export function createFlight(canvas: HTMLCanvasElement, quality: FlightQuality):
   }
 
   function blocksView(center: THREE.Vector3, reach: number): boolean {
-    if (camPos.distanceToSquared(center) < (reach + 2.4) * (reach + 2.4)) return true;
     seg.copy(shipPos).sub(camPos);
-    const len2 = Math.max(1e-4, seg.lengthSq());
-    const t = THREE.MathUtils.clamp(closest.copy(center).sub(camPos).dot(seg) / len2, 0, 1);
-    closest.copy(camPos).addScaledVector(seg, t);
-    return closest.distanceToSquared(center) < reach * reach;
+    if (closest.copy(center).sub(camPos).dot(seg) > 0) return true;
+    return camPos.distanceToSquared(center) < (reach + 2.4) * (reach + 2.4);
   }
 
   function clearScenery(mesh: THREE.InstancedMesh, centers: THREE.Vector3[], matrices: THREE.Matrix4[], reach: number) {
@@ -717,12 +714,13 @@ export function createFlight(canvas: HTMLCanvasElement, quality: FlightQuality):
     const s = distanceAt(Math.max(0, seconds));
     fillBasis(s, shipBasis);
     fillBasis(s + 4, aheadBasis);
-    const turn = THREE.MathUtils.clamp(shipBasis.forward.dot(aheadBasis.right) * -2.4, -0.4, 0.4);
-    const bob = Math.sin(seconds * 2.4) * 0.14;
+    const turn = THREE.MathUtils.clamp(shipBasis.forward.dot(aheadBasis.right) * -8, -0.7, 0.7);
+    const bank = THREE.MathUtils.clamp(turn + Math.sin(seconds * 0.85) * 0.32, -0.95, 0.95);
+    const bob = Math.sin(seconds * 1.7) * 0.42;
     const surge = THREE.MathUtils.smoothstep(seconds, FLIGHT_SECONDS - 1.45, FLIGHT_SECONDS - 0.7);
     shipPos.copy(shipBasis.pos).addScaledVector(shipBasis.up, 1.55 + bob).addScaledVector(shipBasis.forward, surge * 0.85);
     ship.position.copy(shipPos);
-    bankQuat.setFromAxisAngle(shipBasis.forward, turn);
+    bankQuat.setFromAxisAngle(shipBasis.forward, bank);
     ship.quaternion.copy(bankQuat).multiply(shipBasis.quat);
 
     const pulse = 0.92 + Math.sin(seconds * 22) * 0.08;
@@ -741,19 +739,25 @@ export function createFlight(canvas: HTMLCanvasElement, quality: FlightQuality):
       } else pushTrail(trailA, attrA, tipA);
     }
 
-    const chaseBack = (mobile ? 7.4 : 6.2) * (1 - surge * 0.14);
-    const chaseSide = mobile ? 4.3 : 3.6;
-    desired.copy(shipPos).addScaledVector(shipBasis.forward, -chaseBack).addScaledVector(shipBasis.right, chaseSide + Math.sin(seconds * 0.7) * 0.32);
-    desired.y = shipPos.y + (mobile ? 6.2 : 5.0) + Math.sin(seconds * 1.1) * 0.16;
+    const aspect = Math.max(0.4, camera.aspect || 1);
+    const narrow = aspect < 0.9;
+    const chaseBack = (narrow ? 8.8 : 7.3) * (1 - surge * 0.12);
+    const chaseSide = narrow ? 3.7 : 3.25;
+    desired.copy(shipPos).addScaledVector(shipBasis.forward, -chaseBack).addScaledVector(shipBasis.right, chaseSide + Math.sin(seconds * 0.7) * 0.16);
+    desired.y = shipPos.y + (narrow ? 4.4 : 4.0) + Math.sin(seconds * 1.05) * 0.2;
     camPos.copy(desired);
-    look.copy(shipPos).addScaledVector(shipBasis.right, Math.sin(seconds * 0.55) * 0.42).addScaledVector(shipBasis.up, Math.sin(seconds * 0.85) * 0.12);
+    look.copy(shipPos)
+      .addScaledVector(shipBasis.up, narrow ? 0.32 : 0.22)
+      .addScaledVector(shipBasis.right, (narrow ? 0.28 : 0.22) + Math.sin(seconds * 0.55) * 0.12);
     planet.rotation.y = seconds * 0.16;
     planet.position.x = 22 + Math.sin(seconds * 0.22) * 2.6;
-    clearScenery(arches, archCenters, archMatrices, 6.2);
-    clearScenery(pillar, pillarCenters, pillarMatrices, 3.2);
+    clearScenery(arches, archCenters, archMatrices, 70);
+    clearScenery(pillar, pillarCenters, pillarMatrices, 70);
     camera.position.copy(camPos);
     camera.up.copy(worldUp);
-    const nextFov = mobile ? 40 : 34;
+    const horizontal = THREE.MathUtils.degToRad(narrow ? 28 : 34);
+    const fitted = THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(horizontal / 2) / aspect));
+    const nextFov = narrow ? THREE.MathUtils.clamp(fitted, 46, 58) : 33;
     if (Math.abs(camera.fov - nextFov) > 0.2) {
       camera.fov = nextFov;
       camera.updateProjectionMatrix();
