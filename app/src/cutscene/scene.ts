@@ -273,10 +273,11 @@ function fillBasis(s: number, basis: Basis): void {
   basis.forward.copy(scratchB).sub(basis.pos);
   if (basis.forward.lengthSq() < 1e-8) basis.forward.set(0, 0, -1);
   basis.forward.normalize();
-  basis.right.crossVectors(basis.forward, worldUp);
+  // Right-handed basis: local +Z is the direction of travel, so the nose leads.
+  basis.right.crossVectors(worldUp, basis.forward);
   if (basis.right.lengthSq() < 1e-8) basis.right.set(1, 0, 0);
   basis.right.normalize();
-  basis.up.crossVectors(basis.right, basis.forward).normalize();
+  basis.up.crossVectors(basis.forward, basis.right).normalize();
   basis.bank = 0;
   basis.quat.setFromRotationMatrix(basisMatrix.makeBasis(basis.right, basis.up, basis.forward));
 }
