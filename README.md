@@ -16,7 +16,7 @@ Open http://127.0.0.1:4173/
 - The causeway plays for about 8 seconds, then lands in the shop. **Skip** or Escape leaves it early.
 - `?view=store` skips the flight.
 - `?nowebgl=1` uses the flat canvas flight. `prefers-reduced-motion` uses a short still fade.
-- `?quality=low|medium|high` forces a graphics tier. The flight also drops quality if frames run long.
+- `?quality=low|medium|high` forces a graphics tier. With no override, a software renderer, a major performance caveat, or a probe frame over 12 ms starts at low. Anything else starts at medium. The flight steps up to high only when frames stay under 12 ms, and steps down when they stay over 20 ms.
 
 ```bash
 npm test

@@ -4,6 +4,7 @@ import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
 import { ShaderPass } from "three/examples/jsm/postprocessing/ShaderPass.js";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
+import { nextQualityTier } from "../lib/quality.ts";
 
 /**
  * Original causeway flight. Ship, stone, runes and sky are generated here.
@@ -654,10 +655,9 @@ export function createFlight(canvas: HTMLCanvasElement, quality: FlightQuality):
     composer.addPass(new RenderPass(scene, camera));
     bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), quality === "high" ? 0.42 : 0.24, 0.4, 0.84);
     composer.addPass(bloom);
-    if (quality === "high") {
-      grade = new ShaderPass(GradeShader);
-      composer.addPass(grade);
-    }
+    grade = new ShaderPass(GradeShader);
+    grade.enabled = quality === "high";
+    composer.addPass(grade);
   }
 
   const shipBasis = makeBasis();
@@ -675,7 +675,6 @@ export function createFlight(canvas: HTMLCanvasElement, quality: FlightQuality):
   let windowMs = 0;
   let windowSum = 0;
   let windowFrames = 0;
-  let settleFrames = 8;
   const lockQuality = new URLSearchParams(window.location.search).get("adapt") === "0";
   const glows = ship.userData.glows as THREE.Sprite[];
   const tips = ship.userData.tips as THREE.Object3D[];
@@ -749,35 +748,26 @@ export function createFlight(canvas: HTMLCanvasElement, quality: FlightQuality):
   }
   resize();
 
-  function dropTier() {
-    if (tier === "high") {
-      tier = "medium";
-      if (grade) grade.enabled = false;
-      if (bloom) bloom.strength = 0.28;
-      return;
-    }
-    if (tier === "medium") {
-      tier = "low";
-      direct = true;
-    }
+  function applyTier(next: FlightQuality) {
+    tier = next;
+    direct = next === "low";
+    if (grade) grade.enabled = next === "high";
   }
 
   function frame(seconds: number): boolean {
-    const dt = Math.min(0.05, last ? seconds - last : 0.016);
+    const first = last === 0;
+    const dt = Math.min(0.05, first ? 0.016 : seconds - last);
     last = seconds;
-    const dtMs = dt * 1000;
-    if (!lockQuality && tier !== "low") {
-      if (settleFrames > 0) settleFrames -= 1;
-      else {
-        windowMs += dtMs;
-        windowSum += dtMs;
-        windowFrames += 1;
-        if (windowMs >= 500) {
-          if (windowSum / windowFrames > 20) dropTier();
-          windowMs = 0;
-          windowSum = 0;
-          windowFrames = 0;
-        }
+    if (!lockQuality && tier !== "low" && !first) {
+      windowMs += dt * 1000;
+      windowSum += dt * 1000;
+      windowFrames += 1;
+      if (windowMs >= 500) {
+        const next = nextQualityTier(tier, windowSum / windowFrames);
+        if (next !== tier) applyTier(next);
+        windowMs = 0;
+        windowSum = 0;
+        windowFrames = 0;
       }
     }
 
@@ -844,7 +834,10 @@ export function createFlight(canvas: HTMLCanvasElement, quality: FlightQuality):
 
   renderer.compile(scene, camera);
   if (composer && !direct) {
+    const gradeOn = grade?.enabled ?? false;
+    if (grade) grade.enabled = true;
     composer.render();
+    if (grade) grade.enabled = gradeOn;
     composer.render();
   } else renderer.render(scene, camera);
 
