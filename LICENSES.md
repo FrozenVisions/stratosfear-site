@@ -4,7 +4,7 @@
 
 The shop, the Worker, and the causeway flight are original to this repository.
 
-The spaceship, stone causeway, sleeve art and flat-flight fallback are generated in code. They are not models or textures from Temple Run, a film, or a record label. Stratosfear is also the name of a Tangerine Dream album; that artwork is not used.
+The spaceship, stone causeway, sleeve art and flat-flight fallback are generated in code. Stone colour, normal and roughness maps, the hull panel map, the nebula and the planet are procedural canvases, not photographs and not Temple Run or film textures. Stratosfear is also the name of a Tangerine Dream album; that artwork is not used.
 
 ## three.js
 

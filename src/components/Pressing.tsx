@@ -14,7 +14,6 @@ export function Pressing({ product, drawn = false }: { product: Product; drawn?:
       <div className="jacket">
         <img src={src} alt="" />
         <span className="spine" />
-        <span className="example-flag">Example</span>
         {product.status === "sold" ? <span className="sold-flag">Sold</span> : null}
       </div>
     </div>
