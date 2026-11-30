@@ -19,7 +19,8 @@ export function App() {
   const reduced = useMemo(() => prefersReducedMotion(), []);
   const bypass = useMemo(() => skipIntro(), []);
   const quality = useMemo(() => (bypass ? "low" : detectQuality()), [bypass]);
-  const [entered, setEntered] = useState(bypass);
+  const [showShop, setShowShop] = useState(bypass);
+  const [flightDone, setFlightDone] = useState(bypass);
   const route = useRoute();
   const mode: "flight" | "still" | "flat" = reduced ? "still" : quality === "none" ? "flat" : "flight";
   const flightQuality: Exclude<Quality, "none"> = quality === "none" ? "low" : quality;
@@ -27,7 +28,18 @@ export function App() {
   return (
     <CatalogProvider>
       <CargoProvider>
-        {entered ? <Vault route={route} /> : <Cutscene mode={mode} quality={flightQuality} onDone={() => setEntered(true)} />}
+        {showShop ? <Vault route={route} /> : null}
+        {flightDone ? null : (
+          <Cutscene
+            mode={mode}
+            quality={flightQuality}
+            onFade={() => setShowShop(true)}
+            onDone={() => {
+              setShowShop(true);
+              setFlightDone(true);
+            }}
+          />
+        )}
       </CargoProvider>
     </CatalogProvider>
   );

@@ -15,18 +15,23 @@ const logo = `${import.meta.env.BASE_URL}img/logo.webp`;
 export function Cutscene({
   mode,
   quality,
+  onFade,
   onDone,
 }: {
   mode: "flight" | "still" | "flat";
   quality: Exclude<Quality, "none">;
+  onFade: () => void;
   onDone: () => void;
 }) {
+  const rootRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const progressRef = useRef<HTMLDivElement>(null);
-  const flareRef = useRef<HTMLDivElement>(null);
   const done = useRef(false);
+  const fading = useRef(false);
   const onDoneRef = useRef(onDone);
+  const onFadeRef = useRef(onFade);
   onDoneRef.current = onDone;
+  onFadeRef.current = onFade;
   const [phase, setPhase] = useState<"hold" | "run" | "still">(mode === "still" ? "still" : "hold");
 
   function finish() {
@@ -84,9 +89,12 @@ export function Cutscene({
 
     const paintHud = (seconds: number, duration: number) => {
       const p = Math.min(1, seconds / duration);
-      const flare = Math.min(1, Math.max(0, (seconds - (duration - 0.8)) / 0.8));
       if (progressRef.current) progressRef.current.style.transform = `scaleX(${p})`;
-      if (flareRef.current) flareRef.current.style.opacity = String(flare);
+      if (!fading.current && seconds >= duration - 0.4) {
+        fading.current = true;
+        rootRef.current?.classList.add("is-fading");
+        onFadeRef.current();
+      }
     };
 
     const startClock = () => {
@@ -189,13 +197,12 @@ export function Cutscene({
   }, [mode, quality]);
 
   return (
-    <section className="cutscene" role="dialog" aria-modal="true" aria-labelledby="cut-title">
+    <section ref={rootRef} className="cutscene" role="dialog" aria-modal="true" aria-labelledby="cut-title">
       <h2 id="cut-title" className="sr-only">
         Crossing the causeway
       </h2>
       {mode !== "still" ? <canvas ref={canvasRef} aria-hidden="true" /> : null}
       <div className="cut-vignette" aria-hidden="true" />
-      <div className="cut-flare" ref={flareRef} style={{ opacity: 0 }} aria-hidden="true" />
       {phase === "hold" && mode === "flight" ? (
         <div className="cut-hold">
           <div>
