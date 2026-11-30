@@ -34,16 +34,16 @@ body.is-locked { overflow: hidden; }
 
 #boot { display: none; }
 html.show-boot #boot { display: block; padding: 4.6rem 1rem 2rem; }
-html.boot-done #boot {
-  position: fixed; inset: 0; z-index: 0; margin: 0; padding: 4.6rem 1rem 2rem;
-  pointer-events: none; overflow: hidden;
-}
-html.boot-done .vault { background: var(--navy-deep); }
+html.boot-done #boot { display: none; }
+html.boot-done .vault { background: transparent; }
 #boot .boot-head { display: flex; align-items: center; justify-content: center; gap: 0.8rem; }
 #boot .logo-mark { width: 72px; height: 72px; }
 
-.starfield, .nebula {
+.space-bg, .space-veil, .nebula {
   position: fixed; inset: 0; z-index: 0; pointer-events: none;
+}
+.space-veil {
+  background: radial-gradient(ellipse at 50% 42%, rgba(5, 8, 15, 0.42), rgba(5, 8, 15, 0.78) 72%);
 }
 .nebula {
   inset: -20%;
@@ -255,8 +255,8 @@ main { position: relative; z-index: 1; min-height: 100vh; display: flex; flex-di
   position: fixed; inset: 0; z-index: 80; overflow: auto;
   display: grid; justify-items: center; align-items: start;
   background:
-    radial-gradient(ellipse at 50% 0%, rgba(122, 82, 179, 0.28), transparent 46%),
-    rgba(5, 8, 15, 0.96);
+    radial-gradient(ellipse at 50% 0%, rgba(122, 82, 179, 0.22), transparent 46%),
+    rgba(5, 8, 15, 0.72);
   padding: max(4.2rem, calc(env(safe-area-inset-top) + 3.4rem)) 1rem 2.5rem;
 }
 .swipe-bay { width: min(440px, 100%); }
@@ -305,23 +305,6 @@ main { position: relative; z-index: 1; min-height: 100vh; display: flex; flex-di
 .deck-actions button { background: none; border: 0; color: var(--cream); display: grid; justify-items: center; gap: 0.3rem; min-width: 76px; }
 .actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 .note, .swipe-lead, .deck-hint, .deck-summary { color: var(--cream-soft); }
-
-.cutscene { position: fixed; inset: 0; z-index: 50; background: #07080c; color: var(--cream); }
-.cutscene canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.cut-vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, transparent 52%, rgba(0,0,0,0.38) 100%); }
-.cutscene.is-fading { animation: cut-fade 0.4s linear forwards; }
-@keyframes cut-fade { to { opacity: 0; } }
-.cut-kicker { position: absolute; left: 1.1rem; bottom: 1.3rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--brass); }
-.skip {
-  position: absolute; top: max(0.9rem, env(safe-area-inset-top)); right: 0.9rem;
-  min-height: 44px; min-width: 76px; border-radius: 999px;
-  border: 1px solid rgba(243,234,220,0.55); background: rgba(9,10,14,0.55); color: var(--cream);
-  letter-spacing: 0.12em; text-transform: uppercase;
-}
-.cut-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--brass); transform-origin: 0 50%; }
-.cut-hold, .cut-still { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 2rem; background: #07080c; }
-.cut-hold img, .cut-still img { width: min(42vw, 180px); margin: 0 auto 1rem; }
-.hold-title { font-family: var(--font-display); font-size: clamp(2rem, 6vw, 3.2rem); margin: 0; }
 
 @media (min-width: 640px) {
   .vault:not(.is-list) .orbit { grid-template-columns: repeat(2, minmax(0, 1fr)); }

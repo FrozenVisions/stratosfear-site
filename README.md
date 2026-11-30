@@ -2,7 +2,7 @@
 
 A records-only vinyl shop from Mansfield, UK, run by Chris Faulkes. This repository is a **preview**. The shelves are example stock. Checkout does not take payment.
 
-The front end is a Vite + React shop with a real-time causeway flight (three.js, original ship built in code). The API is a Cloudflare Worker with D1: products, a cargo hold, and an admin path that stays off until a token is set.
+The front end is a Vite + React shop with a dim canvas space scene behind the pages. The API is a Cloudflare Worker with D1: products, a cargo hold, and an admin path that stays off until a token is set.
 
 ## Preview the shop
 
@@ -13,10 +13,8 @@ npm run dev
 
 Open http://127.0.0.1:4173/stratosfear-site/
 
-- The causeway plays for about 8 seconds, then lands in the shop. **Skip** or Escape leaves it early.
-- `?view=store` skips the flight.
-- `?nowebgl=1` uses the flat canvas flight. `prefers-reduced-motion` uses a short still fade.
-- `?quality=low|medium|high` forces a graphics tier. With no override, a software renderer, a major performance caveat, or a probe frame over 12 ms starts at low. Anything else starts at medium. The flight steps up to high only when frames stay under 12 ms, and steps down when they stay over 20 ms.
+- The shop is usable as soon as it loads. A small ship loops through the background and does not take clicks.
+- `prefers-reduced-motion` leaves that scene still.
 
 ```bash
 npm test
