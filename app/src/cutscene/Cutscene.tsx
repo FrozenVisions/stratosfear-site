@@ -34,11 +34,31 @@ export function Cutscene({
   onFadeRef.current = onFade;
   const [phase, setPhase] = useState<"hold" | "run" | "still">(mode === "still" ? "still" : "hold");
 
+  const beginFadeRef = useRef<() => void>(() => {});
+  const fadeTimerRef = useRef(0);
+
   function finish() {
     if (done.current) return;
     done.current = true;
     onDoneRef.current();
   }
+
+  function beginFade() {
+    if (fading.current) return;
+    fading.current = true;
+    rootRef.current?.classList.add("is-fading");
+    onFadeRef.current();
+    window.clearTimeout(fadeTimerRef.current);
+    fadeTimerRef.current = window.setTimeout(() => finish(), 420);
+  }
+  beginFadeRef.current = beginFade;
+
+  function stopTap(event: { preventDefault: () => void; stopPropagation: () => void }) {
+    event.preventDefault();
+    event.stopPropagation();
+  }
+
+  useEffect(() => () => window.clearTimeout(fadeTimerRef.current), []);
 
   useEffect(() => {
     document.body.classList.add("is-locked");
@@ -90,11 +110,7 @@ export function Cutscene({
     const paintHud = (seconds: number, duration: number) => {
       const p = Math.min(1, seconds / duration);
       if (progressRef.current) progressRef.current.style.transform = `scaleX(${p})`;
-      if (!fading.current && seconds >= duration - 0.4) {
-        fading.current = true;
-        rootRef.current?.classList.add("is-fading");
-        onFadeRef.current();
-      }
+      if (seconds >= duration - 0.4) beginFadeRef.current();
     };
 
     const startClock = () => {
@@ -103,7 +119,7 @@ export function Cutscene({
       let frames = 0;
       firstFrameLimit = window.setTimeout(() => end(), 4000);
       const loop = () => {
-        if (dead || done.current) return;
+        if (dead || done.current || fading.current) return;
         const wall = performance.now();
         if (frames > 0 && wall - lastTick > 2500) {
           end();
@@ -128,7 +144,7 @@ export function Cutscene({
               const ended = drawFlatFlight(ctx, seconds, width, height);
               paintHud(seconds, FLAT_SECONDS);
               if (ended) {
-                end();
+                beginFadeRef.current();
                 return;
               }
             }
@@ -136,7 +152,7 @@ export function Cutscene({
             const ended = scene.frame(seconds);
             paintHud(seconds, FLIGHT_SECONDS);
             if (ended) {
-              end();
+              beginFadeRef.current();
               return;
             }
           }
@@ -153,7 +169,7 @@ export function Cutscene({
               window.clearInterval(watch);
               return;
             }
-            if (performance.now() - lastTick > 2500) end();
+            if (!fading.current && performance.now() - lastTick > 2500) end();
           }, 250);
         }
         raf = requestAnimationFrame(loop);
@@ -197,7 +213,16 @@ export function Cutscene({
   }, [mode, quality]);
 
   return (
-    <section ref={rootRef} className="cutscene" role="dialog" aria-modal="true" aria-labelledby="cut-title">
+    <section
+      ref={rootRef}
+      className="cutscene"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="cut-title"
+      onPointerDown={stopTap}
+      onPointerUp={stopTap}
+      onClick={stopTap}
+    >
       <h2 id="cut-title" className="sr-only">
         Crossing the causeway
       </h2>
@@ -222,7 +247,17 @@ export function Cutscene({
       ) : (
         <p className="cut-kicker">The long causeway</p>
       )}
-      <button type="button" id="cut-skip" className="skip" onClick={finish}>
+      <button
+        type="button"
+        id="cut-skip"
+        className="skip"
+        onPointerDown={stopTap}
+        onPointerUp={stopTap}
+        onClick={(event) => {
+          stopTap(event);
+          beginFadeRef.current();
+        }}
+      >
         Skip
       </button>
       {mode !== "still" ? <div className="cut-progress" ref={progressRef} style={{ transform: "scaleX(0)" }} /> : null}
