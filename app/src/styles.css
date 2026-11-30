@@ -308,8 +308,9 @@ main { position: relative; z-index: 1; min-height: 100vh; display: flex; flex-di
 
 .cutscene { position: fixed; inset: 0; z-index: 50; background: #07080c; color: var(--cream); }
 .cutscene canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.cut-vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, transparent 45%, rgba(0,0,0,0.45) 100%); }
-.cut-flare { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at 50% 60%, rgba(255,244,220,1), rgba(255,196,120,0.35) 28%, transparent 62%); }
+.cut-vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, transparent 52%, rgba(0,0,0,0.38) 100%); }
+.cutscene.is-fading { animation: cut-fade 0.4s linear forwards; pointer-events: none; }
+@keyframes cut-fade { to { opacity: 0; } }
 .cut-kicker { position: absolute; left: 1.1rem; bottom: 1.3rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--brass); }
 .skip {
   position: absolute; top: max(0.9rem, env(safe-area-inset-top)); right: 0.9rem;
@@ -326,7 +327,8 @@ main { position: relative; z-index: 1; min-height: 100vh; display: flex; flex-di
   .vault:not(.is-list) .orbit { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (min-width: 1020px) {
-  .vault:not(.is-list) .orbit { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem 1.75rem; }
+  main, html.show-boot #boot, html.boot-done #boot { padding-top: 6.2rem; }
+  .vault:not(.is-list) .orbit { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem 1.75rem; margin-top: 1.4rem; padding-top: 0.4rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

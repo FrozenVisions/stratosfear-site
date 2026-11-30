@@ -12,8 +12,6 @@ import { nextQualityTier } from "../lib/quality.ts";
  */
 
 export const FLIGHT_SECONDS = 8;
-const HOLD_AT = 3.15;
-const HOLD_FOR = 1;
 
 export type FlightQuality = "high" | "medium" | "low";
 
@@ -43,10 +41,13 @@ function stoneTextures(size: number): { map: THREE.CanvasTexture; normal: THREE.
     for (let x = 0; x < size; x += 1) {
       const u = x / size;
       const v = y / size;
-      const grain = 0.5 + 0.5 * Math.sin(u * 13.7 + v * 4.2) * Math.sin(v * 9.1);
-      const joint = Math.min(Math.abs((u * 3) % 1 - 0.5), Math.abs((v * 2) % 1 - 0.5));
-      let h = 0.45 + grain * 0.35;
-      if (joint < 0.045) h *= 0.72;
+      const grain = 0.5 + 0.5 * Math.sin(u * 48 + v * 17) * Math.sin(v * 36 + 1.7);
+      const panelU = (u * 4) % 1;
+      const panelV = (v * 8) % 1;
+      const edge = Math.min(panelU, 1 - panelU, panelV, 1 - panelV);
+      const inset = Math.min(1, edge / 0.14);
+      let h = 0.34 + inset * 0.42 + grain * 0.08;
+      if (edge < 0.035) h = 0.12;
       height[y * size + x] = h;
     }
   }
@@ -68,10 +69,10 @@ function stoneTextures(size: number): { map: THREE.CanvasTexture; normal: THREE.
     for (let x = 0; x < size; x += 1) {
       const h = height[y * size + x] ?? 0;
       const i = (y * size + x) * 4;
-      const tone = 92 + h * 48;
-      image.data[i] = tone * 1.12;
-      image.data[i + 1] = tone * 0.86;
-      image.data[i + 2] = tone * 0.62;
+      const tone = 78 + h * 96;
+      image.data[i] = Math.min(255, tone * 1.16);
+      image.data[i + 1] = Math.min(255, tone * 0.9);
+      image.data[i + 2] = Math.min(255, tone * 0.66);
       image.data[i + 3] = 255;
       const xl = height[y * size + Math.max(0, x - 1)] ?? h;
       const xr = height[y * size + Math.min(size - 1, x + 1)] ?? h;
@@ -270,13 +271,14 @@ function fillBasis(s: number, basis: Basis): void {
 function buildRocket(quality: FlightQuality, hullMap: THREE.Texture, hullRough: THREE.Texture): THREE.Group {
   const ship = new THREE.Group();
   const metal = new THREE.MeshStandardMaterial({
-    color: 0xffffff,
+    color: quality === "high" ? 0xf4f7fb : 0xd5dde6,
     map: hullMap,
     roughnessMap: hullRough,
-    metalness: 0.82,
-    roughness: 0.28,
-    emissive: 0x243040,
-    emissiveIntensity: 0.18,
+    metalness: quality === "high" ? 0.94 : 0.62,
+    roughness: quality === "high" ? 0.14 : 0.46,
+    envMapIntensity: quality === "high" ? 1.55 : 0.45,
+    emissive: quality === "high" ? 0x1a2838 : 0x121820,
+    emissiveIntensity: quality === "high" ? 0.22 : 0.08,
   });
   const livery = new THREE.MeshStandardMaterial({
     color: 0xe24b22,
@@ -421,16 +423,16 @@ export function createFlight(canvas: HTMLCanvasElement, quality: FlightQuality):
   const scene = new THREE.Scene();
   scene.fog = new THREE.FogExp2(0x1c1814, 0.0036);
   const pmrem = new THREE.PMREMGenerator(renderer);
-  const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04, 0.1, 100, { size: 16 }).texture;
+  const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04, 0.1, 100, { size: quality === "high" ? 48 : 16 }).texture;
   scene.environment = envTex;
 
-  const stoneMaps = stoneTextures(128);
+  const stoneMaps = stoneTextures(quality === "high" ? 192 : 96);
   stoneMaps.map.anisotropy = quality === "high" ? 8 : 2;
   const stone = new THREE.MeshStandardMaterial({
     map: stoneMaps.map,
     normalMap: stoneMaps.normal,
     roughnessMap: stoneMaps.rough,
-    normalScale: new THREE.Vector2(0.4, 0.4),
+    normalScale: new THREE.Vector2(quality === "high" ? 1.15 : 0.85, quality === "high" ? 1.15 : 0.85),
     roughness: 0.9,
     metalness: 0.05,
   });
@@ -555,8 +557,7 @@ export function createFlight(canvas: HTMLCanvasElement, quality: FlightQuality):
   const trimRight = new THREE.Mesh(ribbonGeometry(4, 210, 1.5, 2.95, -2.55, 0.1), trimMat);
   scene.add(deck, trimLeft, trimRight);
   const lightMat = new THREE.MeshBasicMaterial({ color: 0xffc56a });
-  lightMat.toneMapped = false;
-  const lightCount = 24;
+  const lightCount = quality === "high" ? 36 : 18;
   const guide = new THREE.InstancedMesh(new THREE.BoxGeometry(0.12, 0.05, 0.22), lightMat, lightCount * 2);
   const dummy = new THREE.Object3D();
   for (let i = 0; i < lightCount; i += 1) {
@@ -572,21 +573,32 @@ export function createFlight(canvas: HTMLCanvasElement, quality: FlightQuality):
   guide.instanceMatrix.needsUpdate = true;
   guide.frustumCulled = false;
   const ARCHES = 5;
-  const pillar = new THREE.InstancedMesh(new THREE.BoxGeometry(0.46, 1, 0.46), stone, ARCHES * 2);
-  const arches = new THREE.InstancedMesh(new THREE.TorusGeometry(7.2, 0.36, 12, 28, Math.PI), stone, ARCHES);
+  const pillar = new THREE.InstancedMesh(new THREE.BoxGeometry(0.42, 1, 0.42), stone, ARCHES * 2);
+  const arches = new THREE.InstancedMesh(new THREE.TorusGeometry(5.4, 0.32, quality === "low" ? 8 : 12, quality === "low" ? 18 : 24, Math.PI), stone, ARCHES);
+  const archCenters: THREE.Vector3[] = [];
+  const archMatrices: THREE.Matrix4[] = [];
+  const pillarCenters: THREE.Vector3[] = [];
+  const pillarMatrices: THREE.Matrix4[] = [];
+  const hidden = new THREE.Matrix4().makeScale(0, 0, 0);
   for (let i = 0; i < ARCHES; i += 1) {
-    fillBasis(22 + i * 32, pathBasis);
-    dummy.position.copy(pathBasis.pos).addScaledVector(pathBasis.up, 0.02);
+    fillBasis(28 + i * 36, pathBasis);
+    const archCenter = pathBasis.pos.clone().addScaledVector(pathBasis.up, 1.4);
+    dummy.position.copy(archCenter);
     dummy.quaternion.copy(pathBasis.quat);
     dummy.scale.set(1, 1, 1);
     dummy.updateMatrix();
     arches.setMatrixAt(i, dummy.matrix);
+    archCenters.push(archCenter);
+    archMatrices.push(dummy.matrix.clone());
     for (const side of [-1, 1]) {
-      dummy.position.copy(pathBasis.pos).addScaledVector(pathBasis.right, side * 7.05).addScaledVector(pathBasis.up, 3.1);
+      const pillarCenter = pathBasis.pos.clone().addScaledVector(pathBasis.right, side * 5.5).addScaledVector(pathBasis.up, 2.6);
+      dummy.position.copy(pillarCenter);
       dummy.quaternion.copy(pathBasis.quat);
-      dummy.scale.set(1, 6.2, 1);
+      dummy.scale.set(1, 5.2, 1);
       dummy.updateMatrix();
       pillar.setMatrixAt(i * 2 + (side < 0 ? 0 : 1), dummy.matrix);
+      pillarCenters.push(pillarCenter);
+      pillarMatrices.push(dummy.matrix.clone());
     }
   }
   arches.instanceMatrix.needsUpdate = true;
@@ -609,10 +621,14 @@ export function createFlight(canvas: HTMLCanvasElement, quality: FlightQuality):
   composer.addPass(bloom);
 
   const shipBasis = makeBasis();
+  const aheadBasis = makeBasis();
   const shipPos = new THREE.Vector3();
   const camPos = new THREE.Vector3();
   const look = new THREE.Vector3();
   const desired = new THREE.Vector3();
+  const seg = new THREE.Vector3();
+  const closest = new THREE.Vector3();
+  const bankQuat = new THREE.Quaternion();
     const tipA = new THREE.Vector3();
   let last = -1;
   let trailPrimed = false;
@@ -649,10 +665,20 @@ export function createFlight(canvas: HTMLCanvasElement, quality: FlightQuality):
     attr.needsUpdate = true;
   }
 
-  function motionTime(seconds: number): number {
-    if (seconds < HOLD_AT) return seconds;
-    if (seconds < HOLD_AT + HOLD_FOR) return HOLD_AT;
-    return seconds - HOLD_FOR;
+  function blocksView(center: THREE.Vector3, reach: number): boolean {
+    if (camPos.distanceToSquared(center) < (reach + 2.4) * (reach + 2.4)) return true;
+    seg.copy(shipPos).sub(camPos);
+    const len2 = Math.max(1e-4, seg.lengthSq());
+    const t = THREE.MathUtils.clamp(closest.copy(center).sub(camPos).dot(seg) / len2, 0, 1);
+    closest.copy(camPos).addScaledVector(seg, t);
+    return closest.distanceToSquared(center) < reach * reach;
+  }
+
+  function clearScenery(mesh: THREE.InstancedMesh, centers: THREE.Vector3[], matrices: THREE.Matrix4[], reach: number) {
+    for (let i = 0; i < centers.length; i += 1) {
+      mesh.setMatrixAt(i, blocksView(centers[i], reach) ? hidden : matrices[i]!);
+    }
+    mesh.instanceMatrix.needsUpdate = true;
   }
 
   function resize() {
@@ -688,34 +714,43 @@ export function createFlight(canvas: HTMLCanvasElement, quality: FlightQuality):
       }
     }
 
-    const holding = seconds >= HOLD_AT && seconds < HOLD_AT + HOLD_FOR;
-    const motion = motionTime(seconds);
-    const s = distanceAt(motion);
+    const s = distanceAt(Math.max(0, seconds));
     fillBasis(s, shipBasis);
-    shipPos.copy(shipBasis.pos).addScaledVector(shipBasis.up, 1.55);
+    fillBasis(s + 4, aheadBasis);
+    const turn = THREE.MathUtils.clamp(shipBasis.forward.dot(aheadBasis.right) * -2.4, -0.4, 0.4);
+    const bob = Math.sin(seconds * 2.4) * 0.14;
+    const surge = THREE.MathUtils.smoothstep(seconds, FLIGHT_SECONDS - 1.45, FLIGHT_SECONDS - 0.7);
+    shipPos.copy(shipBasis.pos).addScaledVector(shipBasis.up, 1.55 + bob).addScaledVector(shipBasis.forward, surge * 0.85);
     ship.position.copy(shipPos);
-    ship.quaternion.copy(shipBasis.quat);
+    bankQuat.setFromAxisAngle(shipBasis.forward, turn);
+    ship.quaternion.copy(bankQuat).multiply(shipBasis.quat);
 
     const pulse = 0.92 + Math.sin(seconds * 22) * 0.08;
-    flameCones[0].scale.set(1, 0.85 + pulse * 0.2, 1);
-    flameCones[1].scale.set(1, 0.9 + pulse * 0.12, 1);
-    flameCones[2].scale.set(1, 0.88 + pulse * 0.1, 1);
-    flameLight.intensity = (quality === "high" ? 3.2 : 2.2) * pulse;
+    const rich = quality === "high" ? 1.28 : 1;
+    const flameStretch = 1 + surge * 0.55;
+    flameCones[0].scale.set(rich, (0.85 + pulse * 0.2) * flameStretch, rich);
+    flameCones[1].scale.set(rich, (0.9 + pulse * 0.12) * flameStretch, rich);
+    flameCones[2].scale.set(rich, (0.88 + pulse * 0.1) * flameStretch, rich);
+    flameLight.intensity = (quality === "high" ? 2.6 : 1.5) * pulse * (1 + surge * 0.35);
 
     if (tips[0]) {
       tips[0].getWorldPosition(tipA);
       if (!trailPrimed) {
         fillTrail(trailA, attrA, tipA);
         trailPrimed = true;
-      } else if (!holding) pushTrail(trailA, attrA, tipA);
+      } else pushTrail(trailA, attrA, tipA);
     }
 
-    const chaseBack = mobile ? 7.4 : 6.2;
+    const chaseBack = (mobile ? 7.4 : 6.2) * (1 - surge * 0.14);
     const chaseSide = mobile ? 4.3 : 3.6;
-    desired.copy(shipPos).addScaledVector(shipBasis.forward, -chaseBack).addScaledVector(shipBasis.right, chaseSide);
-    desired.y = shipPos.y + (mobile ? 6.2 : 5.0);
+    desired.copy(shipPos).addScaledVector(shipBasis.forward, -chaseBack).addScaledVector(shipBasis.right, chaseSide + Math.sin(seconds * 0.7) * 0.32);
+    desired.y = shipPos.y + (mobile ? 6.2 : 5.0) + Math.sin(seconds * 1.1) * 0.16;
     camPos.copy(desired);
-    look.copy(shipPos);
+    look.copy(shipPos).addScaledVector(shipBasis.right, Math.sin(seconds * 0.55) * 0.42).addScaledVector(shipBasis.up, Math.sin(seconds * 0.85) * 0.12);
+    planet.rotation.y = seconds * 0.16;
+    planet.position.x = 22 + Math.sin(seconds * 0.22) * 2.6;
+    clearScenery(arches, archCenters, archMatrices, 6.2);
+    clearScenery(pillar, pillarCenters, pillarMatrices, 3.2);
     camera.position.copy(camPos);
     camera.up.copy(worldUp);
     const nextFov = mobile ? 40 : 34;
@@ -730,6 +765,7 @@ export function createFlight(canvas: HTMLCanvasElement, quality: FlightQuality):
     rim.position.copy(shipPos).add(rimOffset);
     contact.position.copy(shipBasis.pos).addScaledVector(shipBasis.up, 0.08);
     contact.quaternion.setFromUnitVectors(discNormal, shipBasis.up);
+    contact.scale.setScalar(quality === "high" ? 1.55 : 1);
 
     bloom.strength = bloomStrength;
 
