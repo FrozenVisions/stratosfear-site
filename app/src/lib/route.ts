@@ -34,7 +34,9 @@ export function browseHash(genre: string, band: string, q: string): string {
 }
 
 export function navigate(hash: string): void {
-  const next = hash.startsWith("#") ? hash : `#${hash}`;
-  if (location.hash === next) return;
-  location.hash = next;
+  const fragment = hash.startsWith("#") ? hash.slice(1) : hash;
+  const url = new URL(location.href);
+  if (url.hash === `#${fragment}`) return;
+  url.hash = fragment;
+  location.assign(url.href);
 }

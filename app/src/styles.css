@@ -39,9 +39,11 @@ html.boot-done .vault { background: transparent; }
 #boot .boot-head { display: flex; align-items: center; justify-content: center; gap: 0.8rem; }
 #boot .logo-mark { width: 72px; height: 72px; }
 
-.space-bg, .space-veil, .nebula {
-  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+.space-bg, .space-veil, .space-ship, .nebula {
+  position: fixed; inset: 0; pointer-events: none;
 }
+.space-bg, .space-veil, .nebula { z-index: 0; }
+.space-ship { z-index: 1; }
 .space-veil {
   background: radial-gradient(ellipse at 50% 42%, rgba(5, 8, 15, 0.42), rgba(5, 8, 15, 0.78) 72%);
 }
@@ -59,7 +61,7 @@ html.boot-done .vault { background: transparent; }
   to { transform: translate3d(3%, 2%, 0) scale(1.06); }
 }
 
-.vault { position: relative; z-index: 1; min-height: 100vh; }
+.vault { position: relative; z-index: 2; min-height: 100vh; }
 .vault main { animation: none; }
 
 .hud-btn, .btn-primary, .quiet, .primary {
@@ -204,7 +206,7 @@ main { position: relative; z-index: 1; min-height: 100vh; display: flex; flex-di
 .backdrop { position: fixed; inset: 0; z-index: 30; background: rgba(5, 8, 15, 0.62); border: 0; }
 .drawer {
   position: fixed; z-index: 40; top: 0; right: 0; height: 100%; width: min(420px, 100%);
-  overflow: auto; background: #0c1224; border-left: 1px solid rgba(243, 234, 220, 0.28);
+  overflow: auto; background: rgba(12, 18, 36, 0.72); border-left: 1px solid rgba(243, 234, 220, 0.28);
   padding: 1.2rem 1.1rem 2rem; box-shadow: -20px 0 50px rgba(0,0,0,0.45);
 }
 .drawer-close { margin-bottom: 0.8rem; }

@@ -1,16 +1,16 @@
 import { useEffect, useState } from "react";
 
 export function SpaceBackdrop() {
-  const [node, setNode] = useState<HTMLCanvasElement | null>(null);
+  const [sky, setSky] = useState<HTMLCanvasElement | null>(null);
+  const [craft, setCraft] = useState<HTMLCanvasElement | null>(null);
   useEffect(() => {
-    const canvas = node;
-    if (!canvas) return;
+    if (!sky || !craft) return;
     let stop = () => {};
     let dead = false;
     const id = window.requestAnimationFrame(() => {
       void import("./backdrop.ts").then((mod) => {
         if (dead) return;
-        stop = mod.startSpace(canvas);
+        stop = mod.startSpace(sky, craft);
       });
     });
     return () => {
@@ -18,11 +18,12 @@ export function SpaceBackdrop() {
       window.cancelAnimationFrame(id);
       stop();
     };
-  }, [node]);
+  }, [sky, craft]);
   return (
     <>
-      <canvas ref={setNode} className="space-bg" aria-hidden="true" />
+      <canvas ref={setSky} className="space-bg" aria-hidden="true" />
       <div className="space-veil" aria-hidden="true" />
+      <canvas ref={setCraft} className="space-ship" aria-hidden="true" />
     </>
   );
 }
