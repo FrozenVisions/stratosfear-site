@@ -1,5 +1,6 @@
 const TAU = Math.PI * 2;
-const RES = 3;
+const RES = 6;
+const SHIP_LENGTH = 52;
 
 type Star = { x: number; y: number; r: number; a: number; depth: number; tw: number };
 type Tint = "cream" | "teal" | "violet";
@@ -69,36 +70,80 @@ function catmull(t: number, pts: [number, number][]): { x: number; y: number } {
   return { x: axis(0), y: axis(1) };
 }
 
+type Sample = { x: number; y: number; d: number };
+let phoneCache: { w: number; h: number; samples: Sample[]; length: number } | null = null;
+
+function phoneKnots(w: number, h: number): [number, number][] {
+  const pad = 50;
+  const left = pad;
+  const right = Math.max(left + 80, w - pad);
+  const high = Math.max(96, Math.min(150, h * 0.16));
+  const lane = h * 0.4;
+  const mid = h * 0.56;
+  const low = Math.min(h - pad, h * 0.74);
+  return [
+    [left, mid],
+    [left, low],
+    [w * 0.42, Math.min(h - pad, low + 18)],
+    [right, low],
+    [right, mid],
+    [right, lane],
+    [w * 0.62, lane - 12],
+    [left, lane],
+    [left, high],
+    [left + 28, high + 10],
+    [right, lane],
+    [right, mid],
+  ];
+}
+
+function phoneSamples(w: number, h: number): { samples: Sample[]; length: number } {
+  if (phoneCache && phoneCache.w === w && phoneCache.h === h) return phoneCache;
+  const knots = phoneKnots(w, h);
+  const samples: Sample[] = [];
+  let prev = catmull(0, knots);
+  let dist = 0;
+  samples.push({ x: prev.x, y: prev.y, d: 0 });
+  for (let i = 1; i <= 280; i += 1) {
+    const p = catmull((i / 280) * TAU, knots);
+    const step = Math.hypot(p.x - prev.x, p.y - prev.y);
+    const overControls = p.y < h * 0.32 && p.x > 78 && p.x < w - 78;
+    dist += step * (overControls ? 3.4 : 1);
+    samples.push({
+      x: Math.min(w - 36, Math.max(36, p.x)),
+      y: Math.min(h - 36, Math.max(36, p.y)),
+      d: dist,
+    });
+    prev = p;
+  }
+  phoneCache = { w, h, samples, length: dist || 1 };
+  return phoneCache;
+}
+
+function sampleAt(samples: Sample[], length: number, t: number): { x: number; y: number } {
+  const target = ((t % TAU) / TAU) * length;
+  let lo = 0;
+  let hi = samples.length - 1;
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if (samples[mid]!.d < target) lo = mid + 1;
+    else hi = mid;
+  }
+  const b = samples[lo]!;
+  const a = samples[Math.max(0, lo - 1)]!;
+  const span = b.d - a.d || 1;
+  const u = Math.min(1, Math.max(0, (target - a.d) / span));
+  return { x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u };
+}
+
 function flightPoint(t: number, w: number, h: number, narrow: boolean): { x: number; y: number } {
   if (narrow) {
-    const left = 42;
-    const right = w - 42;
-    const low = Math.min(h - 42, h * 0.78);
-    const mid = h * 0.5;
-    const lane = h * 0.38;
-    const high = Math.max(78, Math.min(124, h * 0.15));
-    const p = catmull(t, [
-      [left, low],
-      [w * 0.38, Math.min(h - 40, low + 28)],
-      [w * 0.62, Math.min(h - 40, low + 18)],
-      [right, low],
-      [right, mid],
-      [right, lane],
-      [left, lane],
-      [left, high],
-      [left + 8, high],
-      [w * 0.55, high - 6],
-      [right, lane + 10],
-      [right, mid],
-    ]);
-    return {
-      x: Math.min(w - 30, Math.max(30, p.x)),
-      y: Math.min(h - 30, Math.max(30, p.y)),
-    };
+    const path = phoneSamples(w, h);
+    return sampleAt(path.samples, path.length, t);
   }
   return {
-    x: w * (0.5 + Math.sin(t) * 0.36),
-    y: h * (0.3 + Math.sin(t * 2) * 0.12),
+    x: w * (0.5 + Math.sin(t) * 0.34),
+    y: h * (0.32 + Math.sin(t * 2) * 0.14),
   };
 }
 
@@ -177,9 +222,9 @@ function makePlanet(size: number, tint: Tint, rings: boolean): HTMLCanvasElement
 }
 
 function makeCraft(): { canvas: HTMLCanvasElement; left: number; half: number } {
-  const left = 32;
-  const right = 36;
-  const half = 18;
+  const left = 40;
+  const right = 44;
+  const half = 26;
   const { canvas, ctx } = canvas2d((left + right) * RES, half * 2 * RES);
   const X = (x: number) => (x + left) * RES;
   const Y = (y: number) => (y + half) * RES;
@@ -188,9 +233,9 @@ function makeCraft(): { canvas: HTMLCanvasElement; left: number; half: number } 
 
   const wing = (sign: number) => {
     ctx.beginPath();
-    ctx.moveTo(X(-2), Y(sign * 1.7));
-    ctx.quadraticCurveTo(X(-8), Y(sign * 4.6), X(-11), Y(sign * 5.4));
-    ctx.quadraticCurveTo(X(-12.5), Y(sign * 2.8), X(-16), Y(sign * 1.5));
+    ctx.moveTo(X(2), Y(sign * 2.4));
+    ctx.quadraticCurveTo(X(-6), Y(sign * 7.2), X(-12), Y(sign * 8.4));
+    ctx.quadraticCurveTo(X(-16), Y(sign * 4.2), X(-20), Y(sign * 2.2));
     ctx.closePath();
   };
   const metal = ctx.createLinearGradient(0, Y(-8), 0, Y(8));
@@ -211,52 +256,69 @@ function makeCraft(): { canvas: HTMLCanvasElement; left: number; half: number } 
 
   const hullPath = () => {
     ctx.beginPath();
-    ctx.moveTo(X(26), Y(0));
-    ctx.bezierCurveTo(X(16), Y(-1.15), X(6), Y(-1.85), X(-2), Y(-1.9));
-    ctx.lineTo(X(-18), Y(-1.35));
-    ctx.quadraticCurveTo(X(-22.4), Y(-0.7), X(-22.4), Y(0));
-    ctx.quadraticCurveTo(X(-22.4), Y(0.7), X(-18), Y(1.35));
-    ctx.lineTo(X(-2), Y(1.9));
-    ctx.bezierCurveTo(X(6), Y(1.85), X(16), Y(1.15), X(26), Y(0));
+    ctx.moveTo(X(28), Y(0));
+    ctx.bezierCurveTo(X(18), Y(-2.1), X(8), Y(-3.3), X(0), Y(-3.45));
+    ctx.lineTo(X(-16), Y(-2.7));
+    ctx.quadraticCurveTo(X(-24), Y(-1.5), X(-24), Y(0));
+    ctx.quadraticCurveTo(X(-24), Y(1.5), X(-16), Y(2.7));
+    ctx.lineTo(X(0), Y(3.45));
+    ctx.bezierCurveTo(X(8), Y(3.3), X(18), Y(2.1), X(28), Y(0));
     ctx.closePath();
   };
   hullPath();
-  const hull = ctx.createLinearGradient(0, Y(-2.4), 0, Y(2.4));
-  hull.addColorStop(0, "#f8f3e8");
-  hull.addColorStop(0.38, "#e2d3bc");
-  hull.addColorStop(0.72, "#8f816e");
-  hull.addColorStop(1, "#2e2924");
+  const hull = ctx.createLinearGradient(0, Y(-3.6), 0, Y(3.6));
+  hull.addColorStop(0, "#fbf6ec");
+  hull.addColorStop(0.42, "#e7d8c0");
+  hull.addColorStop(0.78, "#9a8b74");
+  hull.addColorStop(1, "#4e453c");
   ctx.fillStyle = hull;
   ctx.fill();
   ctx.save();
   ctx.clip();
   ctx.strokeStyle = "rgba(255, 250, 242, 0.95)";
-  ctx.lineWidth = 2.4;
+  ctx.lineWidth = RES * 0.7;
   ctx.beginPath();
-  ctx.moveTo(X(18), Y(-0.55));
-  ctx.bezierCurveTo(X(8), Y(-1.7), X(0), Y(-2.05), X(-14), Y(-1.45));
+  ctx.moveTo(X(20), Y(-1.15));
+  ctx.bezierCurveTo(X(10), Y(-2.7), X(2), Y(-3.15), X(-14), Y(-2.35));
   ctx.stroke();
-  ctx.strokeStyle = "rgba(48, 40, 32, 0.55)";
-  ctx.lineWidth = 1.3;
+  ctx.strokeStyle = "rgba(54, 44, 34, 0.55)";
+  ctx.lineWidth = RES * 0.28;
   ctx.beginPath();
-  ctx.moveTo(X(6), Y(0.15));
-  ctx.lineTo(X(-13), Y(0.15));
-  ctx.moveTo(X(-4), Y(-2));
-  ctx.lineTo(X(-4), Y(2));
+  ctx.moveTo(X(8), Y(0.2));
+  ctx.lineTo(X(-14), Y(0.2));
+  ctx.moveTo(X(-2), Y(-3.1));
+  ctx.lineTo(X(-2), Y(3.1));
   ctx.stroke();
   ctx.restore();
   hullPath();
-  ctx.strokeStyle = "rgba(244, 234, 216, 0.95)";
-  ctx.lineWidth = 2.2;
+  ctx.strokeStyle = "rgba(255, 248, 236, 0.95)";
+  ctx.lineWidth = RES * 0.55;
   ctx.stroke();
 
-  ctx.fillStyle = "#16202a";
+  for (const sign of [-1, 1]) {
+    ctx.beginPath();
+    ctx.ellipse(X(-8), Y(sign * 3.5), 3.1 * RES, 1.35 * RES, 0, 0, TAU);
+    const nacelle = ctx.createLinearGradient(0, Y(sign * 2), 0, Y(sign * 5));
+    nacelle.addColorStop(0, "#f4ecdf");
+    nacelle.addColorStop(1, "#5c5146");
+    ctx.fillStyle = nacelle;
+    ctx.fill();
+    ctx.strokeStyle = "rgba(255, 248, 236, 0.8)";
+    ctx.lineWidth = RES * 0.28;
+    ctx.stroke();
+  }
+
+  ctx.fillStyle = "#121820";
   ctx.beginPath();
-  ctx.ellipse(X(7.5), Y(-0.25), 2.3 * RES, 1.15 * RES, 0, 0, TAU);
+  ctx.ellipse(X(10), Y(-0.45), 3.1 * RES, 1.45 * RES, 0, 0, TAU);
   ctx.fill();
-  ctx.strokeStyle = "rgba(198, 228, 224, 0.85)";
-  ctx.lineWidth = 1.4;
+  ctx.strokeStyle = "rgba(214, 236, 232, 0.9)";
+  ctx.lineWidth = RES * 0.32;
   ctx.stroke();
+  ctx.fillStyle = "rgba(236, 248, 246, 0.95)";
+  ctx.beginPath();
+  ctx.ellipse(X(11.2), Y(-0.85), 0.7 * RES, 0.35 * RES, -0.4, 0, TAU);
+  ctx.fill();
   return { canvas, left, half };
 }
 
@@ -279,11 +341,18 @@ export function startSpace(sky: HTMLCanvasElement, craft: HTMLCanvasElement): ()
   let t = 0.6;
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  let sizedW = 0;
+  let sizedH = 0;
+  let sizedDpr = 0;
   function resize() {
     const narrow = Math.min(window.innerWidth, window.innerHeight) < 800;
-    const dpr = Math.min(window.devicePixelRatio || 1, narrow ? 1.25 : 1.5);
+    const dpr = Math.min(window.devicePixelRatio || 1, narrow ? 2.5 : 2);
     const w = Math.max(1, window.innerWidth);
     const h = Math.max(1, window.innerHeight);
+    if (w === sizedW && h === sizedH && dpr === sizedDpr) return;
+    sizedW = w;
+    sizedH = h;
+    sizedDpr = dpr;
     for (const canvas of [sky, craft]) {
       canvas.width = Math.floor(w * dpr);
       canvas.height = Math.floor(h * dpr);
@@ -294,10 +363,11 @@ export function startSpace(sky: HTMLCanvasElement, craft: HTMLCanvasElement): ()
 
   function frame(now: number) {
     if (!alive) return;
+    resize();
     const w = window.innerWidth;
     const h = window.innerHeight;
     const narrow = Math.min(w, h) < 800;
-    if (!reduced) t = (now * (narrow ? 0.00036 : 0.00042)) % TAU;
+    if (!reduced) t = (now * (narrow ? 0.00046 : 0.00042)) % TAU;
     const here = flightPoint(t, w, h, narrow);
     const next = flightPoint(t + 0.12, w, h, narrow);
     const later = flightPoint(t + 0.28, w, h, narrow);
@@ -347,24 +417,38 @@ export function startSpace(sky: HTMLCanvasElement, craft: HTMLCanvasElement): ()
       } else {
         skyC.save();
         skyC.translate(x, y);
-        skyC.strokeStyle = body.tint === "teal" ? "rgba(168, 206, 200, 0.55)" : "rgba(232, 220, 196, 0.5)";
-        skyC.lineWidth = 1;
+        const ink = body.tint === "teal" ? "168, 214, 208" : "236, 224, 200";
         for (let ring = 0; ring < 2; ring += 1) {
           skyC.beginPath();
           skyC.ellipse(0, 0, size, size * 0.42, body.phase + ring * 0.8, 0, TAU);
+          skyC.strokeStyle = `rgba(${ink}, 0.22)`;
+          skyC.lineWidth = 4.5;
+          skyC.stroke();
+          skyC.strokeStyle = `rgba(${ink}, 0.72)`;
+          skyC.lineWidth = 1.15;
           skyC.stroke();
           const ang = (reduced ? body.phase : now * 0.00045 * body.spin) + ring * 2.2;
-          skyC.fillStyle = "rgba(244, 236, 220, 0.9)";
+          const ex = Math.cos(ang) * size;
+          const ey = Math.sin(ang) * size * 0.42;
+          const mote = skyC.createRadialGradient(ex, ey, 0.2, ex, ey, 5);
+          mote.addColorStop(0, "rgba(247, 241, 230, 0.95)");
+          mote.addColorStop(1, "rgba(247, 241, 230, 0)");
+          skyC.fillStyle = mote;
           skyC.beginPath();
-          skyC.arc(Math.cos(ang) * size, Math.sin(ang) * size * 0.42, 1.7, 0, TAU);
+          skyC.arc(ex, ey, 5, 0, TAU);
           skyC.fill();
         }
-        const core = skyC.createRadialGradient(0, 0, 1, 0, 0, 4.2);
-        core.addColorStop(0, "#f7f1e6");
-        core.addColorStop(1, "rgba(120, 140, 150, 0.2)");
-        skyC.fillStyle = core;
+        const halo = skyC.createRadialGradient(0, 0, 1, 0, 0, size * 0.55);
+        halo.addColorStop(0, "rgba(247, 241, 230, 0.95)");
+        halo.addColorStop(0.4, `rgba(${ink}, 0.35)`);
+        halo.addColorStop(1, `rgba(${ink}, 0)`);
+        skyC.fillStyle = halo;
         skyC.beginPath();
-        skyC.arc(0, 0, 4.2, 0, TAU);
+        skyC.arc(0, 0, size * 0.55, 0, TAU);
+        skyC.fill();
+        skyC.fillStyle = "#f7f1e6";
+        skyC.beginPath();
+        skyC.arc(0, 0, 2.4, 0, TAU);
         skyC.fill();
         skyC.restore();
       }
@@ -385,54 +469,65 @@ export function startSpace(sky: HTMLCanvasElement, craft: HTMLCanvasElement): ()
       const prev = trail[i - 1];
       if (!bit || !prev) continue;
       const fade = 1 - i / trail.length;
-      shipC.globalAlpha = fade * 0.22;
+      shipC.globalAlpha = fade * 0.14;
       shipC.strokeStyle = "#b7ddd8";
-      shipC.lineWidth = 5.5 * fade;
+      shipC.lineWidth = 2.4 * fade;
       shipC.beginPath();
       shipC.moveTo(prev.x, prev.y);
       shipC.lineTo(bit.x, bit.y);
       shipC.stroke();
-      shipC.globalAlpha = fade * 0.75;
+      shipC.globalAlpha = fade * 0.55;
       shipC.strokeStyle = "#e7f4f1";
-      shipC.lineWidth = 1.35 * fade;
+      shipC.lineWidth = 0.9 * fade;
       shipC.stroke();
     }
     shipC.globalAlpha = 1;
-    const length = 26 - -22.4;
-    const fit = (narrow ? 40 : 60) / length;
+    const fit = (narrow ? 66 : 86) / SHIP_LENGTH;
     const pulse = reduced ? 0.7 : 0.62 + 0.38 * Math.sin(now * 0.004);
     shipC.save();
     shipC.translate(here.x, here.y);
     shipC.rotate(heading + bank);
     shipC.scale(fit, fit);
-    const glow = shipC.createRadialGradient(-22, 0, 0.4, -22, 0, 8 + pulse * 2);
-    glow.addColorStop(0, `rgba(236, 248, 246, ${0.8 * pulse})`);
-    glow.addColorStop(0.35, `rgba(150, 206, 204, ${0.28 * pulse})`);
+    const glow = shipC.createRadialGradient(-24, 0, 0.4, -24, 0, 7 + pulse * 1.5);
+    glow.addColorStop(0, `rgba(236, 248, 246, ${0.7 * pulse})`);
+    glow.addColorStop(0.4, `rgba(150, 206, 204, ${0.18 * pulse})`);
     glow.addColorStop(1, "rgba(150, 206, 204, 0)");
     shipC.fillStyle = glow;
     shipC.beginPath();
-    shipC.arc(-22, 0, 9 + pulse, 0, TAU);
+    shipC.arc(-24, 0, 7.5 + pulse, 0, TAU);
     shipC.fill();
+    shipC.imageSmoothingEnabled = true;
+    shipC.imageSmoothingQuality = "high";
     shipC.drawImage(ship.canvas, -ship.left, -ship.half, ship.canvas.width / RES, ship.canvas.height / RES);
     shipC.restore();
 
-    if (!reduced && !document.hidden) raf = requestAnimationFrame(frame);
+  }
+
+  function tick(now: number) {
+    if (!alive) return;
+    try {
+      if (!document.hidden) frame(now);
+    } finally {
+      if (alive && !document.hidden && !reduced) raf = requestAnimationFrame(tick);
+    }
   }
 
   function onResize() {
-    resize();
-    frame(performance.now());
+    if (reduced || document.hidden) frame(performance.now());
   }
   function onVisibility() {
     if (document.hidden) {
       cancelAnimationFrame(raf);
       return;
     }
-    if (!reduced) raf = requestAnimationFrame(frame);
+    cancelAnimationFrame(raf);
+    if (reduced) frame(performance.now());
+    else raf = requestAnimationFrame(tick);
   }
 
   resize();
-  frame(performance.now());
+  if (reduced || document.hidden) frame(performance.now());
+  else raf = requestAnimationFrame(tick);
   window.addEventListener("resize", onResize);
   document.addEventListener("visibilitychange", onVisibility);
   return () => {
