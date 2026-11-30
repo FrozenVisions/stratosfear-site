@@ -24,7 +24,7 @@ export function Vault({ route }: { route: Route }) {
   const [sound, setSound] = useState(false);
   const [notice, setNotice] = useState(false);
   const sky = readBrowse(location.hash);
-  const list = route.name === "browse" || (route.name === "record" && sky.layout === "list");
+  const list = sky.layout === "list";
   const recordId = route.name === "record" ? route.id : null;
   const cargoOpen = route.name === "cargo";
   const swipe = route.name === "swipe";
@@ -63,9 +63,10 @@ export function Vault({ route }: { route: Route }) {
   }, [route.name, list]);
 
   function retune(next: Partial<BrowseState>, keepPage = false) {
-    const path = list && route.name !== "record" ? "/browse" : route.name === "record" ? `/record/${recordId}` : "/";
+    const layout = next.layout ?? (list ? "list" : "sky");
+    const path = route.name === "record" ? `/record/${recordId}` : layout === "list" ? "/browse" : "/sky";
     const pageNumber = keepPage ? (next.page ?? sky.page) : 1;
-    navigate(browsePath(path, sky, { ...next, page: pageNumber, layout: list ? "list" : "sky" }));
+    navigate(browsePath(path, sky, { ...next, page: pageNumber, layout }));
   }
 
   function openRecord(id: string) {
