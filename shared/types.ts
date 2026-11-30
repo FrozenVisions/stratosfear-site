@@ -77,22 +77,31 @@ export function formatPrice(pence: number): string {
   }).format(pence / 100);
 }
 
+export type SortId = "newest" | "price-asc" | "price-desc";
+
 export type ProductQuery = {
   genre?: string;
   band?: string;
+  format?: string;
+  grade?: string;
   q?: string;
   status?: string;
+  sort?: SortId | string;
 };
+
+export const PAGE_SIZE = 24;
 
 export function filterProducts(products: readonly Product[], query: ProductQuery): Product[] {
   const q = query.q?.trim().toLowerCase() ?? "";
   const band = query.band && query.band !== "any" ? bandById(query.band) : null;
-  return products.filter((product) => {
+  const matched = products.filter((product) => {
     if (product.pricePence < MIN_PRICE_PENCE) return false;
     if (query.status && product.status !== query.status) return false;
     if (query.genre && query.genre !== "all" && query.genre !== "any" && product.genre !== query.genre) {
       return false;
     }
+    if (query.format && query.format !== "any" && product.format !== query.format) return false;
+    if (query.grade && query.grade !== "any" && product.grade !== query.grade) return false;
     if (band && query.band !== "any" && !band.test(product.pricePence)) return false;
     if (!q) return true;
     return (
@@ -101,6 +110,26 @@ export function filterProducts(products: readonly Product[], query: ProductQuery
       product.catalogNumber.toLowerCase().includes(q)
     );
   });
+  const sort = query.sort || "newest";
+  return matched.slice().sort((a, b) => {
+    if (sort === "price-asc") return a.pricePence - b.pricePence || a.id.localeCompare(b.id);
+    if (sort === "price-desc") return b.pricePence - a.pricePence || a.id.localeCompare(b.id);
+    return (b.year ?? 0) - (a.year ?? 0) || b.id.localeCompare(a.id);
+  });
+}
+
+export function pageOf<T>(items: readonly T[], page: number, size = PAGE_SIZE): {
+  items: T[];
+  page: number;
+  pages: number;
+  total: number;
+  start: number;
+} {
+  const total = items.length;
+  const pages = Math.max(1, Math.ceil(total / size));
+  const safe = Math.min(Math.max(1, page || 1), pages);
+  const start = (safe - 1) * size;
+  return { items: items.slice(start, start + size), page: safe, pages, total, start };
 }
 
 const UUID_RE =

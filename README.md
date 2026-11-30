@@ -99,5 +99,5 @@ Still intentionally off:
 
 - `app/` Vite shop and the causeway flight. `app/public/img/` is the shop mark
 - `index.html`, `assets/`, `img/`, `.nojekyll` at the repo root: the site Pages serves
-- `shared/catalog.ts` fictional example stock
+- `shared/catalog.ts` fictional example stock, about a thousand EXAMPLE rows so the shelves can be tested at scale
 - `worker/` Cloudflare Worker and D1 migration

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { EXAMPLE_PRODUCTS } from "../shared/catalog.ts";
-import { filterProducts, formatPrice, MIN_PRICE_PENCE } from "../shared/types.ts";
+import { filterProducts, formatPrice, MIN_PRICE_PENCE, pageOf } from "../shared/types.ts";
 import { createApp } from "../worker/src/app.ts";
 import { MemoryStore } from "../worker/src/store.ts";
 
@@ -43,6 +43,23 @@ describe("example catalogue", () => {
     assert.ok(low.every((product) => product.pricePence >= 1000 && product.pricePence <= 1500));
     assert.equal(formatPrice(1800), "£18");
     assert.equal(formatPrice(1850), "£18.50");
+  });
+
+  it("filters a thousand example records without a noticeable wait", () => {
+    assert.ok(EXAMPLE_PRODUCTS.length >= 900);
+    assert.ok(EXAMPLE_PRODUCTS.length <= 1200);
+    const started = performance.now();
+    const found = filterProducts(EXAMPLE_PRODUCTS, { genre: "Soul", format: "LP", q: "velvet", sort: "price-asc" });
+    assert.ok(performance.now() - started < 40);
+    assert.ok(found.length >= 1);
+    assert.ok(found.every((product) => product.genre === "Soul" && product.format === "LP"));
+    assert.equal(found[0].title, "Velvet Frequency");
+    const priced = filterProducts(EXAMPLE_PRODUCTS, { sort: "price-desc" });
+    assert.ok(priced[0].pricePence >= priced[priced.length - 1].pricePence);
+    const paged = pageOf(priced, 2);
+    assert.equal(paged.page, 2);
+    assert.equal(paged.items.length, 24);
+    assert.equal(paged.total, priced.length);
   });
 });
 
