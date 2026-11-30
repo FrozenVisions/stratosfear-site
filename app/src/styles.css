@@ -206,9 +206,9 @@ body.sheet-open .sky-label { opacity: 0; }
 .vault.is-list .planet-meta { margin: 0; }
 .cargo-list .sleeve { width: 56px; height: 56px; }
 
-.backdrop { position: fixed; inset: 0; z-index: 30; background: rgba(5, 8, 15, 0.55); border: 0; touch-action: none; }
+.backdrop { position: fixed; inset: 0; z-index: 120; background: rgba(5, 8, 15, 0.55); border: 0; touch-action: none; }
 .drawer {
-  position: fixed; z-index: 40; top: 0; right: 0; height: 100%; width: min(420px, 100%);
+  position: fixed; z-index: 130; top: 0; right: 0; height: 100%; width: min(420px, 100%);
   overflow: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y;
   border-left: 1px solid rgba(243, 234, 220, 0.22);
   padding: 1.2rem 1.1rem 2rem; box-shadow: -20px 0 50px rgba(0,0,0,0.45);
@@ -232,7 +232,19 @@ body.sheet-open .sky-label { opacity: 0; }
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
 }
-.drawer-close { margin-bottom: 0.8rem; }
+.drawer-bar {
+  position: sticky; top: 0; z-index: 3;
+  display: flex; justify-content: flex-end;
+  margin: -0.2rem 0 0.2rem;
+  padding: max(0.35rem, env(safe-area-inset-top)) 0 0.45rem;
+  background: linear-gradient(rgba(7, 9, 16, 0.96), rgba(7, 9, 16, 0));
+}
+.drawer-close {
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid rgba(243, 234, 220, 0.75);
+  background: rgba(12, 16, 28, 0.94); color: var(--cream);
+  font-size: 1.7rem; line-height: 1; padding: 0;
+}
 .turntable { position: relative; width: min(100%, 280px); margin: 0 auto 1rem; }
 .tt-platter {
   border-radius: 50%; overflow: hidden; aspect-ratio: 1;

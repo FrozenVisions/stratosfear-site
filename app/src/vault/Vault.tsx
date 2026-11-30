@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { filterProducts, formatPrice, GENRES, genreLabel, pageOf, PRICE_BANDS } from "../../../shared/types.ts";
 import { Sleeve } from "../components/Sleeve.tsx";
 import { browsePath, readBrowse, type BrowseState } from "../lib/browse.ts";
@@ -62,6 +62,55 @@ export function Vault({ route }: { route: Route }) {
       window.scrollTo(0, scrollY);
     };
   }, [record, cargoOpen]);
+
+  const closeSheet = useRef(closePanel);
+  closeSheet.current = closePanel;
+  const pull = useRef({ y: 0, top: 0, id: -1 });
+
+  useEffect(() => {
+    if (!record && !cargoOpen) return;
+    const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const drawer = document.querySelector<HTMLElement>(".drawer");
+    drawer?.querySelector<HTMLButtonElement>(".drawer-close")?.focus();
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeSheet.current();
+        return;
+      }
+      if (event.key !== "Tab" || !drawer) return;
+      const items = [...drawer.querySelectorAll<HTMLElement>("button, a, input, select, textarea")].filter(
+        (el) => !el.hasAttribute("disabled"),
+      );
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (!first || !last) return;
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      previous?.focus();
+    };
+  }, [record, cargoOpen]);
+
+  function pullStart(event: React.PointerEvent<HTMLElement>) {
+    if (event.pointerType === "mouse") return;
+    pull.current = { y: event.clientY, top: event.currentTarget.scrollTop, id: event.pointerId };
+  }
+  function pullEnd(event: React.PointerEvent<HTMLElement>) {
+    if (pull.current.id !== event.pointerId) return;
+    const dy = event.clientY - pull.current.y;
+    const top = pull.current.top;
+    pull.current.id = -1;
+    if (top <= 0 && dy > 78) closePanel();
+  }
 
   useEffect(() => {
     document.title =
@@ -256,18 +305,19 @@ export function Vault({ route }: { route: Route }) {
       {record ? (
         <>
           <button type="button" className="backdrop" aria-label="Close panel" onClick={closePanel} />
-          <aside className="drawer" role="dialog" aria-modal="true" aria-labelledby="rp-title">
-            <button
-              type="button"
-              className="drawer-close"
-              onClick={(event) => {
-                event.preventDefault();
-                event.stopPropagation();
-                closePanel();
-              }}
-            >
-              Close
-            </button>
+          <aside
+            className="drawer"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="rp-title"
+            onPointerDown={pullStart}
+            onPointerUp={pullEnd}
+          >
+            <div className="drawer-bar">
+              <button type="button" className="drawer-close" aria-label="Close" onClick={closePanel}>
+                <span aria-hidden="true">×</span>
+              </button>
+            </div>
             <div className="turntable">
               <div className="tt-platter">
                 <Sleeve id={record.id} eager sizes="280px" alt="" />
@@ -303,10 +353,19 @@ export function Vault({ route }: { route: Route }) {
       {cargoOpen ? (
         <>
           <button type="button" className="backdrop" aria-label="Close panel" onClick={closePanel} />
-          <aside className="drawer" role="dialog" aria-modal="true" aria-labelledby="cargo-title">
-            <button type="button" className="drawer-close" onClick={closePanel}>
-              Close
-            </button>
+          <aside
+            className="drawer"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="cargo-title"
+            onPointerDown={pullStart}
+            onPointerUp={pullEnd}
+          >
+            <div className="drawer-bar">
+              <button type="button" className="drawer-close" aria-label="Close" onClick={closePanel}>
+                <span aria-hidden="true">×</span>
+              </button>
+            </div>
             <h2 id="cargo-title">Cargo hold</h2>
             <p className="badge">Example stock — preview</p>
             {cargo.records.length === 0 ? (
