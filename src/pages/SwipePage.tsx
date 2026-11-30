@@ -132,13 +132,12 @@ export function SwipePage() {
   return (
     <section className="swipe" aria-labelledby="swipe-title">
       <div className="swipe-top">
-        <button type="button" className="quiet" onClick={() => navigate("/")}>
-          Back to the shop
+        <button type="button" className="hud-btn" onClick={() => navigate("/")}>
+          Back to the sky
         </button>
-        <p className="kicker" style={{ margin: 0 }}>
-          Example stock
-        </p>
+        <p className="badge">Example stock — prototype</p>
       </div>
+      <p className="kicker">Launch bay</p>
       <h2 id="swipe-title">Swipe for records</h2>
 
       {phase === "setup" ? (

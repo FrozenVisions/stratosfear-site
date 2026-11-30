@@ -125,7 +125,6 @@ export function Cutscene({
           if (dead || done.current) return;
           try {
             scene = mod.createFlight(canvas, quality);
-            document.querySelector(".cut-hold")?.remove();
             setPhase("run");
             startClock();
           } catch {
