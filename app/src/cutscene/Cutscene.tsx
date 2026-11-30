@@ -68,8 +68,18 @@ export function Cutscene({
     if (!canvas) return;
     let dead = false;
     let raf = 0;
+    let watch = 0;
     let scene: FlightScene | null = null;
     let useFlat = mode === "flat";
+    const onLost = (event: Event) => {
+      event.preventDefault();
+      finish();
+    };
+    const end = () => {
+      window.clearInterval(watch);
+      canvas.removeEventListener("webglcontextlost", onLost);
+      finish();
+    };
 
     const paintHud = (seconds: number, duration: number) => {
       const p = Math.min(1, seconds / duration);
@@ -79,45 +89,61 @@ export function Cutscene({
     };
 
     const startClock = () => {
-      let lastNow = performance.now();
-      let elapsed = 0;
-      const loop = (now: number) => {
+      const origin = performance.now();
+      let lastTick = origin;
+      const loop = () => {
         if (dead || done.current) return;
-        const step = Math.min(0.05, Math.max(0, (now - lastNow) / 1000));
-        lastNow = now;
-        elapsed += step;
-        const seconds = elapsed;
-        if (useFlat) {
-          const ctx = canvas.getContext("2d");
-          const width = canvas.clientWidth || window.innerWidth;
-          const height = canvas.clientHeight || window.innerHeight;
-          const narrow = Math.min(window.innerWidth, window.innerHeight) < 800;
-          const dpr = Math.min(window.devicePixelRatio || 1, narrow ? 1 : 1.5);
-          const nextW = Math.floor(width * dpr);
-          const nextH = Math.floor(height * dpr);
-          if (canvas.width !== nextW || canvas.height !== nextH) {
-            canvas.width = nextW;
-            canvas.height = nextH;
-          }
-          if (ctx) {
-            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-            const ended = drawFlatFlight(ctx, seconds, width, height);
-            paintHud(seconds, FLAT_SECONDS);
+        const wall = performance.now();
+        if (wall - lastTick > 1000) {
+          end();
+          return;
+        }
+        lastTick = wall;
+        const seconds = (wall - origin) / 1000;
+        try {
+          if (useFlat) {
+            const ctx = canvas.getContext("2d");
+            const width = canvas.clientWidth || window.innerWidth;
+            const height = canvas.clientHeight || window.innerHeight;
+            const narrow = Math.min(window.innerWidth, window.innerHeight) < 800;
+            const dpr = Math.min(window.devicePixelRatio || 1, narrow ? 1 : 1.5);
+            const nextW = Math.floor(width * dpr);
+            const nextH = Math.floor(height * dpr);
+            if (canvas.width !== nextW || canvas.height !== nextH) {
+              canvas.width = nextW;
+              canvas.height = nextH;
+            }
+            if (ctx) {
+              ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+              const ended = drawFlatFlight(ctx, seconds, width, height);
+              paintHud(seconds, FLAT_SECONDS);
+              if (ended) {
+                end();
+                return;
+              }
+            }
+          } else if (scene) {
+            const ended = scene.frame(seconds);
+            paintHud(seconds, FLIGHT_SECONDS);
             if (ended) {
-              finish();
+              end();
               return;
             }
           }
-        } else if (scene) {
-          const ended = scene.frame(seconds);
-          paintHud(seconds, FLIGHT_SECONDS);
-          if (ended) {
-            finish();
-            return;
-          }
+        } catch {
+          end();
+          return;
         }
         raf = requestAnimationFrame(loop);
       };
+      canvas.addEventListener("webglcontextlost", onLost);
+      watch = window.setInterval(() => {
+        if (dead || done.current) {
+          window.clearInterval(watch);
+          return;
+        }
+        if (performance.now() - lastTick > 1000) end();
+      }, 250);
       raf = requestAnimationFrame(loop);
     };
 
@@ -133,16 +159,12 @@ export function Cutscene({
             setPhase("run");
             startClock();
           } catch {
-            useFlat = true;
-            setPhase("run");
-            startClock();
+            end();
           }
         })
         .catch(() => {
           if (dead || done.current) return;
-          useFlat = true;
-          setPhase("run");
-          startClock();
+          end();
         });
     }
 
@@ -151,6 +173,8 @@ export function Cutscene({
     return () => {
       dead = true;
       cancelAnimationFrame(raf);
+      window.clearInterval(watch);
+      canvas.removeEventListener("webglcontextlost", onLost);
       window.removeEventListener("resize", onResize);
       scene?.dispose();
     };
