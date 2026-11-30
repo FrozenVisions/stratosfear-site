@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { EXAMPLE_PRODUCTS } from "../shared/catalog.ts";
 import { filterProducts, formatPrice, MIN_PRICE_PENCE, pageOf } from "../shared/types.ts";
+import { swipeDecision } from "../app/src/lib/swipe.ts";
 import { createApp } from "../worker/src/app.ts";
 import { MemoryStore } from "../worker/src/store.ts";
 
@@ -60,6 +61,16 @@ describe("example catalogue", () => {
     assert.equal(paged.page, 2);
     assert.equal(paged.items.length, 24);
     assert.equal(paged.total, priced.length);
+  });
+
+  it("ranks copper matches on the artist or title and ignores hidden catalogue numbers", () => {
+    const copper = filterProducts(EXAMPLE_PRODUCTS, { q: "copper" });
+    assert.ok(copper.length >= 2);
+    assert.ok(copper.every((product) => `${product.artist} ${product.title}`.toLowerCase().includes("copper")));
+    assert.match(copper[0].artist, /^Copper\b/i);
+    assert.equal(swipeDecision(320, 90), "right");
+    assert.equal(swipeDecision(-320, 90), "left");
+    assert.equal(swipeDecision(4, 90), "tap");
   });
 });
 

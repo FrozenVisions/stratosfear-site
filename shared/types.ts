@@ -103,19 +103,31 @@ export function filterProducts(products: readonly Product[], query: ProductQuery
     if (query.format && query.format !== "any" && product.format !== query.format) return false;
     if (query.grade && query.grade !== "any" && product.grade !== query.grade) return false;
     if (band && query.band !== "any" && !band.test(product.pricePence)) return false;
-    if (!q) return true;
-    return (
-      product.artist.toLowerCase().includes(q) ||
-      product.title.toLowerCase().includes(q) ||
-      product.catalogNumber.toLowerCase().includes(q)
-    );
+    return searchRank(product, q) < 99;
   });
   const sort = query.sort || "newest";
   return matched.slice().sort((a, b) => {
+    if (q) {
+      const rank = searchRank(a, q) - searchRank(b, q);
+      if (rank !== 0) return rank;
+    }
     if (sort === "price-asc") return a.pricePence - b.pricePence || a.id.localeCompare(b.id);
     if (sort === "price-desc") return b.pricePence - a.pricePence || a.id.localeCompare(b.id);
     return (b.year ?? 0) - (a.year ?? 0) || b.id.localeCompare(a.id);
   });
+}
+
+function searchRank(product: Product, q: string): number {
+  if (!q) return 0;
+  const artist = product.artist.toLowerCase();
+  const title = product.title.toLowerCase();
+  if (artist === q || title === q) return 0;
+  if (artist.startsWith(q)) return 1;
+  if (title.startsWith(q)) return 2;
+  const words = `${artist} ${title}`.split(/[^a-z0-9]+/);
+  if (words.includes(q)) return 3;
+  if (artist.includes(q) || title.includes(q)) return 4;
+  return 99;
 }
 
 export function pageOf<T>(items: readonly T[], page: number, size = PAGE_SIZE): {

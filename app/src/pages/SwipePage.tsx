@@ -3,6 +3,7 @@ import { filterProducts, formatPrice, GENRES, genreLabel, PRICE_BANDS, type Pric
 import { Dialog } from "../components/Dialog.tsx";
 import { Sleeve } from "../components/Sleeve.tsx";
 import { navigate } from "../lib/route.ts";
+import { swipeDecision } from "../lib/swipe.ts";
 import { prefersReducedMotion } from "../lib/quality.ts";
 import { useCargo, useCatalog } from "../state.tsx";
 
@@ -20,8 +21,16 @@ export function SwipePage() {
   const [detail, setDetail] = useState<Product | null>(null);
   const [drag, setDrag] = useState({ x: 0, y: 0, active: false });
   const [live, setLive] = useState("");
-  const start = useRef({ x: 0, y: 0, pointer: -1, moved: false });
+  const gesture = useRef({ id: -1, originX: 0, originY: 0, dx: 0, dy: 0, moved: false, suppressClick: false });
   const busy = useRef(false);
+  const phaseRef = useRef(phase);
+  const detailRef = useRef(detail);
+  const indexRef = useRef(index);
+  const deckRef = useRef(deck);
+  phaseRef.current = phase;
+  detailRef.current = detail;
+  indexRef.current = index;
+  deckRef.current = deck;
 
   const genres = useMemo(() => {
     const seen: string[] = [];
@@ -41,32 +50,43 @@ export function SwipePage() {
 
   useEffect(() => {
     function onKey(event: KeyboardEvent) {
-      if (detail) return;
-      if (event.key === "Escape") {
+      const key = event.key;
+      const left = key === "ArrowLeft" || key === "Left";
+      const right = key === "ArrowRight" || key === "Right";
+      if (!left && !right && key !== "Escape" && key !== "Enter") return;
+      if (key === "Escape") {
+        if (detailRef.current) {
+          event.preventDefault();
+          setDetail(null);
+          return;
+        }
         navigate("/");
         return;
       }
-      if (phase !== "deck" || !topRef.current) return;
+      if (detailRef.current || phaseRef.current !== "deck" || !topRef.current) return;
       const tag = document.activeElement?.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
-      if (event.key === "ArrowLeft") {
+      if (left || right) {
         event.preventDefault();
-        void commit("left");
-      } else if (event.key === "ArrowRight") {
-        event.preventDefault();
-        void commit("right");
-      } else if (event.key === "Enter") {
+        event.stopPropagation();
+        void commit(left ? "left" : "right");
+      } else if (key === "Enter") {
         setDetail(topRef.current);
       }
     }
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    window.addEventListener("keydown", onKey, true);
+    return () => window.removeEventListener("keydown", onKey, true);
   });
+
+  function availableDeck(source: Product[]) {
+    const held = new Set(cargo.ids);
+    return source.filter((product) => product.status === "in_stock" && !held.has(product.id));
+  }
 
   function begin(event?: { preventDefault?: () => void; stopPropagation?: () => void }) {
     event?.preventDefault?.();
     event?.stopPropagation?.();
-    const next = filterProducts(products, { genre, band });
+    const next = availableDeck(filterProducts(products, { genre, band }));
     setDeck(next);
     setIndex(0);
     setEmpty(next.length === 0);
@@ -74,11 +94,12 @@ export function SwipePage() {
   }
 
   async function commit(dir: "left" | "right") {
-    const product = topRef.current;
+    const product = deckRef.current[indexRef.current];
     if (!product || busy.current) return;
     busy.current = true;
     const id = product.id;
     const title = product.title;
+    const from = indexRef.current;
     if (dir === "right") {
       const result = await cargo.add(id);
       if (result === "added") setLive(`Added ${title} to the cargo hold`);
@@ -91,8 +112,8 @@ export function SwipePage() {
     if (!reduced) await new Promise((resolve) => window.setTimeout(resolve, 220));
     setDrag({ x: dir === "right" ? window.innerWidth : -window.innerWidth, y: 24, active: false });
     window.setTimeout(() => {
-      const following = index + 1;
-      if (following >= deck.length) {
+      const following = from + 1;
+      if (following >= deckRef.current.length) {
         setEmpty(false);
         setPhase("end");
       }
@@ -104,33 +125,48 @@ export function SwipePage() {
 
   function onPointerDown(event: PointerEvent<HTMLElement>) {
     if (busy.current || event.button !== 0) return;
-    start.current = { x: event.clientX, y: event.clientY, pointer: event.pointerId, moved: false };
+    gesture.current = { id: event.pointerId, originX: event.clientX, originY: event.clientY, dx: 0, dy: 0, moved: false, suppressClick: false };
     setDrag({ x: 0, y: 0, active: true });
     event.currentTarget.setPointerCapture(event.pointerId);
   }
 
   function onPointerMove(event: PointerEvent<HTMLElement>) {
-    if (start.current.pointer !== event.pointerId) return;
-    const x = event.clientX - start.current.x;
-    const y = event.clientY - start.current.y;
-    if (Math.hypot(x, y) > 12) start.current.moved = true;
-    setDrag({ x, y, active: true });
+    if (gesture.current.id !== event.pointerId) return;
+    const dx = event.clientX - gesture.current.originX;
+    const dy = event.clientY - gesture.current.originY;
+    gesture.current.dx = dx;
+    gesture.current.dy = dy;
+    if (Math.hypot(dx, dy) > 12) gesture.current.moved = true;
+    setDrag({ x: dx, y: dy, active: true });
   }
 
   function onPointerUp(event: PointerEvent<HTMLElement>) {
-    if (start.current.pointer !== event.pointerId || !current) return;
-    const x = event.clientX - start.current.x;
-    const moved = start.current.moved;
-    start.current.pointer = -1;
-    const limit = Math.min(120, Math.max(72, (event.currentTarget as HTMLElement).offsetWidth * 0.28));
-    if (!moved) {
+    if (gesture.current.id !== event.pointerId) return;
+    const width = (event.currentTarget as HTMLElement).offsetWidth || 280;
+    const limit = Math.min(120, Math.max(72, width * 0.28));
+    const fromMove = gesture.current.dx;
+    const fromUp = event.clientX - gesture.current.originX;
+    const upLooksReal = event.clientX !== 0 || Math.abs(gesture.current.originX) < 40;
+    const dx = gesture.current.moved ? fromMove : upLooksReal ? fromUp : fromMove;
+    const dragged = gesture.current.moved || Math.abs(dx) > 12 || Math.abs(gesture.current.dy) > 12;
+    gesture.current.id = -1;
+    gesture.current.suppressClick = dragged;
+    const decision = swipeDecision(dx, limit);
+    if (!dragged || decision === "tap") {
       setDrag({ x: 0, y: 0, active: false });
-      setDetail(current);
+      if (!dragged) setDetail(deckRef.current[indexRef.current] ?? null);
       return;
     }
-    if (x >= limit) void commit("right");
-    else if (x <= -limit) void commit("left");
+    if (decision === "right") void commit("right");
+    else if (decision === "left") void commit("left");
     else setDrag({ x: 0, y: 0, active: false });
+  }
+
+  function onClick(event: { preventDefault: () => void; stopPropagation: () => void }) {
+    if (!gesture.current.suppressClick) return;
+    event.preventDefault();
+    event.stopPropagation();
+    gesture.current.suppressClick = false;
   }
 
   const threshold = 90;
@@ -218,6 +254,7 @@ export function SwipePage() {
                   onPointerMove={top ? onPointerMove : undefined}
                   onPointerUp={top ? onPointerUp : undefined}
                   onPointerCancel={top ? onPointerUp : undefined}
+                  onClick={top ? onClick : undefined}
                 >
                   {top ? (
                     <span className="stamp stamp-skip" style={{ opacity: Math.max(0, -tilt) }}>

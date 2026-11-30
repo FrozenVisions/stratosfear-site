@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite --config app/vite.config.ts",
     "dev:api": "wrangler dev --port 8787 --local",
-    "build": "tsc --noEmit -p tsconfig.json && vite build --config app/vite.config.ts && node scripts/publish-pages.mjs",
+    "build": "tsc --noEmit -p tsconfig.json && vite build --config app/vite.config.ts && node --experimental-strip-types scripts/publish-pages.mjs",
     "preview": "vite preview --config app/vite.config.ts --host 127.0.0.1 --port 4173",
     "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.worker.json",
     "test": "node --experimental-strip-types --test tests/*.test.ts",

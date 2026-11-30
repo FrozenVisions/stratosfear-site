@@ -10,3 +10,4 @@ createRoot(root).render(
     <App />
   </StrictMode>,
 );
+document.documentElement.classList.add("boot-done");

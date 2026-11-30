@@ -41,7 +41,12 @@ export function Dialog({
         ref={ref}
         onMouseDown={(event) => event.stopPropagation()}
       >
-        <h2 id="dialog-title">{title}</h2>
+        <div className="modal-bar">
+          <h2 id="dialog-title">{title}</h2>
+          <button type="button" className="hud-btn" onClick={onClose}>
+            Close
+          </button>
+        </div>
         {children}
       </div>
     </div>
