@@ -95,7 +95,7 @@ function stoneTextures(size: number): { map: THREE.CanvasTexture; normal: THREE.
   const map = canvasTex(color, true);
   const normalMap = canvasTex(normal, false);
   const roughMap = canvasTex(rough, false);
-  map.repeat.set(1.1, 0.7);
+  map.repeat.set(1, 1);
   normalMap.repeat.copy(map.repeat);
   roughMap.repeat.copy(map.repeat);
   return { map, normal: normalMap, rough: roughMap };
@@ -159,26 +159,48 @@ function glowTexture(): THREE.CanvasTexture {
   return tex;
 }
 
-function nebulaTexture(): THREE.CanvasTexture {
+function softShadowTexture(): THREE.CanvasTexture {
   const canvas = document.createElement("canvas");
-  canvas.width = 512;
-  canvas.height = 256;
+  canvas.width = 128;
+  canvas.height = 128;
   const ctx = canvas.getContext("2d");
   if (!ctx) throw new Error("No 2D context");
-  ctx.fillStyle = "#070814";
-  ctx.fillRect(0, 0, 512, 256);
-  const blobs: [number, number, string][] = [
-    [120, 80, "rgba(92, 54, 140, 0.85)"],
-    [300, 140, "rgba(36, 92, 110, 0.7)"],
-    [420, 60, "rgba(160, 90, 60, 0.35)"],
-    [200, 180, "rgba(40, 48, 110, 0.55)"],
+  const g = ctx.createRadialGradient(64, 64, 6, 64, 64, 64);
+  g.addColorStop(0, "rgba(28,16,10,0.5)");
+  g.addColorStop(0.4, "rgba(28,16,10,0.22)");
+  g.addColorStop(1, "rgba(28,16,10,0)");
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, 128, 128);
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function nebulaTexture(): THREE.CanvasTexture {
+  const canvas = document.createElement("canvas");
+  canvas.width = 256;
+  canvas.height = 128;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw new Error("No 2D context");
+  const sky = ctx.createLinearGradient(0, 0, 0, 128);
+  sky.addColorStop(0, "#14102a");
+  sky.addColorStop(0.42, "#1c2748");
+  sky.addColorStop(0.72, "#24304a");
+  sky.addColorStop(1, "#2a241c");
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, 256, 128);
+  const blobs: [number, number, string, number][] = [
+    [70, 36, "rgba(120, 70, 170, 0.55)", 70],
+    [180, 48, "rgba(40, 110, 140, 0.4)", 80],
+    [40, 90, "rgba(180, 110, 60, 0.28)", 60],
+    [210, 96, "rgba(90, 50, 120, 0.3)", 55],
   ];
-  for (const [x, y, color] of blobs) {
-    const g = ctx.createRadialGradient(x, y, 8, x, y, 140);
+  for (const [x, y, color, radius] of blobs) {
+    const g = ctx.createRadialGradient(x, y, 4, x, y, radius);
     g.addColorStop(0, color);
     g.addColorStop(1, "rgba(0,0,0,0)");
     ctx.fillStyle = g;
-    ctx.fillRect(0, 0, 512, 256);
+    ctx.fillRect(0, 0, 256, 128);
   }
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
@@ -286,18 +308,18 @@ function buildRocket(quality: FlightQuality, glow: THREE.Texture, hullMap: THREE
   });
   const rimMat = new THREE.MeshBasicMaterial({ color: 0xffe1a8 });
   rimMat.toneMapped = false;
-  const segments = quality === "low" ? 16 : 24;
+  const segments = quality === "low" ? 18 : 28;
   const craft = new THREE.Group();
   // Lathe axis is Y. Rx(+90) turns it into +Z, the ship's forward.
-  // The metal body stops at the shoulder. The red ogive continues that radius to a point.
+  // Short fat body, about 2:1, then a red ogive that continues the same radius to a point.
   const body = new THREE.Mesh(
     new THREE.LatheGeometry(
       [
-        new THREE.Vector2(0.16, 0),
-        new THREE.Vector2(0.3, 0.22),
-        new THREE.Vector2(0.46, 0.55),
-        new THREE.Vector2(0.5, 1.05),
-        new THREE.Vector2(0.5, 2.7),
+        new THREE.Vector2(0.28, 0),
+        new THREE.Vector2(0.5, 0.16),
+        new THREE.Vector2(0.66, 0.42),
+        new THREE.Vector2(0.7, 0.8),
+        new THREE.Vector2(0.7, 1.55),
       ],
       segments,
     ),
@@ -307,11 +329,11 @@ function buildRocket(quality: FlightQuality, glow: THREE.Texture, hullMap: THREE
   const nose = new THREE.Mesh(
     new THREE.LatheGeometry(
       [
-        new THREE.Vector2(0.5, 2.62),
-        new THREE.Vector2(0.44, 3.05),
-        new THREE.Vector2(0.3, 3.5),
-        new THREE.Vector2(0.14, 3.9),
-        new THREE.Vector2(0, 4.25),
+        new THREE.Vector2(0.7, 1.48),
+        new THREE.Vector2(0.55, 1.82),
+        new THREE.Vector2(0.32, 2.15),
+        new THREE.Vector2(0.12, 2.4),
+        new THREE.Vector2(0, 2.58),
       ],
       segments,
     ),
@@ -319,13 +341,13 @@ function buildRocket(quality: FlightQuality, glow: THREE.Texture, hullMap: THREE
   );
   nose.geometry.rotateX(Math.PI / 2);
   craft.add(body, nose);
-  craft.position.z = -2.15;
+  craft.position.z = -1.3;
   ship.add(craft);
 
   const finShape = new THREE.Shape();
-  finShape.moveTo(0.48, -0.05);
-  finShape.lineTo(0.4, 0.42);
-  finShape.lineTo(1.15, 0.62);
+  finShape.moveTo(0.66, 0.02);
+  finShape.lineTo(0.55, 0.62);
+  finShape.lineTo(1.85, 0.95);
   finShape.closePath();
   const finGeo = new THREE.ExtrudeGeometry(finShape, { depth: 0.045, bevelEnabled: false });
   finGeo.translate(0, 0, -0.022);
@@ -333,13 +355,13 @@ function buildRocket(quality: FlightQuality, glow: THREE.Texture, hullMap: THREE
   for (let i = 0; i < 4; i += 1) {
     const fin = new THREE.Mesh(finGeo, livery);
     fin.rotation.z = Math.PI / 4 + (i / 4) * Math.PI * 2;
-    fin.position.z = 0.55;
+    fin.position.z = 0.28;
     craft.add(fin);
   }
 
   const port = new THREE.Mesh(new THREE.SphereGeometry(0.13, 16, 12), glass);
   port.scale.set(0.42, 1, 1);
-  port.position.set(0.48, 0.04, 2.15);
+  port.position.set(0.68, 0.06, 1.15);
   const rim = new THREE.Mesh(new THREE.TorusGeometry(0.145, 0.028, 8, 18), rimMat);
   rim.rotation.y = Math.PI / 2;
   rim.position.copy(port.position);
@@ -362,18 +384,17 @@ function buildRocket(quality: FlightQuality, glow: THREE.Texture, hullMap: THREE
     material.toneMapped = false;
     return material;
   };
-  const innerFlame = new THREE.Mesh(new THREE.ConeGeometry(0.14, 1.6, quality === "low" ? 8 : 12), flameMat(0xfff6d2, 0.95));
-  const outerFlame = new THREE.Mesh(new THREE.ConeGeometry(0.26, 2.7, quality === "low" ? 8 : 12), flameMat(0xff6a1a, 0.55));
+  const innerFlame = new THREE.Mesh(new THREE.ConeGeometry(0.18, 1.15, quality === "low" ? 8 : 12), flameMat(0xfff6d2, 0.95));
+  const outerFlame = new THREE.Mesh(new THREE.ConeGeometry(0.32, 1.7, quality === "low" ? 8 : 12), flameMat(0xff8a2a, 0.5));
   for (const cone of [innerFlame, outerFlame]) {
     cone.rotation.x = -Math.PI / 2;
     craft.add(cone);
   }
-  innerFlame.position.z = -0.85;
-  outerFlame.position.z = -1.35;
+  innerFlame.position.z = -0.55;
+  outerFlame.position.z = -0.75;
 
   const flames: THREE.Sprite[] = [];
-  const flameColors = quality === "low" ? [0xfff6d8, 0xff6a1a] : [0xfff6d8, 0xff9a3a, 0xff5a18];
-  flameColors.forEach((color, index) => {
+  [0xfff4dc, 0xffb15a].forEach((color, index) => {
     const flare = new THREE.Sprite(
       new THREE.SpriteMaterial({
         map: glow,
@@ -383,18 +404,18 @@ function buildRocket(quality: FlightQuality, glow: THREE.Texture, hullMap: THREE
         depthWrite: false,
       }),
     );
-    flare.position.z = -0.7 - index * 0.75;
-    flare.scale.setScalar(0.42 + index * 0.26);
+    flare.position.z = -0.4 - index * 0.35;
+    flare.scale.setScalar(0.4 + index * 0.18);
     flames.push(flare);
     craft.add(flare);
   });
 
-  const flameLight = new THREE.PointLight(0xffa040, 6, 10, 2);
-  flameLight.position.z = -1.1;
+  const flameLight = new THREE.PointLight(0xffb060, 4.5, 6, 2);
+  flameLight.position.z = -0.7;
   craft.add(flameLight);
 
   const nozzleTip = new THREE.Object3D();
-  nozzleTip.position.z = -2.3;
+  nozzleTip.position.z = -1.45;
   craft.add(nozzleTip);
   ship.userData.flames = flames;
   ship.userData.flameCones = [innerFlame, outerFlame];
@@ -426,12 +447,12 @@ export function createFlight(canvas: HTMLCanvasElement, quality: FlightQuality):
   const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04, 0.1, 100, { size: 16 }).texture;
   scene.environment = envTex;
 
-  const stoneMaps = stoneTextures(96);
+  const stoneMaps = stoneTextures(128);
   const stone = new THREE.MeshStandardMaterial({
     map: stoneMaps.map,
     normalMap: stoneMaps.normal,
     roughnessMap: stoneMaps.rough,
-    normalScale: new THREE.Vector2(1.2, 1.2),
+    normalScale: new THREE.Vector2(0.4, 0.4),
     roughness: 0.9,
     metalness: 0.05,
   });
@@ -459,7 +480,7 @@ export function createFlight(canvas: HTMLCanvasElement, quality: FlightQuality):
   planet.position.set(22, 14, -48);
   camera.add(planet);
 
-  const starCount = quality === "low" ? 140 : 280;
+  const starCount = quality === "low" ? 180 : 320;
   const starPos = new Float32Array(starCount * 3);
   for (let i = 0; i < starCount; i += 1) {
     const r = 30 + hash01(i) * 55;
@@ -473,7 +494,7 @@ export function createFlight(canvas: HTMLCanvasElement, quality: FlightQuality):
   starGeo.setAttribute("position", new THREE.BufferAttribute(starPos, 3));
   const stars = new THREE.Points(
     starGeo,
-    new THREE.PointsMaterial({ color: 0xf7f2ea, size: 0.16, sizeAttenuation: true, depthWrite: false }),
+    new THREE.PointsMaterial({ color: 0xf4efe6, size: 0.42, sizeAttenuation: true, depthWrite: false }),
   );
   stars.material.fog = false;
   camera.add(stars);
@@ -501,7 +522,7 @@ export function createFlight(canvas: HTMLCanvasElement, quality: FlightQuality):
       ribbonRight.copy(pathBasis.pos).addScaledVector(pathBasis.right, inner).addScaledVector(pathBasis.up, lift);
       positions.push(ribbonLeft.x, ribbonLeft.y, ribbonLeft.z, ribbonRight.x, ribbonRight.y, ribbonRight.z);
       normals.push(pathBasis.up.x, pathBasis.up.y, pathBasis.up.z, pathBasis.up.x, pathBasis.up.y, pathBasis.up.z);
-      const v = (s - from) * 0.08;
+      const v = (s - from) / 2.6;
       uvs.push(0, v, 1, v);
       if (count > 0) {
         const index = (count - 1) * 2;
@@ -516,11 +537,11 @@ export function createFlight(canvas: HTMLCanvasElement, quality: FlightQuality):
     geometry.setIndex(indices);
     return geometry;
   }
-  const deck = new THREE.Mesh(ribbonGeometry(4, 190, 1.4, 2.7, 2.7, 0.04), stone);
+  const deck = new THREE.Mesh(ribbonGeometry(4, 190, 1.15, 2.7, 2.7, 0.04), stone);
   const trimMat = stone.clone();
   trimMat.color.set(0xd7c4a4);
-  const trimLeft = new THREE.Mesh(ribbonGeometry(4, 190, 1.4, -2.55, 2.95, 0.1), trimMat);
-  const trimRight = new THREE.Mesh(ribbonGeometry(4, 190, 1.4, 2.95, -2.55, 0.1), trimMat);
+  const trimLeft = new THREE.Mesh(ribbonGeometry(4, 190, 1.15, -2.55, 2.95, 0.1), trimMat);
+  const trimRight = new THREE.Mesh(ribbonGeometry(4, 190, 1.15, 2.95, -2.55, 0.1), trimMat);
   scene.add(deck, trimLeft, trimRight);
   const lightMat = new THREE.MeshBasicMaterial({ color: 0xffc56a });
   lightMat.toneMapped = false;
@@ -541,7 +562,7 @@ export function createFlight(canvas: HTMLCanvasElement, quality: FlightQuality):
   guide.frustumCulled = false;
   const ARCHES = 5;
   const pillar = new THREE.InstancedMesh(new THREE.BoxGeometry(0.46, 1, 0.46), stone, ARCHES * 2);
-  const arches = new THREE.InstancedMesh(new THREE.TorusGeometry(7.2, 0.36, 8, 18, Math.PI), stone, ARCHES);
+  const arches = new THREE.InstancedMesh(new THREE.TorusGeometry(7.2, 0.36, 12, 28, Math.PI), stone, ARCHES);
   for (let i = 0; i < ARCHES; i += 1) {
     fillBasis(22 + i * 32, pathBasis);
     dummy.position.copy(pathBasis.pos).addScaledVector(pathBasis.up, 0.02);
@@ -564,8 +585,8 @@ export function createFlight(canvas: HTMLCanvasElement, quality: FlightQuality):
   scene.add(guide, arches, pillar);
 
   const contact = new THREE.Mesh(
-    new THREE.CircleGeometry(1.25, 14),
-    new THREE.MeshBasicMaterial({ color: 0x05060c, transparent: true, opacity: 0.42, depthWrite: false }),
+    new THREE.CircleGeometry(2.15, 40),
+    new THREE.MeshBasicMaterial({ map: softShadowTexture(), transparent: true, depthWrite: false }),
   );
   scene.add(contact);
 
@@ -676,12 +697,12 @@ export function createFlight(canvas: HTMLCanvasElement, quality: FlightQuality):
     const motion = motionTime(seconds);
     const s = distanceAt(motion);
     fillBasis(s, shipBasis);
-    shipPos.copy(shipBasis.pos).addScaledVector(shipBasis.up, 2.05);
+    shipPos.copy(shipBasis.pos).addScaledVector(shipBasis.up, 2.4);
     ship.position.copy(shipPos);
     ship.quaternion.copy(shipBasis.quat);
 
     const pulse = 0.84 + Math.sin(seconds * 28) * 0.16;
-    for (let i = 0; i < flames.length; i += 1) flames[i].scale.setScalar((0.42 + i * 0.22) * pulse);
+    for (let i = 0; i < flames.length; i += 1) flames[i].scale.setScalar((0.36 + i * 0.14) * pulse);
     flameCones[0].scale.set(0.9 * pulse, 0.85 + pulse * 0.2, 0.9 * pulse);
     flameCones[1].scale.set(0.95 * pulse, 0.9 + pulse * 0.18, 0.95 * pulse);
     flameLight.intensity = 5 + pulse * 2.5;
