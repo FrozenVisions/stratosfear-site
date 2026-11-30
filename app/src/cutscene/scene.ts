@@ -142,23 +142,6 @@ function hullTextures(): { map: THREE.CanvasTexture; rough: THREE.CanvasTexture 
   return { map: canvasTex(canvas, true), rough: canvasTex(roughCanvas, false) };
 }
 
-function glowTexture(): THREE.CanvasTexture {
-  const canvas = document.createElement("canvas");
-  canvas.width = 128;
-  canvas.height = 128;
-  const ctx = canvas.getContext("2d");
-  if (!ctx) throw new Error("No 2D context");
-  const g = ctx.createRadialGradient(64, 64, 2, 64, 64, 64);
-  g.addColorStop(0, "rgba(255,244,220,1)");
-  g.addColorStop(0.2, "rgba(255,170,80,0.9)");
-  g.addColorStop(1, "rgba(255,120,40,0)");
-  ctx.fillStyle = g;
-  ctx.fillRect(0, 0, 128, 128);
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  return tex;
-}
-
 function softShadowTexture(): THREE.CanvasTexture {
   const canvas = document.createElement("canvas");
   canvas.width = 128;
@@ -182,18 +165,20 @@ function nebulaTexture(): THREE.CanvasTexture {
   canvas.height = 128;
   const ctx = canvas.getContext("2d");
   if (!ctx) throw new Error("No 2D context");
+  ctx.fillStyle = "#070b18";
+  ctx.fillRect(0, 0, 256, 128);
   const sky = ctx.createLinearGradient(0, 0, 0, 128);
-  sky.addColorStop(0, "#14102a");
-  sky.addColorStop(0.42, "#1c2748");
-  sky.addColorStop(0.72, "#24304a");
-  sky.addColorStop(1, "#2a241c");
+  sky.addColorStop(0, "rgba(18, 14, 42, 0.95)");
+  sky.addColorStop(0.55, "rgba(12, 22, 48, 0.35)");
+  sky.addColorStop(1, "rgba(28, 22, 18, 0.55)");
   ctx.fillStyle = sky;
   ctx.fillRect(0, 0, 256, 128);
   const blobs: [number, number, string, number][] = [
-    [70, 36, "rgba(120, 70, 170, 0.55)", 70],
-    [180, 48, "rgba(40, 110, 140, 0.4)", 80],
-    [40, 90, "rgba(180, 110, 60, 0.28)", 60],
-    [210, 96, "rgba(90, 50, 120, 0.3)", 55],
+    [40, 30, "rgba(122, 82, 179, 0.7)", 90],
+    [150, 55, "rgba(47, 155, 150, 0.55)", 100],
+    [230, 80, "rgba(78, 205, 196, 0.4)", 80],
+    [80, 100, "rgba(160, 90, 60, 0.35)", 70],
+    [200, 20, "rgba(90, 48, 140, 0.5)", 60],
   ];
   for (const [x, y, color, radius] of blobs) {
     const g = ctx.createRadialGradient(x, y, 4, x, y, radius);
@@ -282,7 +267,7 @@ function fillBasis(s: number, basis: Basis): void {
   basis.quat.setFromRotationMatrix(basisMatrix.makeBasis(basis.right, basis.up, basis.forward));
 }
 
-function buildRocket(quality: FlightQuality, glow: THREE.Texture, hullMap: THREE.Texture, hullRough: THREE.Texture): THREE.Group {
+function buildRocket(quality: FlightQuality, hullMap: THREE.Texture, hullRough: THREE.Texture): THREE.Group {
   const ship = new THREE.Group();
   const metal = new THREE.MeshStandardMaterial({
     color: 0xffffff,
@@ -309,7 +294,7 @@ function buildRocket(quality: FlightQuality, glow: THREE.Texture, hullMap: THREE
   });
   const rimMat = new THREE.MeshBasicMaterial({ color: 0xffe1a8 });
   rimMat.toneMapped = false;
-  const segments = quality === "low" ? 18 : 28;
+  const segments = quality === "high" ? 32 : quality === "medium" ? 22 : 16;
   const craft = new THREE.Group();
   // Lathe axis is Y. Rx(+90) turns it into +Z, the ship's forward.
   // Short fat body, about 2:1, then a red ogive that continues the same radius to a point.
@@ -317,10 +302,10 @@ function buildRocket(quality: FlightQuality, glow: THREE.Texture, hullMap: THREE
     new THREE.LatheGeometry(
       [
         new THREE.Vector2(0.28, 0),
-        new THREE.Vector2(0.5, 0.16),
-        new THREE.Vector2(0.66, 0.42),
-        new THREE.Vector2(0.7, 0.8),
-        new THREE.Vector2(0.7, 1.55),
+        new THREE.Vector2(0.48, 0.16),
+        new THREE.Vector2(0.6, 0.42),
+        new THREE.Vector2(0.64, 0.8),
+        new THREE.Vector2(0.64, 1.45),
       ],
       segments,
     ),
@@ -330,11 +315,11 @@ function buildRocket(quality: FlightQuality, glow: THREE.Texture, hullMap: THREE
   const nose = new THREE.Mesh(
     new THREE.LatheGeometry(
       [
-        new THREE.Vector2(0.7, 1.48),
-        new THREE.Vector2(0.55, 1.82),
-        new THREE.Vector2(0.32, 2.15),
-        new THREE.Vector2(0.12, 2.4),
-        new THREE.Vector2(0, 2.58),
+        new THREE.Vector2(0.64, 1.38),
+        new THREE.Vector2(0.46, 1.9),
+        new THREE.Vector2(0.26, 2.45),
+        new THREE.Vector2(0.08, 2.95),
+        new THREE.Vector2(0, 3.35),
       ],
       segments,
     ),
@@ -346,17 +331,25 @@ function buildRocket(quality: FlightQuality, glow: THREE.Texture, hullMap: THREE
   ship.add(craft);
 
   const finShape = new THREE.Shape();
-  finShape.moveTo(0.66, 0.02);
-  finShape.lineTo(0.55, 0.62);
-  finShape.lineTo(1.85, 0.95);
+  finShape.moveTo(0.66, -0.02);
+  finShape.lineTo(0.58, 0.42);
+  finShape.quadraticCurveTo(1.05, 0.48, 1.22, 0.78);
+  finShape.lineTo(0.7, 0.14);
   finShape.closePath();
-  const finGeo = new THREE.ExtrudeGeometry(finShape, { depth: 0.045, bevelEnabled: false });
-  finGeo.translate(0, 0, -0.022);
+  const finGeo = new THREE.ExtrudeGeometry(finShape, {
+    depth: 0.22,
+    bevelEnabled: true,
+    bevelThickness: 0.045,
+    bevelSize: 0.05,
+    bevelSegments: quality === "low" ? 1 : 2,
+    curveSegments: quality === "low" ? 4 : 8,
+  });
+  finGeo.translate(0, 0, -0.11);
   finGeo.rotateX(-Math.PI / 2);
-  for (let i = 0; i < 4; i += 1) {
+  for (let i = 0; i < 3; i += 1) {
     const fin = new THREE.Mesh(finGeo, livery);
-    fin.rotation.z = Math.PI / 4 + (i / 4) * Math.PI * 2;
-    fin.position.z = 0.28;
+    fin.rotation.z = Math.PI / 2 + (i * Math.PI * 2) / 3;
+    fin.position.z = 0.2;
     craft.add(fin);
   }
 
@@ -382,44 +375,27 @@ function buildRocket(quality: FlightQuality, glow: THREE.Texture, hullMap: THREE
       depthWrite: false,
       side: THREE.DoubleSide,
     });
-    material.toneMapped = false;
     return material;
   };
-  const innerFlame = new THREE.Mesh(new THREE.ConeGeometry(0.18, 1.15, quality === "low" ? 8 : 12), flameMat(0xfff6d2, 0.95));
-  const outerFlame = new THREE.Mesh(new THREE.ConeGeometry(0.32, 1.7, quality === "low" ? 8 : 12), flameMat(0xff8a2a, 0.5));
-  for (const cone of [innerFlame, outerFlame]) {
+  const coreFlame = new THREE.Mesh(new THREE.ConeGeometry(0.08, 0.55, quality === "low" ? 8 : 12), flameMat(0xffb03a, 0.8));
+  const midFlame = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.9, quality === "low" ? 8 : 12), flameMat(0xff6414, 0.5));
+  const outerFlame = new THREE.Mesh(new THREE.ConeGeometry(0.22, 1.15, quality === "low" ? 8 : 10), flameMat(0xc42810, 0.28));
+  for (const cone of [outerFlame, midFlame, coreFlame]) {
     cone.rotation.x = -Math.PI / 2;
     craft.add(cone);
   }
-  innerFlame.position.z = -0.55;
-  outerFlame.position.z = -0.75;
+  coreFlame.position.z = -0.32;
+  midFlame.position.z = -0.5;
+  outerFlame.position.z = -0.62;
 
-  const flames: THREE.Sprite[] = [];
-  [0xfff4dc, 0xffb15a].forEach((color, index) => {
-    const flare = new THREE.Sprite(
-      new THREE.SpriteMaterial({
-        map: glow,
-        color,
-        transparent: true,
-        blending: THREE.AdditiveBlending,
-        depthWrite: false,
-      }),
-    );
-    flare.position.z = -0.4 - index * 0.35;
-    flare.scale.setScalar(0.4 + index * 0.18);
-    flames.push(flare);
-    craft.add(flare);
-  });
-
-  const flameLight = new THREE.PointLight(0xffb060, 4.5, 6, 2);
-  flameLight.position.z = -0.7;
+  const flameLight = new THREE.PointLight(0xff8a3a, quality === "high" ? 2.4 : 1.6, 4.2, 2);
+  flameLight.position.z = -0.45;
   craft.add(flameLight);
 
   const nozzleTip = new THREE.Object3D();
-  nozzleTip.position.z = -1.45;
+  nozzleTip.position.z = -1.15;
   craft.add(nozzleTip);
-  ship.userData.flames = flames;
-  ship.userData.flameCones = [innerFlame, outerFlame];
+  ship.userData.flameCones = [coreFlame, midFlame, outerFlame];
   ship.userData.flameLight = flameLight;
   ship.userData.tips = [nozzleTip];
   return ship;
@@ -449,6 +425,7 @@ export function createFlight(canvas: HTMLCanvasElement, quality: FlightQuality):
   scene.environment = envTex;
 
   const stoneMaps = stoneTextures(128);
+  stoneMaps.map.anisotropy = quality === "high" ? 8 : 2;
   const stone = new THREE.MeshStandardMaterial({
     map: stoneMaps.map,
     normalMap: stoneMaps.normal,
@@ -458,8 +435,7 @@ export function createFlight(canvas: HTMLCanvasElement, quality: FlightQuality):
     metalness: 0.05,
   });
   const hull = hullTextures();
-  const glow = glowTexture();
-  const ship = buildRocket(quality, glow, hull.map, hull.rough);
+  const ship = buildRocket(quality, hull.map, hull.rough);
   scene.add(ship);
 
   const camera = new THREE.PerspectiveCamera(46, 1, 0.05, 800);
@@ -481,7 +457,41 @@ export function createFlight(canvas: HTMLCanvasElement, quality: FlightQuality):
   planet.position.set(22, 14, -48);
   camera.add(planet);
 
-  const starCount = quality === "low" ? 180 : 320;
+  const hazeCanvas = document.createElement("canvas");
+  hazeCanvas.width = 128;
+  hazeCanvas.height = 128;
+  const hazeCtx = hazeCanvas.getContext("2d");
+  if (hazeCtx) {
+    const haze = hazeCtx.createRadialGradient(64, 64, 6, 64, 64, 64);
+    haze.addColorStop(0, "rgba(255,255,255,0.85)");
+    haze.addColorStop(1, "rgba(255,255,255,0)");
+    hazeCtx.fillStyle = haze;
+    hazeCtx.fillRect(0, 0, 128, 128);
+  }
+  const hazeMap = new THREE.CanvasTexture(hazeCanvas);
+  const cloudOpacity = quality === "high" ? 0.62 : 0.42;
+  const clouds: [number, number, number, number, number][] = [
+    [-16, 6, -42, 26, 0x7a52b3],
+    [14, 2, -34, 22, 0x2f9b96],
+    [-4, -6, -48, 20, 0x4ecdc4],
+    [8, 12, -55, 18, 0x5a308c],
+  ];
+  for (const [x, y, z, size, color] of clouds) {
+    const material = new THREE.SpriteMaterial({
+      map: hazeMap,
+      color,
+      transparent: true,
+      opacity: cloudOpacity,
+      depthWrite: false,
+    });
+    material.fog = false;
+    const cloud = new THREE.Sprite(material);
+    cloud.position.set(x, y, z);
+    cloud.scale.set(size, size * 0.6, 1);
+    camera.add(cloud);
+  }
+
+  const starCount = quality === "high" ? 420 : quality === "medium" ? 240 : 140;
   const starPos = new Float32Array(starCount * 3);
   for (let i = 0; i < starCount; i += 1) {
     const r = 30 + hash01(i) * 55;
@@ -527,7 +537,7 @@ export function createFlight(canvas: HTMLCanvasElement, quality: FlightQuality):
       uvs.push(0, v, 1, v);
       if (count > 0) {
         const index = (count - 1) * 2;
-        indices.push(index, index + 1, index + 2, index + 1, index + 3, index + 2);
+        indices.push(index, index + 2, index + 1, index + 1, index + 2, index + 3);
       }
       count += 1;
     }
@@ -538,11 +548,11 @@ export function createFlight(canvas: HTMLCanvasElement, quality: FlightQuality):
     geometry.setIndex(indices);
     return geometry;
   }
-  const deck = new THREE.Mesh(ribbonGeometry(4, 190, 1.15, 2.7, 2.7, 0.04), stone);
+  const deck = new THREE.Mesh(ribbonGeometry(4, 210, 1.5, 2.7, 2.7, 0.04), stone);
   const trimMat = stone.clone();
   trimMat.color.set(0xd7c4a4);
-  const trimLeft = new THREE.Mesh(ribbonGeometry(4, 190, 1.15, -2.55, 2.95, 0.1), trimMat);
-  const trimRight = new THREE.Mesh(ribbonGeometry(4, 190, 1.15, 2.95, -2.55, 0.1), trimMat);
+  const trimLeft = new THREE.Mesh(ribbonGeometry(4, 210, 1.5, -2.55, 2.95, 0.1), trimMat);
+  const trimRight = new THREE.Mesh(ribbonGeometry(4, 210, 1.5, 2.95, -2.55, 0.1), trimMat);
   scene.add(deck, trimLeft, trimRight);
   const lightMat = new THREE.MeshBasicMaterial({ color: 0xffc56a });
   lightMat.toneMapped = false;
@@ -593,7 +603,8 @@ export function createFlight(canvas: HTMLCanvasElement, quality: FlightQuality):
 
   const composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
-  const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.34, 0.38, 0.86);
+  const bloomStrength = quality === "high" ? 0.08 : 0.04;
+  const bloom = new UnrealBloomPass(new THREE.Vector2(128, 128), bloomStrength, 0.32, 0.94);
   const bloomDivisor = quality === "low" ? 4 : quality === "medium" ? 3 : 2;
   composer.addPass(bloom);
 
@@ -604,14 +615,12 @@ export function createFlight(canvas: HTMLCanvasElement, quality: FlightQuality):
   const desired = new THREE.Vector3();
     const tipA = new THREE.Vector3();
   let last = -1;
-  let primed = false;
   let trailPrimed = false;
   let tier: FlightQuality = quality;
   let windowMs = 0;
   let windowSum = 0;
   let windowFrames = 0;
   const lockQuality = new URLSearchParams(window.location.search).get("adapt") === "0";
-  const flames = ship.userData.flames as THREE.Sprite[];
   const flameCones = ship.userData.flameCones as THREE.Mesh[];
   const flameLight = ship.userData.flameLight as THREE.PointLight;
   const tips = ship.userData.tips as THREE.Object3D[];
@@ -620,23 +629,8 @@ export function createFlight(canvas: HTMLCanvasElement, quality: FlightQuality):
   const trailGeoA = new THREE.BufferGeometry();
   const attrA = new THREE.BufferAttribute(trailA, 3);
   trailGeoA.setAttribute("position", attrA);
-  const trailMat = new THREE.LineBasicMaterial({ color: 0xffb060, transparent: true, opacity: 0.85 });
+  const trailMat = new THREE.LineBasicMaterial({ color: 0xff7a30, transparent: true, opacity: 0.4 });
   scene.add(new THREE.Line(trailGeoA, trailMat));
-  const sparkCount = quality === "low" ? 8 : quality === "medium" ? 14 : 22;
-  const sparkPos = new Float32Array(sparkCount * 3);
-  const sparkGeo = new THREE.BufferGeometry();
-  const sparkAttr = new THREE.BufferAttribute(sparkPos, 3);
-  sparkGeo.setAttribute("position", sparkAttr);
-  const sparkMat = new THREE.PointsMaterial({
-    color: 0xffa040,
-    size: 0.32,
-    map: glow,
-    transparent: true,
-    blending: THREE.AdditiveBlending,
-    depthWrite: false,
-    sizeAttenuation: true,
-  });
-  scene.add(new THREE.Points(sparkGeo, sparkMat));
 
   function pushTrail(data: Float32Array, attr: THREE.BufferAttribute, point: THREE.Vector3) {
     data.copyWithin(3, 0, (trailLen - 1) * 3);
@@ -698,15 +692,15 @@ export function createFlight(canvas: HTMLCanvasElement, quality: FlightQuality):
     const motion = motionTime(seconds);
     const s = distanceAt(motion);
     fillBasis(s, shipBasis);
-    shipPos.copy(shipBasis.pos).addScaledVector(shipBasis.up, 2.4);
+    shipPos.copy(shipBasis.pos).addScaledVector(shipBasis.up, 1.55);
     ship.position.copy(shipPos);
     ship.quaternion.copy(shipBasis.quat);
 
-    const pulse = 0.84 + Math.sin(seconds * 28) * 0.16;
-    for (let i = 0; i < flames.length; i += 1) flames[i].scale.setScalar((0.36 + i * 0.14) * pulse);
-    flameCones[0].scale.set(0.9 * pulse, 0.85 + pulse * 0.2, 0.9 * pulse);
-    flameCones[1].scale.set(0.95 * pulse, 0.9 + pulse * 0.18, 0.95 * pulse);
-    flameLight.intensity = 5 + pulse * 2.5;
+    const pulse = 0.92 + Math.sin(seconds * 22) * 0.08;
+    flameCones[0].scale.set(1, 0.85 + pulse * 0.2, 1);
+    flameCones[1].scale.set(1, 0.9 + pulse * 0.12, 1);
+    flameCones[2].scale.set(1, 0.88 + pulse * 0.1, 1);
+    flameLight.intensity = (quality === "high" ? 3.2 : 2.2) * pulse;
 
     if (tips[0]) {
       tips[0].getWorldPosition(tipA);
@@ -714,28 +708,17 @@ export function createFlight(canvas: HTMLCanvasElement, quality: FlightQuality):
         fillTrail(trailA, attrA, tipA);
         trailPrimed = true;
       } else if (!holding) pushTrail(trailA, attrA, tipA);
-      for (let i = 0; i < sparkCount; i += 1) {
-        const src = Math.min(trailLen - 1, Math.floor((i / sparkCount) * trailLen));
-        const wobble = Math.sin(seconds * 18 + i * 1.7) * 0.16;
-        sparkPos[i * 3] = trailA[src * 3] + shipBasis.right.x * wobble;
-        sparkPos[i * 3 + 1] = trailA[src * 3 + 1] + Math.cos(seconds * 14 + i) * 0.1;
-        sparkPos[i * 3 + 2] = trailA[src * 3 + 2] + shipBasis.right.z * wobble;
-      }
-      sparkAttr.needsUpdate = true;
     }
 
-    const chaseBack = mobile ? 11.5 : 8.6;
-    const chaseUp = mobile ? 4.4 : 3.6;
-    const chaseSide = mobile ? 3.6 : 3.3;
-    desired.copy(shipPos).addScaledVector(shipBasis.forward, -chaseBack).addScaledVector(shipBasis.up, chaseUp).addScaledVector(shipBasis.right, chaseSide);
-    if (!primed) {
-      camPos.copy(desired);
-      primed = true;
-    } else camPos.lerp(desired, holding ? 1 : 1 - Math.exp(-6 * dt));
-    look.copy(shipPos).addScaledVector(shipBasis.forward, 0.2);
+    const chaseBack = mobile ? 7.4 : 6.2;
+    const chaseSide = mobile ? 4.3 : 3.6;
+    desired.copy(shipPos).addScaledVector(shipBasis.forward, -chaseBack).addScaledVector(shipBasis.right, chaseSide);
+    desired.y = shipPos.y + (mobile ? 6.2 : 5.0);
+    camPos.copy(desired);
+    look.copy(shipPos);
     camera.position.copy(camPos);
     camera.up.copy(worldUp);
-    const nextFov = mobile ? 42 : 28;
+    const nextFov = mobile ? 40 : 34;
     if (Math.abs(camera.fov - nextFov) > 0.2) {
       camera.fov = nextFov;
       camera.updateProjectionMatrix();
@@ -748,7 +731,7 @@ export function createFlight(canvas: HTMLCanvasElement, quality: FlightQuality):
     contact.position.copy(shipBasis.pos).addScaledVector(shipBasis.up, 0.08);
     contact.quaternion.setFromUnitVectors(discNormal, shipBasis.up);
 
-    bloom.strength = 0.34;
+    bloom.strength = bloomStrength;
 
     composer.render();
     return seconds >= FLIGHT_SECONDS;
