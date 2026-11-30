@@ -8,7 +8,7 @@ The spaceship, stone causeway, sleeve art and flat-flight fallback are generated
 
 ## three.js
 
-The flight uses [three.js](https://github.com/mrdoob/three.js) (MIT), including `RoomEnvironment`, which is only a lighting rig and is never drawn as a visible set. See `node_modules/three/LICENSE`.
+The flight uses [three.js](https://github.com/mrdoob/three.js) (MIT), including its bloom pass. See `node_modules/three/LICENSE`.
 
 ## Fonts
 

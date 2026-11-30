@@ -87,7 +87,8 @@ export function Cutscene({
           const ctx = canvas.getContext("2d");
           const width = canvas.clientWidth || window.innerWidth;
           const height = canvas.clientHeight || window.innerHeight;
-          const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+          const narrow = Math.min(window.innerWidth, window.innerHeight) < 800;
+          const dpr = Math.min(window.devicePixelRatio || 1, narrow ? 1 : 1.5);
           const nextW = Math.floor(width * dpr);
           const nextH = Math.floor(height * dpr);
           if (canvas.width !== nextW || canvas.height !== nextH) {
