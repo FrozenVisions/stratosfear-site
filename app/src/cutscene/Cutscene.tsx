@@ -79,10 +79,14 @@ export function Cutscene({
     };
 
     const startClock = () => {
-      const t0 = performance.now();
+      let lastNow = performance.now();
+      let elapsed = 0;
       const loop = (now: number) => {
         if (dead || done.current) return;
-        const seconds = (now - t0) / 1000;
+        const step = Math.min(0.05, Math.max(0, (now - lastNow) / 1000));
+        lastNow = now;
+        elapsed += step;
+        const seconds = elapsed;
         if (useFlat) {
           const ctx = canvas.getContext("2d");
           const width = canvas.clientWidth || window.innerWidth;
