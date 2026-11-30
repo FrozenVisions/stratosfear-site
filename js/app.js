@@ -225,6 +225,23 @@
     Prog: "Entering the Prog / Krautrock constellation",
   };
 
+  const PRICE_BANDS = [
+    { id: "10-15", label: "£10–15", match: (p) => p >= 10 && p <= 15 },
+    { id: "15-20", label: "£15–20", match: (p) => p > 15 && p <= 20 },
+    { id: "20plus", label: "£20+", match: (p) => p > 20 },
+    { id: "any", label: "Any", match: (p) => p >= 10 },
+  ];
+
+  function genreName(genre) {
+    if (genre === "any" || genre === "all") return "Any";
+    if (genre === "Prog") return "Prog / Krautrock";
+    return genre;
+  }
+
+  function bandById(id) {
+    return PRICE_BANDS.find((band) => band.id === id) || PRICE_BANDS[PRICE_BANDS.length - 1];
+  }
+
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const $ = (id) => document.getElementById(id);
 
@@ -257,7 +274,26 @@
     viewToggle: $("view-toggle"),
     noResults: $("no-results"),
     warp: $("warp"),
+    warpCaught: $("warp-caught"),
+    warpSkip: $("warp-skip"),
     turntable: $("turntable"),
+    swipe: $("swipe"),
+    swipeSetup: $("swipe-setup"),
+    swipeDeck: $("swipe-deck"),
+    swipeEnd: $("swipe-end"),
+    swipeClose: $("swipe-close"),
+    swipeGo: $("swipe-go"),
+    swipeRetune: $("swipe-retune"),
+    swipeToCargo: $("swipe-to-cargo"),
+    genreChips: $("genre-chips"),
+    priceChips: $("price-chips"),
+    deckStack: $("deck-stack"),
+    deckSummary: $("deck-summary"),
+    deckLive: $("deck-live"),
+    deckSkip: $("deck-skip"),
+    deckTake: $("deck-take"),
+    swipeEndCopy: $("swipe-end-copy"),
+    shopTitle: $("shop-title"),
   };
 
   const CART_KEY = "stratosfear-cargo-v1";
@@ -286,6 +322,16 @@
   let lastFocus = null;
   let planetsLoaded = false;
   let webglOk = false;
+  let currentFlight = null;
+  let swipeOpen = false;
+  let swipeReturn = null;
+  let chosenGenre = "any";
+  let chosenBand = "any";
+  let deckIds = [];
+  let deckPos = 0;
+  let deckBusy = false;
+  let deckDrag = null;
+  let commitToken = 0;
 
   /* ---------- Starfield, parallax, shooting stars, warp streaks ---------- */
   const ctx = els.canvas.getContext("2d", { alpha: true });
@@ -529,6 +575,7 @@
   function filteredRecords() {
     const q = searchQuery;
     return RECORDS.filter((r) => {
+      if (r.price < 10) return false;
       if (currentGenre !== "all" && r.genre !== currentGenre) return false;
       if (!q) return true;
       return r.artist.toLowerCase().includes(q) || r.title.toLowerCase().includes(q);
@@ -736,12 +783,19 @@
   }
 
   /* ---------- Cargo ---------- */
-  function addToCargo() {
-    if (!openRecordId || cart.includes(openRecordId)) return;
-    cart.push(openRecordId);
+  function addRecordToCargo(id) {
+    if (!id || !BY_ID[id] || cart.includes(id)) return false;
+    cart.push(id);
     updateCargo();
-    els.addCargo.textContent = "In the cargo hold";
-    els.addCargo.disabled = true;
+    if (openRecordId === id) {
+      els.addCargo.textContent = "In the cargo hold";
+      els.addCargo.disabled = true;
+    }
+    return true;
+  }
+
+  function addToCargo() {
+    addRecordToCargo(openRecordId);
   }
 
   function removeFromCargo(id) {
@@ -787,6 +841,7 @@
       els.cargoList.appendChild(li);
     }
     els.cargoTotal.textContent = POUND.format(total);
+    syncDeckHoldBadge();
   }
 
   /**
@@ -823,10 +878,11 @@
     const open = !els.recordPanel.hidden ? els.recordPanel
       : !els.cargoPanel.hidden ? els.cargoPanel
       : !els.notice.hidden ? els.notice
+      : swipeOpen ? els.swipe
       : null;
     if (!open) return;
     const list = [...open.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')]
-      .filter((el) => !el.disabled);
+      .filter((el) => !el.disabled && !el.closest("[hidden]"));
     if (!list.length) return;
     const first = list[0];
     const last = list[list.length - 1];
@@ -843,6 +899,10 @@
     lastFocus = document.activeElement;
     els.backdrop.hidden = false;
     panel.hidden = false;
+    if (swipeOpen && els.swipe) {
+      els.swipe.setAttribute("aria-hidden", "true");
+      if ("inert" in els.swipe) els.swipe.inert = true;
+    }
     const closeBtn = panel.querySelector(".drawer-close, #notice-ok");
     if (closeBtn) closeBtn.focus();
   }
@@ -857,6 +917,10 @@
     els.noticeLinks.replaceChildren();
     els.turntable.classList.remove("is-playing");
     document.querySelectorAll(".planet-fly").forEach((n) => n.remove());
+    if (swipeOpen && els.swipe) {
+      els.swipe.removeAttribute("aria-hidden");
+      if ("inert" in els.swipe) els.swipe.inert = false;
+    }
     if (wasOpen && lastFocus && typeof lastFocus.focus === "function") {
       lastFocus.focus();
     }
@@ -890,33 +954,393 @@
     showOverlay(els.notice);
   }
 
-  /* ---------- Launch (warp-speed) ---------- */
-  function launch() {
-    if (reduced || skipIntro) {
-      els.gate.hidden = true;
-      els.cosmos.hidden = false;
-      els.cosmos.classList.add("is-arriving");
-      starBoost = 1;
-      refreshCatalog();
-      return;
+  /* ---------- Launch (causeway flight) ---------- */
+  function revealShop() {
+    els.gate.hidden = true;
+    els.gate.style.opacity = "";
+    els.cosmos.hidden = false;
+    els.cosmos.classList.add("is-arriving", "is-here");
+    starBoost = 1;
+    refreshCatalog();
+    if (els.shopTitle) els.shopTitle.focus({ preventScroll: true });
+  }
+
+  function fadeGateThenShop() {
+    const t0 = performance.now();
+    function step(now) {
+      const k = Math.min(1, (now - t0) / 420);
+      els.gate.style.opacity = String(1 - k);
+      if (k < 1) requestAnimationFrame(step);
+      else revealShop();
     }
-    starBoost = 14;
+    requestAnimationFrame(step);
+  }
+
+  function landFromFlight() {
+    els.warp.classList.add("is-leaving");
+    window.setTimeout(() => {
+      els.warp.classList.remove("is-on", "is-leaving");
+      els.warp.hidden = true;
+      document.body.classList.remove("is-warp");
+      currentFlight = null;
+      revealShop();
+    }, 520);
+  }
+
+  function beginFlight() {
     document.body.classList.add("is-warp");
+    els.gate.hidden = true;
     els.warp.hidden = false;
     els.warp.classList.add("is-on");
-    els.gate.classList.add("is-leaving");
-    els.cosmos.hidden = false;
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => els.cosmos.classList.add("is-arriving"));
+    els.warp.classList.remove("is-leaving");
+    if (els.warpCaught) els.warpCaught.textContent = "Glowing records caught: 0";
+    starBoost = 8;
+    loadPlanets(() => {});
+    if (els.warpSkip) els.warpSkip.focus();
+    let settled = false;
+    currentFlight = window.StratosfearCauseway.start({
+      root: els.warp,
+      canvas: $("warp-canvas"),
+      onCatch(n) {
+        if (els.warpCaught) els.warpCaught.textContent = "Glowing records caught: " + n;
+      },
+      onDone() {
+        if (settled) return;
+        settled = true;
+        landFromFlight();
+      },
     });
-    setTimeout(() => {
-      els.gate.hidden = true;
-      document.body.classList.remove("is-warp");
-      els.warp.classList.remove("is-on");
-      els.warp.hidden = true;
-      starBoost = 1;
-    }, 1100);
-    refreshCatalog();
+  }
+
+  function launch() {
+    if (skipIntro) {
+      revealShop();
+      return;
+    }
+    if (reduced || !window.StratosfearCauseway) {
+      fadeGateThenShop();
+      return;
+    }
+    beginFlight();
+  }
+
+  /* ---------- Swipe deck ---------- */
+  function stockGenres() {
+    const seen = [];
+    RECORDS.forEach((rec) => {
+      if (rec.price < 10) return;
+      if (!seen.includes(rec.genre)) seen.push(rec.genre);
+    });
+    return seen;
+  }
+
+  function fillChips(host, items, current, onPick) {
+    host.replaceChildren();
+    items.forEach((item) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "chip";
+      btn.dataset.value = item.id;
+      btn.textContent = item.label;
+      btn.setAttribute("aria-pressed", item.id === current ? "true" : "false");
+      btn.addEventListener("click", () => {
+        onPick(item.id);
+        const again = host.querySelector('[data-value="' + CSS.escape(item.id) + '"]');
+        if (again) again.focus();
+      });
+      host.appendChild(btn);
+    });
+  }
+
+  function renderSwipeChips() {
+    const genres = [{ id: "any", label: "Any" }].concat(
+      stockGenres().map((genre) => ({ id: genre, label: genreName(genre) }))
+    );
+    fillChips(els.genreChips, genres, chosenGenre, (id) => {
+      chosenGenre = id;
+      renderSwipeChips();
+    });
+    fillChips(
+      els.priceChips,
+      PRICE_BANDS.map((band) => ({ id: band.id, label: band.label })),
+      chosenBand,
+      (id) => {
+        chosenBand = id;
+        renderSwipeChips();
+      }
+    );
+  }
+
+  function announceDeck(text) {
+    if (!els.deckLive) return;
+    els.deckLive.textContent = "";
+    requestAnimationFrame(() => {
+      els.deckLive.textContent = text;
+    });
+  }
+
+  function showSwipeSetup() {
+    els.swipeSetup.hidden = false;
+    els.swipeDeck.hidden = true;
+    els.swipeEnd.hidden = true;
+    deckBusy = false;
+    deckDrag = null;
+    renderSwipeChips();
+  }
+
+  function showSwipeEnd(empty) {
+    els.swipeSetup.hidden = true;
+    els.swipeDeck.hidden = true;
+    els.swipeEnd.hidden = false;
+    els.swipeEndCopy.textContent = empty
+      ? "Nothing in that corner of the sky. Try another genre or price."
+      : "You've seen every record for this choice. Change genre or price, or look in the cargo hold.";
+    els.swipeRetune.focus();
+  }
+
+  function openSwipe(from) {
+    swipeReturn = from || document.activeElement;
+    swipeOpen = true;
+    els.swipe.hidden = false;
+    document.body.classList.add("is-swipe");
+    els.cosmos.setAttribute("aria-hidden", "true");
+    if ("inert" in els.cosmos) els.cosmos.inert = true;
+    showSwipeSetup();
+    els.swipeClose.focus();
+  }
+
+  function closeSwipe() {
+    if (!swipeOpen) return;
+    swipeOpen = false;
+    deckBusy = false;
+    deckDrag = null;
+    els.swipe.hidden = true;
+    document.body.classList.remove("is-swipe");
+    els.cosmos.removeAttribute("aria-hidden");
+    if ("inert" in els.cosmos) els.cosmos.inert = false;
+    if (swipeReturn && typeof swipeReturn.focus === "function") swipeReturn.focus();
+  }
+
+  function deckCover(rec) {
+    const wrap = document.createElement("div");
+    wrap.className = "deck-cover";
+    wrap.setAttribute("aria-hidden", "true");
+    wrap.appendChild(coverLayers(rec));
+    wrap.appendChild(grooves());
+    const hole = document.createElement("span");
+    hole.className = "hole";
+    wrap.appendChild(hole);
+    return wrap;
+  }
+
+  function syncDeckHoldBadge() {
+    if (!els.deckStack) return;
+    const card = els.deckStack.querySelector(".is-top");
+    if (!card) return;
+    const badge = card.querySelector(".in-hold");
+    if (!badge) return;
+    badge.hidden = !cart.includes(card.dataset.id);
+  }
+
+  function thresholdFor(card) {
+    return Math.min(120, Math.max(72, card.offsetWidth * 0.28));
+  }
+
+  function paintDrag(card, dx, dy) {
+    const rot = dx / 16;
+    card.style.transition = "none";
+    card.style.transform = "translate3d(" + dx + "px, " + dy + "px, 0) rotate(" + rot + "deg)";
+    const t = Math.max(-1, Math.min(1, dx / thresholdFor(card)));
+    card.style.opacity = String(1 - Math.abs(t) * 0.2);
+    const skip = card.querySelector(".stamp-skip");
+    const cargo = card.querySelector(".stamp-cargo");
+    if (skip) skip.style.opacity = String(Math.max(0, -t));
+    if (cargo) cargo.style.opacity = String(Math.max(0, t));
+  }
+
+  function snapCard(card) {
+    card.style.transition = "transform 220ms cubic-bezier(0.22, 0.61, 0.36, 1), opacity 220ms ease";
+    card.style.transform = "";
+    card.style.opacity = "";
+    const skip = card.querySelector(".stamp-skip");
+    const cargo = card.querySelector(".stamp-cargo");
+    if (skip) skip.style.opacity = "0";
+    if (cargo) cargo.style.opacity = "0";
+  }
+
+  function advanceDeck() {
+    deckPos += 1;
+    deckBusy = false;
+    deckDrag = null;
+    if (deckPos >= deckIds.length) showSwipeEnd(false);
+    else renderDeck();
+  }
+
+  function commitCard(card, dir, rec) {
+    if (deckBusy || !rec) return;
+    deckBusy = true;
+    const token = ++commitToken;
+    if (dir === "right") {
+      if (cart.includes(rec.id)) announceDeck("Already in the cargo hold. " + rec.title);
+      else if (addRecordToCargo(rec.id)) announceDeck("Added " + rec.title + " to the cargo hold");
+    } else {
+      announceDeck("Skipped " + rec.title);
+    }
+    const motionOff = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const finish = () => {
+      if (token !== commitToken) return;
+      commitToken += 1;
+      advanceDeck();
+    };
+    if (motionOff) {
+      finish();
+      return;
+    }
+    const sign = dir === "right" ? 1 : -1;
+    card.style.transition = "transform 280ms ease, opacity 280ms ease";
+    card.style.transform = "translate3d(" + (sign * (window.innerWidth + 48)) + "px, 36px, 0) rotate(" + (sign * 16) + "deg)";
+    card.style.opacity = "0";
+    card.addEventListener("transitionend", finish, { once: true });
+    window.setTimeout(finish, 360);
+  }
+
+  function bindTopCard(card, rec) {
+    card.addEventListener("pointerdown", (e) => {
+      if (deckBusy) return;
+      if (e.button != null && e.button !== 0) return;
+      deckDrag = {
+        id: e.pointerId,
+        x: e.clientX,
+        y: e.clientY,
+        dx: 0,
+        dy: 0,
+        moved: false,
+      };
+      try { card.setPointerCapture(e.pointerId); } catch (_) {}
+    });
+    card.addEventListener("pointermove", (e) => {
+      if (!deckDrag || e.pointerId !== deckDrag.id || deckBusy) return;
+      deckDrag.dx = e.clientX - deckDrag.x;
+      deckDrag.dy = e.clientY - deckDrag.y;
+      if (Math.hypot(deckDrag.dx, deckDrag.dy) > 12) deckDrag.moved = true;
+      paintDrag(card, deckDrag.dx, deckDrag.dy);
+    });
+    const endPointer = (e) => {
+      if (!deckDrag || e.pointerId !== deckDrag.id) return;
+      const dx = deckDrag.dx;
+      const moved = deckDrag.moved;
+      deckDrag = null;
+      if (deckBusy) return;
+      if (!moved) {
+        snapCard(card);
+        openRecord(rec.id);
+        return;
+      }
+      const limit = thresholdFor(card);
+      if (dx >= limit) commitCard(card, "right", rec);
+      else if (dx <= -limit) commitCard(card, "left", rec);
+      else snapCard(card);
+    };
+    card.addEventListener("pointerup", endPointer);
+    card.addEventListener("pointercancel", endPointer);
+    card.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openRecord(rec.id);
+      }
+    });
+  }
+
+  function renderDeck() {
+    const left = deckIds.length - deckPos;
+    const band = bandById(chosenBand);
+    els.deckSummary.textContent = genreName(chosenGenre) + " · " + band.label + " · " + left + " left";
+    els.deckStack.replaceChildren();
+    deckIds.slice(deckPos, deckPos + 3).forEach((id, index) => {
+      const rec = BY_ID[id];
+      const card = document.createElement("article");
+      card.className = "deck-card" + (index === 0 ? " is-top" : index === 1 ? " is-back1" : " is-back2");
+      card.dataset.id = id;
+      card.tabIndex = index === 0 ? 0 : -1;
+      const prettyGenre = genreName(rec.genre);
+      card.setAttribute(
+        "aria-label",
+        rec.artist + ", " + rec.title + ". " + prettyGenre + ". Condition " + rec.grade + ". " +
+        POUND.format(rec.price) + ". Example item. Swipe left to skip, right to add to cargo. Press enter for details."
+      );
+
+      const skipStamp = document.createElement("span");
+      skipStamp.className = "stamp stamp-skip";
+      skipStamp.setAttribute("aria-hidden", "true");
+      skipStamp.textContent = "Skip";
+      const cargoStamp = document.createElement("span");
+      cargoStamp.className = "stamp stamp-cargo";
+      cargoStamp.setAttribute("aria-hidden", "true");
+      cargoStamp.textContent = "To cargo";
+
+      const artist = document.createElement("p");
+      artist.className = "deck-artist";
+      artist.textContent = rec.artist;
+      const title = document.createElement("h3");
+      title.className = "deck-title";
+      title.textContent = rec.title;
+      const meta = document.createElement("p");
+      meta.className = "deck-meta";
+      meta.textContent = prettyGenre + " · Condition " + rec.grade;
+      const price = document.createElement("p");
+      price.className = "deck-price";
+      price.textContent = POUND.format(rec.price);
+      const held = document.createElement("p");
+      held.className = "in-hold";
+      held.textContent = "In the cargo hold";
+      held.hidden = !cart.includes(rec.id);
+
+      const badge = document.createElement("p");
+      badge.className = "badge";
+      badge.textContent = "Example stock — prototype";
+
+      card.append(skipStamp, cargoStamp, deckCover(rec), badge, artist, title, meta, price, held);
+      if (index === 0) bindTopCard(card, rec);
+      els.deckStack.appendChild(card);
+    });
+    const top = els.deckStack.querySelector(".is-top");
+    if (top) top.focus({ preventScroll: true });
+  }
+
+  function startDeck() {
+    const band = bandById(chosenBand);
+    deckIds = RECORDS.filter((rec) => {
+      if (rec.price < 10) return false;
+      if (chosenGenre !== "any" && rec.genre !== chosenGenre) return false;
+      return band.match(rec.price);
+    }).map((rec) => rec.id);
+    deckPos = 0;
+    deckBusy = false;
+    deckDrag = null;
+    if (!deckIds.length) {
+      showSwipeEnd(true);
+      return;
+    }
+    els.swipeSetup.hidden = true;
+    els.swipeEnd.hidden = true;
+    els.swipeDeck.hidden = false;
+    renderDeck();
+  }
+
+  function topDeckCard() {
+    return els.deckStack ? els.deckStack.querySelector(".is-top") : null;
+  }
+
+  function currentDeckRecord() {
+    const id = deckIds[deckPos];
+    return id ? BY_ID[id] : null;
+  }
+
+  function pressDeck(dir) {
+    const rec = currentDeckRecord();
+    const card = topDeckCard();
+    if (!rec || !card || deckBusy || els.swipeDeck.hidden) return;
+    commitCard(card, dir, rec);
   }
 
   function setListView(on) {
@@ -930,6 +1354,27 @@
 
   /* ---------- Wire up ---------- */
   els.launch.addEventListener("click", launch);
+  if (els.warpSkip) {
+    els.warpSkip.addEventListener("click", () => {
+      if (currentFlight) currentFlight.stop();
+    });
+  }
+  const swipeNav = $("swipe-nav");
+  const swipeOpenBtn = $("swipe-open");
+  if (swipeNav) swipeNav.addEventListener("click", () => openSwipe(swipeNav));
+  if (swipeOpenBtn) swipeOpenBtn.addEventListener("click", () => openSwipe(swipeOpenBtn));
+  if (els.swipeClose) els.swipeClose.addEventListener("click", closeSwipe);
+  if (els.swipeGo) els.swipeGo.addEventListener("click", startDeck);
+  if (els.swipeRetune) {
+    els.swipeRetune.addEventListener("click", () => {
+      showSwipeSetup();
+      const first = els.genreChips.querySelector("button");
+      if (first) first.focus();
+    });
+  }
+  if (els.swipeToCargo) els.swipeToCargo.addEventListener("click", openCargo);
+  if (els.deckSkip) els.deckSkip.addEventListener("click", () => pressDeck("left"));
+  if (els.deckTake) els.deckTake.addEventListener("click", () => pressDeck("right"));
   els.soundBtn.addEventListener("click", toggleSound);
   els.cargoToggle.addEventListener("click", openCargo);
   els.addCargo.addEventListener("click", addToCargo);
@@ -954,7 +1399,24 @@
     }, 80);
   });
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") hideOverlays();
+    const overlayOpen = !els.recordPanel.hidden || !els.cargoPanel.hidden || !els.notice.hidden;
+    if (e.key === "Escape") {
+      if (overlayOpen) hideOverlays();
+      else if (swipeOpen) closeSwipe();
+    }
+    if (!els.warp.hidden && e.key === "Tab") {
+      e.preventDefault();
+      if (els.warpSkip) els.warpSkip.focus();
+      return;
+    }
+    if (!overlayOpen && swipeOpen && !els.swipeDeck.hidden && !e.repeat &&
+        (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
+      const tag = document.activeElement ? document.activeElement.tagName : "";
+      if (tag !== "INPUT" && tag !== "TEXTAREA") {
+        e.preventDefault();
+        pressDeck(e.key === "ArrowLeft" ? "left" : "right");
+      }
+    }
     trapKey(e);
   });
 
@@ -973,14 +1435,5 @@
   raf = requestAnimationFrame(tickStars);
   updateCargo();
 
-  if (skipIntro) {
-    els.gate.hidden = true;
-    els.cosmos.hidden = false;
-    els.cosmos.classList.add("is-arriving");
-    refreshCatalog();
-  } else {
-    // First store render happens on Launch; still pre-render CSS planets after idle
-    // so Launch is instant. Don't load WebGL until launch.
-    els.orbit && null;
-  }
+  if (skipIntro) revealShop();
 })();
