@@ -12,7 +12,7 @@ import { nextQualityTier } from "../lib/quality.ts";
  * Lighting is a hemisphere, a key and a rim. Shadows are a soft disc under the hull.
  */
 
-export const FLIGHT_SECONDS = 8.6;
+export const FLIGHT_SECONDS = 6.6;
 
 export type FlightQuality = "high" | "medium" | "low";
 
@@ -123,11 +123,10 @@ function stoneTexture(size: number): THREE.CanvasTexture {
       const crack = Math.abs(valueNoise(u * 7.5, v * 2.4) * 2 - 1);
       if (crack > 0.9) h *= 0.25;
       const i = (y * size + x) * 4;
-      const tone = 82 + h * 58;
-      const lichen = h < 0.38 ? 18 : 0;
-      image.data[i] = tone * 0.78;
-      image.data[i + 1] = tone * 0.8 + lichen;
-      image.data[i + 2] = tone * 0.74 + lichen * 0.3;
+      const tone = 118 + h * 48;
+      image.data[i] = tone * 0.92;
+      image.data[i + 1] = tone * 0.9;
+      image.data[i + 2] = tone * 0.84;
       image.data[i + 3] = 255;
     }
   }
@@ -286,7 +285,7 @@ function samplePath(s: number, target: THREE.Vector3): void {
 
 function distanceAt(seconds: number): number {
   const t = Math.max(0, seconds);
-  return 28 + 16 * t + 1.7 * t * t;
+  return 20 + 17 * t;
 }
 
 type Basis = {
@@ -340,6 +339,14 @@ function fillBasis(s: number, basis: Basis): void {
   basis.quat.setFromRotationMatrix(basisMatrix.makeBasis(basis.right, basis.up, basis.forward));
 }
 
+function plainGeometry(geo: THREE.BufferGeometry): THREE.BufferGeometry {
+  const next = geo.index ? geo.toNonIndexed() : geo.clone();
+  for (const name of Object.keys(next.attributes)) {
+    if (name !== "position" && name !== "normal" && name !== "uv") next.deleteAttribute(name);
+  }
+  return next;
+}
+
 function bakeGeometry(geo: THREE.BufferGeometry, position: THREE.Vector3, rotation: THREE.Euler, scale: THREE.Vector3): THREE.BufferGeometry {
   const baked = geo.clone();
   scratchQuat.setFromEuler(rotation);
@@ -360,15 +367,17 @@ function buildShip(quality: FlightQuality, glow: THREE.Texture, hullMap: THREE.T
   const canopyMat = new THREE.MeshLambertMaterial({ color: 0x1c4d68 });
 
   const profile = [
-    new THREE.Vector2(0.015, -1.05),
-    new THREE.Vector2(0.16, -0.82),
-    new THREE.Vector2(0.28, -0.4),
-    new THREE.Vector2(0.3, 0.05),
-    new THREE.Vector2(0.24, 0.45),
-    new THREE.Vector2(0.14, 0.82),
-    new THREE.Vector2(0.02, 1.05),
+    new THREE.Vector2(0.02, -1.08),
+    new THREE.Vector2(0.1, -0.92),
+    new THREE.Vector2(0.2, -0.62),
+    new THREE.Vector2(0.3, -0.28),
+    new THREE.Vector2(0.32, 0.02),
+    new THREE.Vector2(0.26, 0.28),
+    new THREE.Vector2(0.2, 0.48),
+    new THREE.Vector2(0.12, 0.78),
+    new THREE.Vector2(0.03, 1.08),
   ];
-  const hullGeo = new THREE.LatheGeometry(profile, quality === "low" ? 12 : 18);
+  const hullGeo = new THREE.LatheGeometry(profile, quality === "low" ? 20 : 32);
   hullGeo.rotateX(-Math.PI / 2);
   const nacelleGeo = new THREE.CylinderGeometry(0.09, 0.12, 0.55, quality === "low" ? 8 : 12);
   nacelleGeo.rotateX(Math.PI / 2);
@@ -376,22 +385,34 @@ function buildShip(quality: FlightQuality, glow: THREE.Texture, hullMap: THREE.T
   leftNacelle.translate(-0.28, -0.02, 0.62);
   const rightNacelle = nacelleGeo.clone();
   rightNacelle.translate(0.28, -0.02, 0.62);
-  const metalGeo = mergeGeometries([hullGeo, leftNacelle, rightNacelle]);
+  const metalGeo = mergeGeometries([hullGeo, leftNacelle, rightNacelle].map(plainGeometry));
   if (!metalGeo) throw new Error("Hull merge failed");
   body.add(new THREE.Mesh(metalGeo, metal));
 
-  const canopy = new THREE.Mesh(new THREE.SphereGeometry(0.18, quality === "low" ? 10 : 14, 10), canopyMat);
-  canopy.scale.set(0.72, 0.5, 1.15);
-  canopy.position.set(0, 0.16, -0.28);
+  const canopy = new THREE.Mesh(new THREE.SphereGeometry(0.2, quality === "low" ? 12 : 18, 12), canopyMat);
+  canopy.scale.set(0.7, 0.42, 1.25);
+  canopy.position.set(0, 0.18, -0.22);
   body.add(canopy);
 
-  const wingGeo = new THREE.BoxGeometry(1.7, 0.045, 0.55);
-  wingGeo.translate(1.05, 0, 0.02);
-  const wingL = bakeGeometry(wingGeo, scratchA.set(0.08, 0, 0.05), scratchEuler.set(0, 0.35, 0.08), scratchScale.set(1, 1, 1));
-  const wingR = bakeGeometry(wingGeo, scratchA.set(-0.08, 0, 0.05), scratchEuler.set(0, -0.35, -0.08), scratchScale.set(-1, 1, 1));
+  const wingShape = new THREE.Shape();
+  wingShape.moveTo(0, 0.26);
+  wingShape.lineTo(1.55, 0.05);
+  wingShape.lineTo(1.15, -0.28);
+  wingShape.lineTo(0.08, -0.14);
+  wingShape.closePath();
+  const wingGeo = new THREE.ExtrudeGeometry(wingShape, {
+    depth: 0.03,
+    bevelEnabled: true,
+    bevelThickness: 0.012,
+    bevelSize: 0.014,
+    bevelSegments: 1,
+    curveSegments: 1,
+  });
+  const wingL = bakeGeometry(wingGeo, scratchA.set(0.12, 0.02, 0.02), scratchEuler.set(Math.PI / 2, 0.28, 0), scratchScale.set(1, 1, 1));
+  const wingR = bakeGeometry(wingGeo, scratchA.set(-0.12, 0.02, 0.02), scratchEuler.set(Math.PI / 2, -0.28, 0), scratchScale.set(-1, 1, 1));
   const finGeo = new THREE.BoxGeometry(0.02, 0.22, 0.32);
   finGeo.translate(0, 0.18, 0.55);
-  const darkGeo = mergeGeometries([wingL, wingR, finGeo]);
+  const darkGeo = mergeGeometries([wingL, wingR, finGeo].map(plainGeometry));
   if (!darkGeo) throw new Error("Wing merge failed");
   body.add(new THREE.Mesh(darkGeo, metalDark));
 
@@ -442,7 +463,7 @@ export function createFlight(canvas: HTMLCanvasElement, quality: FlightQuality):
   renderer.shadowMap.enabled = false;
 
   const scene = new THREE.Scene();
-  scene.fog = new THREE.Fog(0x0c1020, 18, quality === "low" ? 70 : 120);
+  scene.fog = new THREE.Fog(0x1a2230, 48, quality === "low" ? 160 : 240);
 
   const texSize = quality === "low" ? 96 : 160;
   const stone = new THREE.MeshLambertMaterial({ map: stoneTexture(texSize), color: 0xffffff });
@@ -466,7 +487,10 @@ export function createFlight(canvas: HTMLCanvasElement, quality: FlightQuality):
     new THREE.MeshBasicMaterial({ map: planetTexture() }),
   );
   planet.material.fog = false;
-  planet.position.set(22, 14, -48);
+  planet.material.depthTest = false;
+  planet.renderOrder = 1;
+  planet.position.set(14, 8, -18);
+  planet.scale.setScalar(0.42);
   camera.add(planet);
 
   const starCount = quality === "low" ? 140 : 280;
@@ -611,7 +635,7 @@ export function createFlight(canvas: HTMLCanvasElement, quality: FlightQuality):
   }
 
   for (let i = 0; i < POOL; i += 1) {
-    segS[i] = 4 + i * SPACING;
+    segS[i] = 16 + i * SPACING;
     layoutSegment(i);
     color.setRGB(0.72 + hash01(i) * 0.2, 0.7 + hash01(i + 2) * 0.16, 0.64);
     slab.setColorAt(i, color);
@@ -619,7 +643,7 @@ export function createFlight(canvas: HTMLCanvasElement, quality: FlightQuality):
     pillar.setColorAt(i, color);
   }
   for (let i = 0; i < ARCHES; i += 1) {
-    archS[i] = 12 + i * archStep;
+    archS[i] = 34 + i * archStep;
     layoutArch(i);
   }
   for (const mesh of causeway) {
@@ -632,7 +656,7 @@ export function createFlight(canvas: HTMLCanvasElement, quality: FlightQuality):
     new THREE.MeshBasicMaterial({
       map: shaftTexture(),
       transparent: true,
-      opacity: 0.16,
+      opacity: 0.07,
       depthWrite: false,
       blending: THREE.AdditiveBlending,
       side: THREE.DoubleSide,
@@ -771,7 +795,7 @@ export function createFlight(canvas: HTMLCanvasElement, quality: FlightQuality):
       }
     }
 
-    const dive = THREE.MathUtils.smoothstep(seconds, FLIGHT_SECONDS - 1.5, FLIGHT_SECONDS);
+    const dive = THREE.MathUtils.smoothstep(seconds, FLIGHT_SECONDS - 1.15, FLIGHT_SECONDS);
     const s = distanceAt(seconds) + dive * dive * 28;
     fillBasis(s, shipBasis);
     shipPos.copy(shipBasis.pos).addScaledVector(shipBasis.up, 0.78 - dive * 1.6);
@@ -801,7 +825,7 @@ export function createFlight(canvas: HTMLCanvasElement, quality: FlightQuality):
     if (!primed) {
       camPos.copy(desired);
       primed = true;
-    } else camPos.lerp(desired, 1 - Math.exp(-7 * dt));
+    } else camPos.lerp(desired, 1 - Math.exp(-3.4 * dt));
     look.copy(shipPos).addScaledVector(shipBasis.forward, 2.5 + dive * 5).addScaledVector(shipBasis.up, 0.95 - dive * 1.6);
     camera.position.copy(camPos);
     camera.up.copy(shipBasis.up);

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type PointerEvent } from "react";
 import { filterProducts, formatPrice, GENRES, genreLabel, PRICE_BANDS, type PriceBandId, type Product } from "../../../shared/types.ts";
 import { Dialog } from "../components/Dialog.tsx";
-import { Pressing } from "../components/Pressing.tsx";
+import { Sleeve } from "../components/Sleeve.tsx";
 import { navigate } from "../lib/route.ts";
 import { prefersReducedMotion } from "../lib/quality.ts";
 import { useCargo, useCatalog } from "../state.tsx";
@@ -30,6 +30,8 @@ export function SwipePage() {
   }, [products]);
 
   const current = deck[index];
+  const topRef = useRef<Product | null>(null);
+  topRef.current = current ?? null;
   const bandLabel = PRICE_BANDS.find((item) => item.id === band)?.label ?? "Any";
 
   useEffect(() => {
@@ -44,9 +46,9 @@ export function SwipePage() {
         navigate("/");
         return;
       }
-      if (phase !== "deck" || !current) return;
+      if (phase !== "deck" || !topRef.current) return;
       const tag = document.activeElement?.tagName;
-      if (tag === "INPUT" || tag === "TEXTAREA") return;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
       if (event.key === "ArrowLeft") {
         event.preventDefault();
         void commit("left");
@@ -54,14 +56,16 @@ export function SwipePage() {
         event.preventDefault();
         void commit("right");
       } else if (event.key === "Enter") {
-        setDetail(current);
+        setDetail(topRef.current);
       }
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   });
 
-  function begin() {
+  function begin(event?: { preventDefault?: () => void; stopPropagation?: () => void }) {
+    event?.preventDefault?.();
+    event?.stopPropagation?.();
     const next = filterProducts(products, { genre, band });
     setDeck(next);
     setIndex(0);
@@ -70,15 +74,18 @@ export function SwipePage() {
   }
 
   async function commit(dir: "left" | "right") {
-    if (!current || busy.current) return;
+    const product = topRef.current;
+    if (!product || busy.current) return;
     busy.current = true;
+    const id = product.id;
+    const title = product.title;
     if (dir === "right") {
-      const result = await cargo.add(current.id);
-      if (result === "added") setLive(`Added ${current.title} to the cargo hold`);
-      else if (result === "duplicate") setLive(`Already in the cargo hold. ${current.title}`);
-      else if (result === "sold") setLive(`${current.title} is sold`);
+      const result = await cargo.add(id);
+      if (result === "added") setLive(`Added ${title} to the cargo hold`);
+      else if (result === "duplicate") setLive(`Already in the cargo hold. ${title}`);
+      else if (result === "sold") setLive(`${title} is sold`);
     } else {
-      setLive(`Skipped ${current.title}`);
+      setLive(`Skipped ${title}`);
     }
     const reduced = prefersReducedMotion();
     if (!reduced) await new Promise((resolve) => window.setTimeout(resolve, 220));
@@ -131,11 +138,12 @@ export function SwipePage() {
 
   return (
     <section className="swipe" aria-labelledby="swipe-title">
+      <div className="swipe-bay">
       <div className="swipe-top">
         <button type="button" className="hud-btn" onClick={() => navigate("/")}>
           Back to the sky
         </button>
-        <p className="badge">Example stock — prototype</p>
+        <p className="badge">Example stock — preview</p>
       </div>
       <p className="kicker">Launch bay</p>
       <h2 id="swipe-title">Swipe for records</h2>
@@ -172,7 +180,7 @@ export function SwipePage() {
               ))}
             </div>
           </fieldset>
-          <button type="button" className="primary" onClick={begin}>
+          <button type="button" className="primary deck-open" onClick={(event) => begin(event)}>
             Show the deck
           </button>
         </div>
@@ -192,7 +200,12 @@ export function SwipePage() {
                   key={product.id}
                   className={`deck-card ${top ? "is-top" : depth === 1 ? "is-back1" : "is-back2"}`}
                   tabIndex={top ? 0 : -1}
-                  aria-label={`${product.artist}, ${product.title}. ${genreLabel(product.genre)}. ${product.grade}. ${formatPrice(product.pricePence)}. Example item. Left skips, right adds to cargo.`}
+                  aria-hidden={top ? undefined : true}
+                  aria-label={
+                    top
+                      ? `${product.artist}, ${product.title}. ${genreLabel(product.genre)}. ${product.grade}. ${formatPrice(product.pricePence)}. Example item. Left skips, right adds to cargo.`
+                      : undefined
+                  }
                   style={
                     top
                       ? {
@@ -206,22 +219,30 @@ export function SwipePage() {
                   onPointerUp={top ? onPointerUp : undefined}
                   onPointerCancel={top ? onPointerUp : undefined}
                 >
-                  <span className="stamp stamp-skip" style={{ opacity: top ? Math.max(0, -tilt) : 0 }}>
-                    Skip
-                  </span>
-                  <span className="stamp stamp-cargo" style={{ opacity: top ? Math.max(0, tilt) : 0 }}>
-                    To cargo
-                  </span>
-                  <Pressing product={product} />
-                  <p className="artist">{product.artist}</p>
-                  <h3>{product.title}</h3>
-                  <p className="meta">
-                    <span>
-                      {genreLabel(product.genre)} · {product.grade}
+                  {top ? (
+                    <span className="stamp stamp-skip" style={{ opacity: Math.max(0, -tilt) }}>
+                      Skip
                     </span>
-                    <span className="price">{formatPrice(product.pricePence)}</span>
-                  </p>
-                  {cargo.ids.includes(product.id) ? <p className="fine">In the cargo hold</p> : null}
+                  ) : null}
+                  {top ? (
+                    <span className="stamp stamp-cargo" style={{ opacity: Math.max(0, tilt) }}>
+                      To cargo
+                    </span>
+                  ) : null}
+                  <Sleeve id={product.id} eager={top} sizes="360px" alt="" />
+                  {top ? (
+                    <>
+                      <p className="artist">{product.artist}</p>
+                      <h3>{product.title}</h3>
+                      <p className="meta">
+                        <span>
+                          {genreLabel(product.genre)} · {product.grade}
+                        </span>
+                        <span className="price">{formatPrice(product.pricePence)}</span>
+                      </p>
+                      {cargo.ids.includes(product.id) ? <p className="fine">In the cargo hold</p> : null}
+                    </>
+                  ) : null}
                 </article>
               );
             })}
@@ -265,6 +286,7 @@ export function SwipePage() {
         </div>
       ) : null}
 
+      </div>
       {detail ? (
         <Dialog title={detail.title} onClose={() => setDetail(null)}>
           <p className="artist">{detail.artist}</p>

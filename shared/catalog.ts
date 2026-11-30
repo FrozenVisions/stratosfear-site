@@ -5,7 +5,7 @@ import type { Product } from "./types.ts";
  * Nothing here is a real pressing, and nothing is for sale.
  * Stratosfear is also the name of a Tangerine Dream album; these rows do not use that artwork.
  */
-export const EXAMPLE_PRODUCTS: readonly Product[] = [
+const NAMED: Product[] = [
   {
     id: "sf-ex-01",
     artist: "The Night Orbits",
@@ -363,6 +363,62 @@ export const EXAMPLE_PRODUCTS: readonly Product[] = [
     example: true,
     cover: { a: "#efe6d4", b: "#6a5844", c: "#1c1814", monogram: "NA" },
   },
+];
+
+const EXTRA_ARTISTS = [
+  "Amber Relay", "Paper Lantern", "The Quiet Grid", "Salt Parish", "Low Voltage Choir",
+  "Harbour Index", "Glass Orchard", "Night Bus Theory", "Copper Aviary", "The Soft Archive",
+  "Mariner's Rest", "Field Recording Club", "Second Lantern", "Static Orchard", "Blue Meridian",
+];
+const EXTRA_TITLES = [
+  "Room Tone", "Late Platform", "Minor Weather", "Unlisted Street", "Soft Circuit",
+  "North Window", "Paper Moon", "Slow Voltage", "Empty Carriage", "Kindling",
+  "After the Ferry", "Small Hours", "Open Channel", "Dust and Brass", "Second Pressing",
+];
+const EXTRA_FORMATS = ["LP", "12\"", "7\"", "10\""];
+const EXTRA_GRADES = ["NM/NM", "NM/VG+", "VG+/VG+", "VG+/VG", "VG/VG"];
+const EXTRA_GENRES = ["Jazz", "Soul", "Electronic", "Rock", "Prog"] as const;
+const EXTRA_COLOURS = ["#c4553a", "#2f9b96", "#7a52b3", "#8a6230", "#4a6a8a", "#b794ff", "#d7c4a3", "#e7b3a0"];
+
+function extraProduct(index: number): Product {
+  const n = index + 1;
+  const id = `sf-ex-${String(1000 + n).padStart(4, "0")}`;
+  const genre = EXTRA_GENRES[index % EXTRA_GENRES.length];
+  const format = EXTRA_FORMATS[index % EXTRA_FORMATS.length];
+  const grade = EXTRA_GRADES[index % EXTRA_GRADES.length];
+  const pricePence = 1000 + ((index * 137) % 2401);
+  const year = 1972 + (index % 53);
+  const artist = EXTRA_ARTISTS[index % EXTRA_ARTISTS.length];
+  const title = `${EXTRA_TITLES[index % EXTRA_TITLES.length]} ${Math.floor(index / EXTRA_TITLES.length) + 1}`;
+  const ink = EXTRA_COLOURS[index % EXTRA_COLOURS.length];
+  return {
+    id,
+    artist,
+    title,
+    format,
+    grade,
+    pricePence,
+    genre,
+    photos: [],
+    status: index % 47 === 0 ? "sold" : "in_stock",
+    source: "example",
+    sourceId: id,
+    catalogNumber: `SF-EX-${1000 + n}`,
+    labelName: "Example Press",
+    country: "UK",
+    year,
+    blurb: "Example item. Generated preview stock so the shelves can be tested at scale. Not a real pressing.",
+    notes: "Placeholder pressing for the preview. Not real stock.",
+    example: true,
+    cover: { a: "#f3eadc", b: ink, c: "#12141c", monogram: "EX" },
+  };
+}
+
+const EXTRA_COUNT = 1000 - NAMED.length;
+
+export const EXAMPLE_PRODUCTS: readonly Product[] = [
+  ...NAMED.map((product, index) => ({ ...product, year: product.year ?? 2026 - index })),
+  ...Array.from({ length: EXTRA_COUNT }, (_, index) => extraProduct(index)),
 ];
 
 export function productById(products: readonly Product[], id: string): Product | undefined {

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Quality } from "../lib/quality.ts";
 import { drawFlatFlight, FLAT_SECONDS } from "./fallback.ts";
 
-const FLIGHT_SECONDS = 8.4;
+const FLIGHT_SECONDS = 6.6;
 
 type FlightScene = {
   frame: (seconds: number) => boolean;

@@ -18,7 +18,7 @@ function useRoute(): Route {
 export function App() {
   const reduced = useMemo(() => prefersReducedMotion(), []);
   const bypass = useMemo(() => skipIntro(), []);
-  const quality = useMemo(() => detectQuality(), []);
+  const quality = useMemo(() => (bypass ? "low" : detectQuality()), [bypass]);
   const [entered, setEntered] = useState(bypass);
   const route = useRoute();
   const mode: "flight" | "still" | "flat" = reduced ? "still" : quality === "none" ? "flat" : "flight";

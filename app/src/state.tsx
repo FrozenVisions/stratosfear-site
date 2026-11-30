@@ -1,8 +1,8 @@
-import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { EXAMPLE_PRODUCTS, productById } from "../../shared/catalog.ts";
 import { isUuid, type Product } from "../../shared/types.ts";
 
-const API = (import.meta.env.VITE_API_BASE || "").replace(/\/$/, "");
+const API = (import.meta.env.VITE_API_BASE || "").trim().replace(/\/$/, "");
 const SESSION_KEY = "stratosfear-session";
 const CARGO_KEY = "stratosfear-cargo-v2";
 
@@ -36,6 +36,7 @@ function writeCargo(ids: string[]): void {
 }
 
 async function request(path: string, init?: RequestInit): Promise<unknown> {
+  if (!API) throw new Error("API is not configured");
   const response = await fetch(`${API}${path}`, {
     ...init,
     headers: {
@@ -71,6 +72,10 @@ export function CatalogProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
+    if (!API) {
+      setReady(true);
+      return;
+    }
     let cancel = false;
     request("/api/products")
       .then((body) => {
@@ -115,6 +120,8 @@ const CargoContext = createContext<CargoValue | null>(null);
 export function CargoProvider({ children }: { children: ReactNode }) {
   const { products } = useCatalog();
   const [ids, setIds] = useState<string[]>(readCargo);
+  const idsRef = useRef(ids);
+  idsRef.current = ids;
   const [message, setMessage] = useState<string | null>(null);
 
   function note(text: string) {
@@ -123,6 +130,7 @@ export function CargoProvider({ children }: { children: ReactNode }) {
   }
 
   useEffect(() => {
+    if (!API) return;
     let cancel = false;
     const sid = sessionId();
     request(`/api/cargo?sessionId=${sid}`)
@@ -132,6 +140,7 @@ export function CargoProvider({ children }: { children: ReactNode }) {
         const local = readCargo();
         const merged = [...remote];
         for (const id of local) if (!merged.includes(id)) merged.push(id);
+        idsRef.current = merged;
         setIds(merged);
         writeCargo(merged);
         for (const id of merged) {
@@ -153,8 +162,10 @@ export function CargoProvider({ children }: { children: ReactNode }) {
     const known = new Set(products.map((product) => product.id));
     setIds((current) => {
       const next = current.filter((id) => known.has(id));
-      if (next.length !== current.length) writeCargo(next);
-      return next.length === current.length ? current : next;
+      if (next.length === current.length) return current;
+      idsRef.current = next;
+      writeCargo(next);
+      return next;
     });
   }, [products]);
 
@@ -168,14 +179,17 @@ export function CargoProvider({ children }: { children: ReactNode }) {
       note(`${product.title} is already marked sold.`);
       return "sold";
     }
-    if (ids.includes(id)) {
+    const current = idsRef.current;
+    if (current.includes(id)) {
       note(`${product.title} is already in the cargo hold.`);
       return "duplicate";
     }
-    const next = [...ids, id];
+    const next = [...current, id];
+    idsRef.current = next;
     setIds(next);
     writeCargo(next);
     note(`Added ${product.title} to cargo.`);
+    if (!API) return "added";
     try {
       await request("/api/cargo", {
         method: "POST",
@@ -184,7 +198,8 @@ export function CargoProvider({ children }: { children: ReactNode }) {
     } catch (error) {
       const status = (error as { status?: number }).status;
       if (status === 404 || status === 409) {
-        const rolled = next.filter((item) => item !== id);
+        const rolled = idsRef.current.filter((item) => item !== id);
+        idsRef.current = rolled;
         setIds(rolled);
         writeCargo(rolled);
         note(status === 409 ? `${product.title} is already marked sold.` : "That record is no longer listed.");
@@ -195,9 +210,11 @@ export function CargoProvider({ children }: { children: ReactNode }) {
   }
 
   async function remove(id: string): Promise<void> {
-    const next = ids.filter((item) => item !== id);
+    const next = idsRef.current.filter((item) => item !== id);
+    idsRef.current = next;
     setIds(next);
     writeCargo(next);
+    if (!API) return;
     try {
       await request("/api/cargo", {
         method: "DELETE",
