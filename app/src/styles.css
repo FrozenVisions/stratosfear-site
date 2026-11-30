@@ -30,7 +30,8 @@ a { color: inherit; }
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
 }
-body.is-locked { overflow: hidden; }
+body.is-locked, body.sheet-open { overflow: hidden; }
+body.sheet-open { position: fixed; width: 100%; left: 0; right: 0; }
 
 #boot { display: none; }
 html.show-boot #boot { display: block; padding: 4.6rem 1rem 2rem; }
@@ -40,7 +41,7 @@ html.boot-done .vault { background: transparent; }
 #boot .logo-mark { width: 72px; height: 72px; }
 
 .space-bg, .space-veil, .space-ship, .nebula {
-  position: fixed; inset: 0; pointer-events: none;
+  position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none;
 }
 .space-bg, .space-veil, .nebula { z-index: 0; }
 .space-ship { z-index: 1; }
@@ -203,10 +204,11 @@ main { position: relative; z-index: 1; min-height: 100vh; display: flex; flex-di
 .vault.is-list .planet-meta { margin: 0; }
 .cargo-list .sleeve { width: 56px; height: 56px; }
 
-.backdrop { position: fixed; inset: 0; z-index: 30; background: rgba(5, 8, 15, 0.62); border: 0; }
+.backdrop { position: fixed; inset: 0; z-index: 30; background: rgba(5, 8, 15, 0.35); border: 0; touch-action: none; }
 .drawer {
   position: fixed; z-index: 40; top: 0; right: 0; height: 100%; width: min(420px, 100%);
-  overflow: auto; background: rgba(12, 18, 36, 0.72); border-left: 1px solid rgba(243, 234, 220, 0.28);
+  overflow: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y;
+  background: rgba(12, 18, 36, 0.55); border-left: 1px solid rgba(243, 234, 220, 0.28);
   padding: 1.2rem 1.1rem 2rem; box-shadow: -20px 0 50px rgba(0,0,0,0.45);
 }
 .drawer-close { margin-bottom: 0.8rem; }

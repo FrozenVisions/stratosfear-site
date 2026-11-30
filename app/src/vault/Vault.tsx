@@ -52,6 +52,18 @@ export function Vault({ route }: { route: Route }) {
   }, []);
 
   useEffect(() => {
+    if (!record && !cargoOpen) return;
+    const scrollY = window.scrollY;
+    document.body.classList.add("sheet-open");
+    document.body.style.top = `-${scrollY}px`;
+    return () => {
+      document.body.classList.remove("sheet-open");
+      document.body.style.top = "";
+      window.scrollTo(0, scrollY);
+    };
+  }, [record, cargoOpen]);
+
+  useEffect(() => {
     document.title =
       route.name === "swipe"
         ? "Swipe for records — Stratosfear Records"
