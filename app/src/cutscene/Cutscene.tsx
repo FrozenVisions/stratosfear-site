@@ -69,6 +69,7 @@ export function Cutscene({
     let dead = false;
     let raf = 0;
     let watch = 0;
+    let firstFrameLimit = 0;
     let scene: FlightScene | null = null;
     let useFlat = mode === "flat";
     const onLost = (event: Event) => {
@@ -91,14 +92,15 @@ export function Cutscene({
     const startClock = () => {
       const origin = performance.now();
       let lastTick = origin;
+      let frames = 0;
+      firstFrameLimit = window.setTimeout(() => end(), 4000);
       const loop = () => {
         if (dead || done.current) return;
         const wall = performance.now();
-        if (wall - lastTick > 1000) {
+        if (frames > 0 && wall - lastTick > 2500) {
           end();
           return;
         }
-        lastTick = wall;
         const seconds = (wall - origin) / 1000;
         try {
           if (useFlat) {
@@ -134,16 +136,21 @@ export function Cutscene({
           end();
           return;
         }
+        frames += 1;
+        lastTick = performance.now();
+        if (frames === 1) {
+          window.clearTimeout(firstFrameLimit);
+          watch = window.setInterval(() => {
+            if (dead || done.current) {
+              window.clearInterval(watch);
+              return;
+            }
+            if (performance.now() - lastTick > 2500) end();
+          }, 250);
+        }
         raf = requestAnimationFrame(loop);
       };
       canvas.addEventListener("webglcontextlost", onLost);
-      watch = window.setInterval(() => {
-        if (dead || done.current) {
-          window.clearInterval(watch);
-          return;
-        }
-        if (performance.now() - lastTick > 1000) end();
-      }, 250);
       raf = requestAnimationFrame(loop);
     };
 
@@ -173,6 +180,7 @@ export function Cutscene({
     return () => {
       dead = true;
       cancelAnimationFrame(raf);
+      window.clearTimeout(firstFrameLimit);
       window.clearInterval(watch);
       canvas.removeEventListener("webglcontextlost", onLost);
       window.removeEventListener("resize", onResize);
