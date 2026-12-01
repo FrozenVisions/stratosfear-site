@@ -4,8 +4,10 @@ The Needle Drop, in Stratosfear colours. The sister shop's [blog](https://www.wh
 
 No collection buying, no cleaning service, no vouchers and no mystery bundles. When a post names a price, that price is the eBay price from the report it cites.
 
-## Coming up
+## Electronic vinyl in the East Midlands
 
-The first note, on electronic vinyl from the 30 November 2026 list, is written and held as a draft. It is not published yet, so it is not linked here.
+[Electronic vinyl for sale: Tangerine Dream, Kraftwerk and Göttsching](/blog/electronic-vinyl-east-midlands-tangerine-dream-kraftwerk-gottsching)
 
-Later notes will cover the £10 crate and the 12-inch singles on the same list. Until then, the [shop](/shop) is the live crate.
+Used electronic LPs and a 12-inch from the eBay list, with the grade and the eBay price. The named copies were on the 30 November 2026 report and were still listed at those prices on 1 December 2026.
+
+Later notes will cover the £10 crate and the 12-inch singles on the same list. The [shop](/shop) is the live crate.

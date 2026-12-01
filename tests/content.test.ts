@@ -3,7 +3,8 @@ import { readdir, readFile } from "node:fs/promises";
 import { describe, it } from "node:test";
 import { parseLocation } from "../app/src/lib/route.ts";
 import { renderMarkdown } from "../shared/markdown.ts";
-import { organizationJsonLd, productJsonLd, sitemapXml } from "../shared/seo.ts";
+import { PUBLISHED_POSTS } from "../shared/posts.ts";
+import { articleJsonLd, breadcrumbJsonLd, organizationJsonLd, productJsonLd, sitemapXml } from "../shared/seo.ts";
 import { buyLabel, type Product } from "../shared/types.ts";
 
 const copyDir = new URL("../app/src/content/copy/", import.meta.url);
@@ -27,12 +28,31 @@ describe("content pages", () => {
     assert.match(shipping, /statutory 14-day right to cancel/);
     assert.match(shipping, /dispatch within one working day/i);
     assert.match(post, /E2-E4/);
+    assert.match(post, /168883873972/);
     const html = renderMarkdown("[Shipping](/shipping)\n\n| Service | Price |\n| --- | --- |\n| InPost | £2.70 |");
     assert.match(html, /href="\/shipping\/"/);
     assert.match(html, /<td>InPost<\/td>/);
-    const map = sitemapXml(["/", "/about/", "/record/1/"]);
-    assert.equal(map.includes("electronic-vinyl"), false);
+    const published = PUBLISHED_POSTS[0];
+    assert.ok(published);
+    const path = `/blog/${published.slug}/`;
+    const map = sitemapXml(["/", "/about/", path, "/record/1/"]);
+    assert.match(map, new RegExp(`stratosfearrecords.com${path.replaceAll("/", "\\/")}`));
     assert.match(map, /stratosfearrecords.com\/about\//);
+    const article = JSON.stringify(articleJsonLd({
+      headline: published.headline,
+      description: published.description,
+      path,
+      datePublished: published.datePublished,
+    }));
+    assert.match(article, /"@type":"Article"/);
+    assert.match(article, /Tangerine Dream/);
+    const crumbs = JSON.stringify(breadcrumbJsonLd([
+      { name: "Home", path: "/" },
+      { name: "Blog", path: "/blog/" },
+      { name: published.title, path },
+    ]));
+    assert.match(crumbs, /BreadcrumbList/);
+    assert.match(crumbs, /stratosfearrecords.com\/blog\//);
   });
 
   it("routes content paths and keeps the swipe landing", () => {
@@ -81,6 +101,7 @@ describe("content pages", () => {
     assert.match(org, /Chris Faulkes t\/a WholelottaVinyl/);
     assert.match(org, /merchantReturnDays":60/);
     assert.match(org, /tiktok.com\/@wholelottavinylstore/);
+    assert.match(org, /instagram.com\/wholelottavinylstore/);
     assert.match(org, /wholelottavinyl.com/);
     assert.equal(buyLabel("auction"), "Bid on eBay");
     assert.equal(buyLabel("fixed"), "Buy on eBay");

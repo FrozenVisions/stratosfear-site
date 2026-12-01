@@ -4,7 +4,7 @@ Used electronic vinyl for sale from Mansfield: Tangerine Dream, Kraftwerk and G�
 
 If you live in Nottingham, Derby, Leicester, Lincoln or Mansfield, you do not need a walk-in record shop to find used electronic LPs. Stratosfear Records packs from Mansfield and posts tracked across the East Midlands, the rest of the UK, and worldwide. On 30 November 2026 the eBay active list for this shop held 855 used records, priced from £10 to £250. This guide is a buyer's tour of the electronic titles on that list — Tangerine Dream, Kraftwerk, Manuel Göttsching, and a handful of related albums — with the grade, catalogue number and eBay price as they were listed that day.
 
-Every record below is a single used copy. If it has sold since 30 November 2026, it will no longer be in the shop. We only quote the prices from that eBay report. We will not invent a market value, or call a record rare, just to dress the sentence up.
+Every record below is a single used copy. Checked again on 1 December 2026: every named copy is still on the eBay active list at the price shown. We only quote the prices from that report. We will not invent a market value, or call a record rare, just to dress the sentence up.
 
 ## What this list is
 
@@ -62,7 +62,7 @@ Also listed as Buy It Now, with the details taken from the eBay titles:
 - Stomu Yamashta's Go – *Go Too*, LP, SPARTY1011, 1977, VG+/G+, £10, described on the eBay title as a first press. [eBay listing](https://www.ebay.co.uk/itm/168880295774)
 - Stomu Yamash'ta – *Tempest*, LP, NBLPH7269, 1982, EX/VG, £10. [eBay listing](https://www.ebay.co.uk/itm/168883864844)
 
-Tomita – *The Bermuda Triangle*, LP, ARL1-2885, 1979, VG/VG, was also on the report at £10 Buy It Now.
+Tomita – *The Bermuda Triangle*, LP, ARL1-2885, 1979, graded VG/VG, £10, Buy It Now. [eBay listing](https://www.ebay.co.uk/itm/168883873972).
 
 ## A starter crate from this list
 
