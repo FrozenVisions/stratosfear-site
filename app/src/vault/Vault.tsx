@@ -1,4 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { quoteBasket } from "../../../shared/basket.ts";
+import { CHECKOUT_ENABLED } from "../../../shared/checkout.ts";
+import { POSTAGE_SERVICES, type PostageService } from "../../../shared/postage.ts";
 import { PAGE_META } from "../../../shared/seo.ts";
 import { buyLabel, filterProducts, formatPrice, GENRES, genreLabel, isSortId, pageOf, PRICE_BANDS, priceLine, SORTS } from "../../../shared/types.ts";
 import { Sleeve } from "../components/Sleeve.tsx";
@@ -22,12 +25,74 @@ function skyLabel(genre: string, band: string, list: boolean): string {
   return `Entering ${genreBit}${priceBit} · ${place}`;
 }
 
+function BasketFooter({
+  records,
+  service,
+  onService,
+  code,
+  onCode,
+}: {
+  records: { id: string; format: string; pricePence: number; listingType?: "fixed" | "auction"; title: string }[];
+  service: PostageService;
+  onService: (service: PostageService) => void;
+  code: string;
+  onCode: (code: string) => void;
+}) {
+  const quote = quoteBasket(records, service, code);
+  const known = code.trim() !== "" && !quote.codeApplied;
+  return (
+    <div className="cargo-footer">
+      <label className="basket-code">
+        Discount code
+        <input value={code} onChange={(event) => onCode(event.target.value)} autoCapitalize="characters" spellCheck={false} />
+      </label>
+      {quote.codeApplied ? <p className="basket-note">SR10 applied. 10% off the records, not the postage.</p> : null}
+      {known ? <p className="basket-note">That code is not recognised.</p> : null}
+      <label className="basket-code">
+        Postage
+        <select value={service} onChange={(event) => onService(event.target.value as PostageService)}>
+          {POSTAGE_SERVICES.map((item) => (
+            <option key={item.id} value={item.id}>
+              {item.label}
+            </option>
+          ))}
+        </select>
+      </label>
+      <p className="basket-note">{quote.postageSummary}</p>
+      <p className="basket-line">
+        Records <span>{formatPrice(quote.recordsPence)}</span>
+      </p>
+      <p className="basket-line">
+        SR10 <span>{quote.discountPence ? `−${formatPrice(quote.discountPence)}` : formatPrice(0)}</span>
+      </p>
+      <p className="basket-line">
+        Combined postage <span>{formatPrice(quote.postagePence)}</span>
+      </p>
+      <p className="total">
+        To pay <span>{formatPrice(quote.totalPence)}</span>
+      </p>
+      {quote.auctionIds.length > 0 ? <p className="basket-note">Auctions in the hold are bid on eBay. They are not in this total.</p> : null}
+      {CHECKOUT_ENABLED ? (
+        <button type="button" className="btn-primary">
+          Pay with Stripe test checkout
+        </button>
+      ) : (
+        <button type="button" className="btn-primary" disabled>
+          Checkout is switched off
+        </button>
+      )}
+    </div>
+  );
+}
+
 export function Vault({ route }: { route: Route }) {
   const { products, ready } = useCatalog();
   const cargo = useCargo();
   const [arrived, setArrived] = useState(false);
   const [sound, setSound] = useState(false);
   const [notice, setNotice] = useState(false);
+  const [postageService, setPostageService] = useState<PostageService>("uk-tracked");
+  const [discountCode, setDiscountCode] = useState("");
   const sky = readBrowse(location.hash);
   const list = sky.layout === "list";
   const recordId = route.name === "record" ? route.id : null;
@@ -177,6 +242,7 @@ export function Vault({ route }: { route: Route }) {
         Cargo hold <span className="count">{cargo.ids.length}</span>
       </button>
       <SiteNav current={navCurrent} />
+      <p className="promo-strip">Code SR10 — 10% off the records. Postage stays at the full eBay rate.</p>
 
       {info ? (
         <InfoPage id={info} />
@@ -426,14 +492,13 @@ export function Vault({ route }: { route: Route }) {
               </ul>
             )}
             {cargo.records.length > 0 ? (
-              <div className="cargo-footer">
-                <p className="total">
-                  Total <span>{formatPrice(cargo.totalPence)}</span>
-                </p>
-                <button type="button" className="btn-primary" onClick={() => setNotice(true)}>
-                  Dock & checkout
-                </button>
-              </div>
+              <BasketFooter
+                records={cargo.records}
+                service={postageService}
+                onService={setPostageService}
+                code={discountCode}
+                onCode={setDiscountCode}
+              />
             ) : null}
           </aside>
         </>

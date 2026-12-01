@@ -893,7 +893,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-11-20T11:46:32-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/pZoAAeSwwVlrAKOc/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": false
@@ -1131,7 +1133,9 @@
     "listing_type": "AUCTION",
     "watchers": 0,
     "start_date": "2026-11-24T02:21:55-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/mLAAAeSw17Bqa2lv/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": true
@@ -1390,7 +1394,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-11-25T16:30:39-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/xW8AAeSwuvtrBx2t/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": false
@@ -1451,7 +1457,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-11-29T09:44:50-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/2oQAAeSw4PVrC1uJ/s-l400.jpg"
+    ],
     "genre": "Prog",
     "genre_guessed": true,
     "parse_guessed": false
@@ -1470,7 +1478,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-11-29T09:50:08-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/LawAAeSw86FrC11q/s-l400.jpg"
+    ],
     "genre": "Soul",
     "genre_guessed": true,
     "parse_guessed": false
@@ -1630,7 +1640,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-11-14T12:08:11-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/K0wAAOSw-21niClG/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": false
@@ -1832,7 +1844,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-11-14T12:08:12-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/f-4AAeSwEMdqUi2m/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": false
@@ -2192,7 +2206,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-11-16T12:09:38-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/jqQAAeSwcUtq5MBA/s-l400.jpg"
+    ],
     "genre": "Jazz",
     "genre_guessed": true,
     "parse_guessed": false
@@ -2403,7 +2419,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-11-18T12:35:45-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/54sAAeSwG4xqxVo5/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": false
@@ -2422,7 +2440,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-11-19T04:12:06-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/rEoAAeSwm49olJaJ/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": false
@@ -2521,7 +2541,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-11-19T04:12:07-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/yeQAAeSwq3xq9ebr/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": false
@@ -2540,7 +2562,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-11-19T04:12:07-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/uHsAAeSwHitqRuV5/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": false
@@ -2597,7 +2621,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-11-19T04:12:07-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/ry8AAeSw~fxqNAmR/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": false
@@ -2856,7 +2882,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 1,
     "start_date": "2026-11-21T06:53:26-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/SCgAAeSwjPZrAKrg/s-l400.jpg"
+    ],
     "genre": "Soul",
     "genre_guessed": true,
     "parse_guessed": false
@@ -2875,7 +2903,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-11-22T07:15:31-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/UPgAAeSwN-9rAKsf/s-l400.jpg"
+    ],
     "genre": "Soul",
     "genre_guessed": true,
     "parse_guessed": false
@@ -3187,7 +3217,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-11-29T09:28:21-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/LV4AAeSwUD9rC0Tb/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": false
@@ -3225,7 +3257,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-11-29T09:42:13-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/XvkAAeSwM99rC1wy/s-l400.jpg"
+    ],
     "genre": "Soul",
     "genre_guessed": true,
     "parse_guessed": false
@@ -3693,7 +3727,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-09-10T16:02:34-07:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/ujYAAeSwmx9op2ha/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": false
@@ -3712,7 +3748,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-09-10T16:02:34-07:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/oEEAAeSwOg9oeCPE/s-l400.jpg"
+    ],
     "genre": "Electronic",
     "genre_guessed": true,
     "parse_guessed": true
@@ -3750,7 +3788,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-09-10T16:02:35-07:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/t9YAAeSwb5ZpmynF/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": true
@@ -3847,7 +3887,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-09-10T16:02:35-07:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/BRcAAeSwM8pn3D2D/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": false
@@ -3885,7 +3927,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-09-10T16:02:35-07:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/-w4AAeSwDrNnx4nR/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": false
@@ -3923,7 +3967,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-09-10T16:02:35-07:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/KkYAAeSwWh9odsnb/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": false
@@ -3942,7 +3988,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-09-10T16:02:35-07:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/LBkAAeSweitoXHfo/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": false
@@ -4039,7 +4087,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 1,
     "start_date": "2026-09-11T08:15:32-07:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/JogAAeSwHPhp8Thr/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": false
@@ -4098,7 +4148,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-09-11T08:15:33-07:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/rGwAAeSw1epooEKg/s-l400.jpg"
+    ],
     "genre": "Electronic",
     "genre_guessed": true,
     "parse_guessed": false
@@ -4155,7 +4207,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-09-11T08:15:33-07:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/GRYAAeSwI8dp8nEu/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": false
@@ -4509,7 +4563,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-09-17T00:02:25-07:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/OkIAAOSwtKlncYD2/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": true
@@ -4806,7 +4862,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-09-17T00:02:26-07:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/sVsAAeSw6g5pJK3T/s-l400.jpg"
+    ],
     "genre": "Soul",
     "genre_guessed": true,
     "parse_guessed": false
@@ -5133,7 +5191,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-09-20T23:38:38-07:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/bmQAAeSwfH1o2qQL/s-l400.jpg"
+    ],
     "genre": "Soul",
     "genre_guessed": true,
     "parse_guessed": false
@@ -5152,7 +5212,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-09-20T23:38:38-07:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/vowAAOSw3IZm53VA/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": true
@@ -5209,7 +5271,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-09-20T23:38:38-07:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/Lz0AAeSwSUhqd1sP/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": false
@@ -5325,7 +5389,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-09-20T23:38:38-07:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/-loAAeSwFplqdzy5/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": true
@@ -5365,7 +5431,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-09-20T23:38:38-07:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/beEAAeSwpAlqU2oX/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": true
@@ -5384,7 +5452,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-09-20T23:38:38-07:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/3CoAAeSw-URo7MF~/s-l400.jpg"
+    ],
     "genre": "Jazz",
     "genre_guessed": true,
     "parse_guessed": true
@@ -5424,7 +5494,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-09-20T23:38:38-07:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/VJ4AAeSwd3dqd0ZG/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": true
@@ -5462,7 +5534,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-09-20T23:38:38-07:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/MI8AAeSwLdRpgRBz/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": false
@@ -5521,7 +5595,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-09-20T23:39:52-07:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/X2UAAOSwZ1xnCD8Z/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": true
@@ -5656,7 +5732,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-09-20T23:39:52-07:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/zh0AAeSwAzdok0Jd/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": false
@@ -5694,7 +5772,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-09-20T23:39:52-07:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/bHMAAOSwzuZm~dao/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": false
@@ -5850,7 +5930,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-09-20T23:39:52-07:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/d-0AAOSwEutl3gPz/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": true
@@ -5869,7 +5951,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-09-20T23:39:52-07:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/63EAAeSwfNFo97B9/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": false
@@ -5888,7 +5972,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-09-20T23:39:52-07:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/LrQAAOSw5wtnHkJE/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": false
@@ -5983,7 +6069,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 1,
     "start_date": "2026-09-22T06:09:35-07:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/NQ0AAeSwSW1pFfAq/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": false
@@ -6002,7 +6090,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-09-22T06:09:35-07:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/2tYAAeSwslZpC1fg/s-l400.jpg"
+    ],
     "genre": "Soul",
     "genre_guessed": true,
     "parse_guessed": false
@@ -6021,7 +6111,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-09-22T06:09:35-07:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/dx8AAOSwn0dnaCHc/s-l400.jpg"
+    ],
     "genre": "Soul",
     "genre_guessed": true,
     "parse_guessed": false
@@ -6137,7 +6229,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-09-22T06:09:35-07:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/SXQAAeSwHT1okfPk/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": true
@@ -6156,7 +6250,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-09-22T06:09:35-07:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/llAAAeSwlP5qfZQZ/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": false
@@ -6253,7 +6349,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-09-22T06:09:35-07:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/oDwAAOSwRQZnP8Vg/s-l400.jpg"
+    ],
     "genre": "Soul",
     "genre_guessed": true,
     "parse_guessed": false
@@ -6291,7 +6389,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-09-22T06:09:35-07:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/OSMAAeSwARVqYKQL/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": true
@@ -6428,7 +6528,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-09-22T06:09:36-07:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/lo8AAeSwyaZoEUvu/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": false
@@ -6588,7 +6690,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 1,
     "start_date": "2026-09-22T06:09:36-07:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/Ci8AAOSw-VBm81dw/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": false
@@ -6607,7 +6711,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-09-22T06:09:36-07:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/jeYAAeSwFO1p-Pet/s-l400.jpg"
+    ],
     "genre": "Electronic",
     "genre_guessed": true,
     "parse_guessed": false
@@ -6626,7 +6732,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 1,
     "start_date": "2026-09-22T06:09:36-07:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/K44AAeSwtjBqKY99/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": false
@@ -6645,7 +6753,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-09-22T06:09:36-07:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/QRwAAeSwcM9p50Zb/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": true
@@ -6683,7 +6793,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-09-22T06:09:36-07:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/9g8AAeSw4XVoo1jP/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": false
@@ -6877,7 +6989,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-09-23T01:27:31-07:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/8PYAAOSwinhm9V5E/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": false
@@ -7018,7 +7132,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-09-23T01:27:32-07:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/k4EAAeSwAWNpBk2w/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": true
@@ -7037,7 +7153,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-09-23T13:00:06-07:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/RjsAAeSwIf9qicCM/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": false
@@ -7113,7 +7231,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-09-23T13:00:07-07:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/tuMAAeSwCm1p-8Rv/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": false
@@ -7132,7 +7252,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-09-23T13:00:07-07:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/lM4AAeSwLxhoYxKR/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": false
@@ -7265,7 +7387,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-09-23T13:00:07-07:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/xaEAAOSwzHRmd8-j/s-l400.jpg"
+    ],
     "genre": "Jazz",
     "genre_guessed": true,
     "parse_guessed": false
@@ -7360,7 +7484,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-09-23T13:00:07-07:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/iQAAAeSwG9FqhZsR/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": true
@@ -7379,7 +7505,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-09-24T04:05:37-07:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/rd8AAeSw5ehqS3af/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": true
@@ -7537,7 +7665,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-09-24T04:05:37-07:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/kv8AAeSwR-dqYKd4/s-l400.jpg"
+    ],
     "genre": "Jazz",
     "genre_guessed": true,
     "parse_guessed": false
@@ -7653,7 +7783,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-09-24T04:05:38-07:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/PYEAAOSwFq5mac6r/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": false
@@ -7672,7 +7804,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-09-24T04:05:38-07:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/fqwAAeSwFc5qR458/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": false
@@ -7710,7 +7844,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-09-24T04:05:38-07:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/lZMAAeSwimlqYeEy/s-l400.jpg"
+    ],
     "genre": "Prog",
     "genre_guessed": true,
     "parse_guessed": false
@@ -7729,7 +7865,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-09-24T17:59:45-07:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/NkkAAeSwSshqGwCo/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": false
@@ -7788,7 +7926,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-09-24T17:59:45-07:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/66cAAeSw9Idqj2hg/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": true
@@ -7906,7 +8046,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-09-24T17:59:45-07:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/BToAAeSwC-5oUG1~/s-l400.jpg"
+    ],
     "genre": "Soul",
     "genre_guessed": true,
     "parse_guessed": false
@@ -7944,7 +8086,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-09-24T17:59:45-07:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/erIAAeSw4VRpOfWn/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": false
@@ -7963,7 +8107,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-09-24T17:59:45-07:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/zRcAAeSwzGVqZgjQ/s-l400.jpg"
+    ],
     "genre": "Prog",
     "genre_guessed": true,
     "parse_guessed": true
@@ -8178,7 +8324,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-09-24T17:59:45-07:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/RMIAAeSw3C5nqPT3/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": false
@@ -8197,7 +8345,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-09-24T17:59:45-07:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/HJcAAeSw4e5obW5-/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": false
@@ -8216,7 +8366,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-09-24T17:59:45-07:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/J8YAAeSwIf9qjWcA/s-l400.jpg"
+    ],
     "genre": "Soul",
     "genre_guessed": true,
     "parse_guessed": false
@@ -8294,7 +8446,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-09-25T06:04:49-07:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/LIsAAeSw6o5qksW7/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": false
@@ -8374,7 +8528,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-09-25T06:04:49-07:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/7pkAAeSwpllok0P-/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": false
@@ -8454,7 +8610,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-09-25T06:04:49-07:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/xhMAAeSwJkZocX~f/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": false
@@ -8551,7 +8709,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-09-25T06:04:49-07:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/kTIAAeSwtZBp-hg6/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": true
@@ -8591,7 +8751,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-09-25T06:04:49-07:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/ru4AAeSwmOdo1YsH/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": false
@@ -8629,7 +8791,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-09-25T06:04:49-07:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/6kAAAOSw9V5mNPfR/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": false
@@ -8688,7 +8852,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-09-25T06:04:49-07:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/oMgAAeSwkB5p-ORP/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": true
@@ -8747,7 +8913,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 1,
     "start_date": "2026-09-27T09:16:59-07:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/ONkAAeSwU5NquTqu/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": false
@@ -8766,7 +8934,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-09-29T11:52:14-07:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/Me4AAeSwkkdqvAPv/s-l400.jpg"
+    ],
     "genre": "Jazz",
     "genre_guessed": true,
     "parse_guessed": false
@@ -8844,7 +9014,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-09-30T00:35:43-07:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/jZQAAeSwHeFqvFJX/s-l400.jpg"
+    ],
     "genre": "Soul",
     "genre_guessed": true,
     "parse_guessed": false
@@ -9118,7 +9290,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-10-14T08:56:30-07:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/PGAAAOSwp2Bndyj9/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": true
@@ -9175,7 +9349,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-10-20T01:02:12-07:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/BYkAAeSwHJRq1kdv/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": true
@@ -9255,7 +9431,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-10-24T07:58:28-07:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/XTkAAeSwwmJq2h0x/s-l400.jpg"
+    ],
     "genre": "Soul",
     "genre_guessed": true,
     "parse_guessed": false
@@ -9453,7 +9631,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 1,
     "start_date": "2026-10-31T14:58:14-07:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/qt4AAeSwgfhq5VGq/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": true
@@ -9567,7 +9747,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-11-17T14:44:20-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/nX4AAeSwcu9q~LM-/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": true
@@ -9822,7 +10004,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-11-18T12:27:37-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/o3gAAeSw2-poWqmv/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": false
@@ -9919,7 +10103,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-11-18T12:27:37-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/sm4AAeSwZnJqC3nn/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": false
@@ -9997,7 +10183,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-11-18T12:27:37-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/PaYAAeSw-mNoPyy2/s-l400.jpg"
+    ],
     "genre": "Prog",
     "genre_guessed": true,
     "parse_guessed": false
@@ -10210,7 +10398,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-11-18T12:27:38-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/c7UAAeSwIDhqC3hI/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": false
@@ -10248,7 +10438,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-11-18T12:27:38-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/He0AAeSw73loHn9G/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": false
@@ -10406,7 +10598,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-11-18T12:35:45-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/G58AAeSwhwlq1e4D/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": true
@@ -10501,7 +10695,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-11-19T04:12:06-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/hg8AAOSwSoNm6zhN/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": true
@@ -10560,7 +10756,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-11-19T04:12:06-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/3bYAAeSwXBNqDcCV/s-l400.jpg"
+    ],
     "genre": "Soul",
     "genre_guessed": true,
     "parse_guessed": false
@@ -10735,7 +10933,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-11-19T04:12:07-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/TeQAAeSwWDlq9dQU/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": true
@@ -10754,7 +10954,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-11-19T04:12:07-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/PbcAAeSw3R9q7k1P/s-l400.jpg"
+    ],
     "genre": "Soul",
     "genre_guessed": true,
     "parse_guessed": false
@@ -11306,7 +11508,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-11-20T12:01:08-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/5d8AAOSwAFZmhlMt/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": true
@@ -11405,7 +11609,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-11-20T12:01:08-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/yUUAAeSw4choVaTS/s-l400.jpg"
+    ],
     "genre": "Prog",
     "genre_guessed": true,
     "parse_guessed": false
@@ -11500,7 +11706,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-11-20T12:01:08-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/qfAAAeSwfgRpJBKO/s-l400.jpg"
+    ],
     "genre": "Jazz",
     "genre_guessed": true,
     "parse_guessed": false
@@ -11538,7 +11746,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-11-20T12:01:08-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/kVcAAeSwknNqJyWj/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": true
@@ -11652,7 +11862,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-11-20T12:01:08-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/JsEAAeSwk~JpRVtt/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": false
@@ -11692,7 +11904,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-11-20T12:01:08-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/yIUAAeSwEIxoiruD/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": false
@@ -11808,7 +12022,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-11-20T12:01:09-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/gZYAAeSwEw9pDQvY/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": false
@@ -11964,7 +12180,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-11-22T11:13:00-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/nswAAeSwcUpqbkA1/s-l400.jpg"
+    ],
     "genre": "Electronic",
     "genre_guessed": true,
     "parse_guessed": false
@@ -11983,7 +12201,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-11-22T11:13:00-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/9KMAAeSwSeRqA6CY/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": false
@@ -12042,7 +12262,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-11-22T11:13:00-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/URMAAeSwaTpo-lKT/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": false
@@ -12061,7 +12283,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 1,
     "start_date": "2026-11-22T11:13:00-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/S6oAAeSww~Voo2P7/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": true
@@ -12175,7 +12399,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-11-22T11:13:00-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/Q9EAAOSw18xl3fkB/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": true
@@ -12194,7 +12420,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-11-22T11:13:01-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/bMwAAOSw6NVm9V4A/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": false
@@ -12331,7 +12559,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-11-22T11:13:01-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/Xl4AAeSwS9hpCUeV/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": false
@@ -12491,7 +12721,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-11-22T11:13:01-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/iJQAAOSwHmdl1jLY/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": true
@@ -12552,7 +12784,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-11-22T11:13:01-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/ddsAAOSwTF1mhl0G/s-l400.jpg"
+    ],
     "genre": "Jazz",
     "genre_guessed": true,
     "parse_guessed": false
@@ -12592,7 +12826,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-11-22T11:13:01-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/500AAeSw7LZp~0N0/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": false
@@ -12864,7 +13100,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-11-24T02:10:10-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/0V8AAeSwSlFrBJrn/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": true
@@ -12978,7 +13216,9 @@
     "listing_type": "AUCTION",
     "watchers": 0,
     "start_date": "2026-11-24T02:21:54-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/dz4AAeSwJ~1q9eEj/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": true
@@ -13235,7 +13475,9 @@
     "listing_type": "AUCTION",
     "watchers": 0,
     "start_date": "2026-11-24T02:21:54-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/8ZYAAeSwFfJqmdig/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": true
@@ -13351,7 +13593,9 @@
     "listing_type": "AUCTION",
     "watchers": 0,
     "start_date": "2026-11-24T02:21:54-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/alkAAeSwlQtqQTvE/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": true
@@ -13427,7 +13671,9 @@
     "listing_type": "AUCTION",
     "watchers": 1,
     "start_date": "2026-11-24T02:21:54-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/mfUAAeSwHPhqDvyp/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": true
@@ -13446,7 +13692,9 @@
     "listing_type": "AUCTION",
     "watchers": 0,
     "start_date": "2026-11-24T02:21:54-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/vysAAeSwW8JoJKr6/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": true
@@ -13623,7 +13871,9 @@
     "listing_type": "AUCTION",
     "watchers": 1,
     "start_date": "2026-11-24T02:21:54-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/vJMAAeSwZwBq822o/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": true
@@ -13823,7 +14073,9 @@
     "listing_type": "AUCTION",
     "watchers": 0,
     "start_date": "2026-11-24T02:21:55-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/dT8AAeSwhENqBuFG/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": true
@@ -13863,7 +14115,9 @@
     "listing_type": "AUCTION",
     "watchers": 0,
     "start_date": "2026-11-24T02:21:55-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/5BEAAeSwAKZp9J5B/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": true
@@ -13920,7 +14174,9 @@
     "listing_type": "AUCTION",
     "watchers": 0,
     "start_date": "2026-11-24T02:21:55-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/0hMAAeSwyMBohp3n/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": true
@@ -13979,7 +14235,9 @@
     "listing_type": "AUCTION",
     "watchers": 0,
     "start_date": "2026-11-24T02:21:55-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/pPAAAeSw5PlqIDrr/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": true
@@ -14095,7 +14353,9 @@
     "listing_type": "AUCTION",
     "watchers": 0,
     "start_date": "2026-11-24T02:21:55-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/WEcAAeSw1qNqkas0/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": true
@@ -14173,7 +14433,9 @@
     "listing_type": "AUCTION",
     "watchers": 0,
     "start_date": "2026-11-24T02:21:55-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/73oAAeSw9tNq4HUx/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": true
@@ -14308,7 +14570,9 @@
     "listing_type": "AUCTION",
     "watchers": 0,
     "start_date": "2026-11-24T02:21:55-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/tZkAAeSwOwdqgPY2/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": true
@@ -14327,7 +14591,9 @@
     "listing_type": "AUCTION",
     "watchers": 0,
     "start_date": "2026-11-24T02:21:55-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/LGEAAeSwUu9qR48H/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": true
@@ -14365,7 +14631,9 @@
     "listing_type": "AUCTION",
     "watchers": 0,
     "start_date": "2026-11-24T02:21:55-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/G8AAAeSwMf9o-9YE/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": true
@@ -14481,7 +14749,9 @@
     "listing_type": "AUCTION",
     "watchers": 0,
     "start_date": "2026-11-24T02:21:55-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/KeAAAeSwt1ZqLE9R/s-l400.jpg"
+    ],
     "genre": "Prog",
     "genre_guessed": true,
     "parse_guessed": true
@@ -14559,7 +14829,9 @@
     "listing_type": "AUCTION",
     "watchers": 0,
     "start_date": "2026-11-24T02:21:55-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/IYMAAeSwbAVqvPDh/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": true
@@ -14713,7 +14985,9 @@
     "listing_type": "AUCTION",
     "watchers": 0,
     "start_date": "2026-11-24T02:21:55-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/K7MAAeSw4sxpG5kN/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": true
@@ -14751,7 +15025,9 @@
     "listing_type": "AUCTION",
     "watchers": 0,
     "start_date": "2026-11-24T02:21:55-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/zBUAAeSw~FRo78Ed/s-l400.jpg"
+    ],
     "genre": "Prog",
     "genre_guessed": true,
     "parse_guessed": true
@@ -14924,7 +15200,9 @@
     "listing_type": "AUCTION",
     "watchers": 0,
     "start_date": "2026-11-24T02:21:55-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/KOgAAeSwqNVqcE2n/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": true
@@ -15063,7 +15341,9 @@
     "listing_type": "AUCTION",
     "watchers": 0,
     "start_date": "2026-11-24T02:21:55-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/s24AAeSw83dq8jDy/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": true
@@ -15219,7 +15499,9 @@
     "listing_type": "AUCTION",
     "watchers": 0,
     "start_date": "2026-11-24T02:21:55-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/jnkAAeSwI1Jq9cWp/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": true
@@ -15238,7 +15520,9 @@
     "listing_type": "AUCTION",
     "watchers": 0,
     "start_date": "2026-11-24T02:21:55-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/ZYgAAeSwgUdqcE07/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": true
@@ -15428,7 +15712,9 @@
     "listing_type": "AUCTION",
     "watchers": 0,
     "start_date": "2026-11-24T02:21:55-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/yhkAAeSws-pntcqS/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": true
@@ -15487,7 +15773,9 @@
     "listing_type": "AUCTION",
     "watchers": 0,
     "start_date": "2026-11-24T02:21:55-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/lwoAAeSwUztpsAsV/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": true
@@ -15565,7 +15853,9 @@
     "listing_type": "AUCTION",
     "watchers": 0,
     "start_date": "2026-11-24T02:21:55-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/ivEAAeSwBhJprxkk/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": true
@@ -15603,7 +15893,9 @@
     "listing_type": "AUCTION",
     "watchers": 0,
     "start_date": "2026-11-24T02:21:55-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/bqwAAeSwFbNqFLyp/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": true
@@ -15622,7 +15914,9 @@
     "listing_type": "AUCTION",
     "watchers": 1,
     "start_date": "2026-11-24T02:21:55-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/mPkAAeSwYcpq6JsG/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": true
@@ -15738,7 +16032,9 @@
     "listing_type": "AUCTION",
     "watchers": 0,
     "start_date": "2026-11-24T02:21:55-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/DPgAAeSwpl1q2fBF/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": true
@@ -15875,7 +16171,9 @@
     "listing_type": "AUCTION",
     "watchers": 0,
     "start_date": "2026-11-24T02:21:55-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/UhgAAeSwS9pqQTys/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": true
@@ -16010,7 +16308,9 @@
     "listing_type": "AUCTION",
     "watchers": 0,
     "start_date": "2026-11-24T02:24:52-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/R4IAAeSwDoNqQpwO/s-l400.jpg"
+    ],
     "genre": "Soul",
     "genre_guessed": true,
     "parse_guessed": true
@@ -16126,7 +16426,9 @@
     "listing_type": "AUCTION",
     "watchers": 0,
     "start_date": "2026-11-24T02:24:52-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/b2IAAeSwdRNqEa9Z/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": true
@@ -16164,7 +16466,9 @@
     "listing_type": "AUCTION",
     "watchers": 0,
     "start_date": "2026-11-24T02:24:52-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/ZIIAAeSwQOlqgZ0F/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": true
@@ -16322,7 +16626,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-11-25T15:08:17-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/FFkAAeSwE9lrByUz/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": true
@@ -16360,7 +16666,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-11-25T16:28:57-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/cSAAAeSw5z1rBx3S/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": true
@@ -16518,7 +16826,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-11-29T09:24:13-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/CpcAAeSw3aJrC0Rm/s-l400.jpg"
+    ],
     "genre": "Jazz",
     "genre_guessed": true,
     "parse_guessed": false
@@ -16537,7 +16847,9 @@
     "listing_type": "FIXED_PRICE",
     "watchers": 0,
     "start_date": "2026-11-29T09:26:03-08:00",
-    "photos": [],
+    "photos": [
+      "https://i.ebayimg.com/images/g/HXUAAeSwUfdrC0T3/s-l400.jpg"
+    ],
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": false

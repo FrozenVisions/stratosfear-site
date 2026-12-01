@@ -61,7 +61,7 @@ Pages stays on the existing setting: legacy, branch `main`, folder `/`. The Vite
 
 `.github/workflows/rebuild-pages.yml` runs when `app/` or `shared/` changes on `main`, rebuilds, and commits the root output with `GITHUB_TOKEN` only if it differs. The commit message includes `[skip ci]`, and the workflow does not listen to the root output, so it does not loop. There is no Pages deploy job.
 
-The Pages build has no Worker. The shelves are `data/ebay-active.json`, copied to `ebay-active.json` at the site root, and cargo stays in `localStorage`.
+The Pages build has no Worker. The shelves are `data/ebay-active.json`, copied to `ebay-active.json` at the site root, and cargo stays in `localStorage`. Checkout is switched off in `shared/checkout.ts`. A test Stripe key is never committed. See `docs/sold-sync.md` for the unpaid eBay-end queue.
 
 ## Deploy the API (Cloudflare, free tier)
 

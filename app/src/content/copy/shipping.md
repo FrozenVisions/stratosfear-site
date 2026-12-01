@@ -1,6 +1,16 @@
 # Shipping
 
-Postage on Stratosfear Records is the eBay shop’s postage, and nothing else. The price you pay is the postage on the eBay listing, or the rate below when you are comparing a parcel. We dispatch within one working day. Collection in person in Mansfield is free, by appointment.
+Postage on Stratosfear Records is the eBay shop’s postage, and nothing else. The basket charges one combined postage for the whole parcel. We dispatch within one working day. Collection in person in Mansfield is free, by appointment.
+
+## Combined postage
+
+One parcel, one postage charge. The first record pays the service price. Each extra record in that same basket adds 50p in the UK, or £1 on an international parcel.
+
+A basket of only 7" singles uses the 7" prices. If any record is an LP, a 12" or a box, the whole parcel uses those larger prices, and every extra record — including a 7" — adds the extra amount.
+
+Collection in Mansfield is free, however many records are in the hold.
+
+Example: two LPs by Royal Mail Tracked 24 are £4.70 for the first and 50p for the second, so the combined postage is £5.20. The code SR10 takes 10% off the records and does not change that postage.
 
 ## UK — LPs, 12" singles and box sets
 
