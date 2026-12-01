@@ -179,7 +179,6 @@ export function SwipePage() {
         <button type="button" className="hud-btn" onClick={() => navigate("/")}>
           Back to the sky
         </button>
-        <p className="badge">Example stock — preview</p>
       </div>
       <p className="kicker">Launch bay</p>
       <h2 id="swipe-title">Swipe for records</h2>
@@ -266,7 +265,7 @@ export function SwipePage() {
                       To cargo
                     </span>
                   ) : null}
-                  <Sleeve id={product.id} eager={top} sizes="360px" alt="" />
+                  <Sleeve id={product.id} photo={product.photos[0]} eager={top} sizes="360px" alt="" />
                   {top ? (
                     <>
                       <p className="artist">{product.artist}</p>

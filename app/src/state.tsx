@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { EXAMPLE_PRODUCTS, productById } from "../../shared/catalog.ts";
-import { isUuid, type Product } from "../../shared/types.ts";
+import { productById } from "../../shared/catalog.ts";
+import { MIN_PRICE_PENCE, isUuid, type Product } from "../../shared/types.ts";
 
 const API = (import.meta.env.VITE_API_BASE || "").trim().replace(/\/$/, "");
 const SESSION_KEY = "stratosfear-session";
@@ -56,41 +56,51 @@ async function request(path: string, init?: RequestInit): Promise<unknown> {
 
 type CatalogValue = {
   products: Product[];
-  source: "example" | "api";
+  source: "stock" | "api";
   ready: boolean;
 };
 
 const CatalogContext = createContext<CatalogValue>({
-  products: [...EXAMPLE_PRODUCTS],
-  source: "example",
+  products: [],
+  source: "stock",
   ready: false,
 });
 
+function pricedStock(list: Product[]): Product[] {
+  return list.filter((product) => product.pricePence >= MIN_PRICE_PENCE && product.example !== true);
+}
+
 export function CatalogProvider({ children }: { children: ReactNode }) {
-  const [products, setProducts] = useState<Product[]>([...EXAMPLE_PRODUCTS]);
-  const [source, setSource] = useState<"example" | "api">("example");
+  const [products, setProducts] = useState<Product[]>([]);
+  const [source, setSource] = useState<"stock" | "api">("stock");
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    if (!API) {
-      setReady(true);
-      return;
-    }
     let cancel = false;
-    request("/api/products")
-      .then((body) => {
-        const list = (body as { products?: Product[] }).products;
-        if (!cancel && Array.isArray(list) && list.length) {
-          setProducts(list);
-          setSource("api");
-        }
+    const stock = fetch(`${import.meta.env.BASE_URL}stock.json`)
+      .then((response) => {
+        if (!response.ok) throw new Error(String(response.status));
+        return response.json() as Promise<Product[]>;
       })
-      .catch(() => {
-        /* GitHub Pages and offline preview keep the bundled example catalogue. */
-      })
-      .finally(() => {
-        if (!cancel) setReady(true);
+      .then((list) => {
+        if (!cancel && Array.isArray(list)) setProducts(pricedStock(list));
       });
+    const live = API
+      ? request("/api/products")
+          .then((body) => {
+            const list = (body as { products?: Product[] }).products;
+            if (!cancel && Array.isArray(list) && list.length) {
+              setProducts(pricedStock(list));
+              setSource("api");
+            }
+          })
+          .catch(() => {
+            /* The published shelves stay on the stock snapshot. */
+          })
+      : Promise.resolve();
+    Promise.allSettled([stock, live]).finally(() => {
+      if (!cancel) setReady(true);
+    });
     return () => {
       cancel = true;
     };
@@ -118,7 +128,7 @@ type CargoValue = {
 const CargoContext = createContext<CargoValue | null>(null);
 
 export function CargoProvider({ children }: { children: ReactNode }) {
-  const { products } = useCatalog();
+  const { products, ready } = useCatalog();
   const [ids, setIds] = useState<string[]>(readCargo);
   const idsRef = useRef(ids);
   idsRef.current = ids;
@@ -159,6 +169,7 @@ export function CargoProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
+    if (!ready) return;
     const known = new Set(products.map((product) => product.id));
     setIds((current) => {
       const next = current.filter((id) => known.has(id));
@@ -167,7 +178,7 @@ export function CargoProvider({ children }: { children: ReactNode }) {
       writeCargo(next);
       return next;
     });
-  }, [products]);
+  }, [products, ready]);
 
   const records = ids.map((id) => productById(products, id)).filter((item): item is Product => Boolean(item));
   const totalPence = records.reduce((sum, product) => sum + product.pricePence, 0);

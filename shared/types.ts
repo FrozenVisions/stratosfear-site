@@ -22,6 +22,8 @@ export type Product = {
   grade: string;
   pricePence: number;
   genre: Genre;
+  /** The genre name from the source shop, when it is finer than the constellation. */
+  shelfGenre?: string;
   photos: string[];
   status: ProductStatus;
   source: ProductSource;
@@ -34,6 +36,8 @@ export type Product = {
   notes: string;
   example: boolean;
   cover: CoverSeed;
+  /** Whole Lotta Vinyl product page, when this row came from that shop. */
+  buyUrl?: string;
 };
 
 export type PriceBandId = "10-15" | "15-20" | "20plus" | "any";

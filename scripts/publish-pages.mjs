@@ -1,6 +1,5 @@
 import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
-import { EXAMPLE_PRODUCTS } from "../shared/catalog.ts";
 import { formatPrice } from "../shared/types.ts";
 
 const dist = new URL("../app/dist/", import.meta.url);
@@ -19,22 +18,23 @@ for (const name of ["img", "sleeves"]) {
   await cp(new URL(name, dist), new URL(`../${name}`, import.meta.url), { recursive: true });
 }
 await writeFile(new URL("../.nojekyll", import.meta.url), "");
+const stockFile = new URL("stock.json", dist);
+if (existsSync(stockFile)) await cp(stockFile, new URL("../stock.json", import.meta.url));
 
-function sleeveIndex(id) {
-  let n = 0;
-  for (let i = 0; i < id.length; i += 1) n = (n + id.charCodeAt(i) * (i + 1)) % 8;
-  return n;
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
 }
 
-const first = [...EXAMPLE_PRODUCTS].sort((a, b) => (b.year ?? 0) - (a.year ?? 0) || b.id.localeCompare(a.id)).slice(0, 12);
+const stock = JSON.parse(await readFile(new URL("../app/public/stock.json", import.meta.url), "utf8"));
+const first = stock.slice(0, 24);
 const cards = first
   .map((product, index) => {
-    const n = sleeveIndex(product.id);
+    const photo = product.photos?.[0] || "";
     const eager = index === 0 ? ' fetchpriority="high"' : "";
     return `<article class="planet">
-      <img class="sleeve" src="/stratosfear-site/sleeves/s${n}-320.webp" srcset="/stratosfear-site/sleeves/s${n}-320.webp 320w, /stratosfear-site/sleeves/s${n}-640.webp 640w" sizes="(max-width: 700px) 46vw, 200px" width="320" height="320" alt="" loading="${index < 4 ? "eager" : "lazy"}"${eager}>
-      <p class="artist">${product.artist}</p>
-      <p class="title">${product.title}</p>
+      <img class="sleeve" src="${escapeHtml(photo)}" width="320" height="320" alt="" loading="${index < 4 ? "eager" : "lazy"}"${eager}>
+      <p class="artist">${escapeHtml(product.artist)}</p>
+      <p class="title">${escapeHtml(product.title)}</p>
       <p class="price">${formatPrice(product.pricePence)}</p>
     </article>`;
   })
@@ -42,9 +42,8 @@ const cards = first
 const boot = `<div id="boot">
   <header class="boot-head">
     <img class="logo-mark" src="/stratosfear-site/img/logo-128.webp" width="72" height="72" alt="Stratosfear Records">
-    <p class="badge">Example stock — preview</p>
   </header>
-  <p class="result-count">1–12 of ${EXAMPLE_PRODUCTS.length}</p>
+  <p class="result-count">1–24 of ${stock.length}</p>
   <div class="orbit">${cards}</div>
 </div>`;
 const indexUrl = new URL("../index.html", import.meta.url);
