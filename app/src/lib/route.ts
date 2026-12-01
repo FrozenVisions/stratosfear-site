@@ -1,4 +1,4 @@
-export const CONTENT_PAGES = ["about", "contact", "feedback", "shipping", "blog", "ebay", "featured", "terms", "privacy", "returns"] as const;
+export const CONTENT_PAGES = ["about", "contact", "feedback", "shipping", "blog", "ebay", "terms", "privacy", "returns"] as const;
 export type ContentPageId = (typeof CONTENT_PAGES)[number];
 
 export type Route =

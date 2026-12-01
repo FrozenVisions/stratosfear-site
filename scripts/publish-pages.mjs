@@ -90,6 +90,7 @@ home = withMeta(home, {
 await writeFile(indexUrl, home);
 
 const copyDir = new URL("../app/src/content/copy/", import.meta.url);
+await rm(new URL("../featured", import.meta.url), { recursive: true, force: true });
 const paths = ["/"];
 for (const id of PUBLIC_PAGES) {
   const meta = PAGE_META[id];

@@ -8,7 +8,6 @@ const TABS = [
   ["shipping", "Shipping"],
   ["blog", "Blog"],
   ["ebay", "eBay"],
-  ["featured", "Featured"],
 ] as const;
 
 function Tabs({ current, onPick }: { current: string; onPick?: () => void }) {
