@@ -11,10 +11,18 @@ import {
   type ProductSource,
   type ProductStatus,
 } from "../../shared/types.ts";
+import ebayRows from "../../data/ebay-active.json" with { type: "json" };
+import { ebayActiveToProducts, type EbayActiveRow } from "../../shared/ebay-stock.ts";
+import { checkoutAllowed, checkoutSessionParams } from "../../shared/checkout.ts";
+import type { PostageService } from "../../shared/postage.ts";
+import { verifyStripeSignature } from "../../shared/stripe-signature.ts";
 import type { ProductPatch, Store } from "./store.ts";
 
 export type AppEnv = {
   ADMIN_TOKEN?: string;
+  CHECKOUT_MODE?: string;
+  STRIPE_SECRET_KEY?: string;
+  STRIPE_WEBHOOK_SECRET?: string;
 };
 
 const MAX_BODY = 20_000;
@@ -213,6 +221,7 @@ export function createApp(store: Store) {
           service: "stratosfear-records",
           preview: true,
           checkout: false,
+          checkoutMode: env.CHECKOUT_MODE === "test" ? "test" : "off",
         });
       }
 
@@ -287,6 +296,62 @@ export function createApp(store: Store) {
           sessionId,
           productIds: await store.listCargo(sessionId),
         });
+      }
+
+      if (path === "/api/checkout" && request.method === "POST") {
+        const gate = checkoutAllowed(env);
+        if (!gate.ok) return json(request, { error: gate.error }, gate.status);
+        const body = await readJson(request);
+        if (!body.ok) return body.response;
+        if (!isRecord(body.value)) return json(request, { error: "Expected an object" }, 400);
+        const ids = Array.isArray(body.value.ids) ? body.value.ids.filter((id): id is string => typeof id === "string") : [];
+        const service = asString(body.value.service, 40) ?? "";
+        const code = asString(body.value.code, 40) ?? "";
+        const services = ["uk-door", "uk-locker", "uk-tracked", "collect", "europe", "americas", "australia"];
+        if (!services.includes(service)) return json(request, { error: "Choose a postage service." }, 400);
+        if (!ids.length) return json(request, { error: "The basket is empty." }, 400);
+        const catalogue = ebayActiveToProducts(ebayRows as EbayActiveRow[]);
+        const items = [];
+        for (const id of ids) {
+          const product = catalogue.find((item) => item.id === id);
+          if (!product || product.status !== "in_stock") return json(request, { error: "A record in the basket is no longer for sale." }, 409);
+          if (product.listingType === "auction") return json(request, { error: "Auctions are bid on eBay, not paid here." }, 409);
+          items.push({ id: product.id, title: `${product.artist} — ${product.title}`, format: product.format, pricePence: product.pricePence, listingType: product.listingType });
+        }
+        const origin = url.origin;
+        const params = checkoutSessionParams(items, service as PostageService, code, origin);
+        params.integration_identifier = "stratosfear-checkout-k7m2p9qx";
+        const stripe = await fetch("https://api.stripe.com/v1/checkout/sessions", {
+          method: "POST",
+          headers: {
+            authorization: `Bearer ${env.STRIPE_SECRET_KEY}`,
+            "content-type": "application/x-www-form-urlencoded",
+            "stripe-version": "2026-11-18.endive",
+          },
+          body: new URLSearchParams(params),
+        });
+        const payload = (await stripe.json()) as { url?: string; error?: { message?: string } };
+        if (!stripe.ok || !payload.url) return json(request, { error: payload.error?.message || "Stripe did not open a test checkout." }, 502);
+        return json(request, { url: payload.url });
+      }
+
+      if (path === "/api/stripe/webhook" && request.method === "POST") {
+        const secret = env.STRIPE_WEBHOOK_SECRET ?? "";
+        if (!secret.startsWith("whsec_")) return json(request, { error: "Webhook signing secret is not configured." }, 501);
+        const payload = await request.text();
+        const valid = await verifyStripeSignature(payload, request.headers.get("stripe-signature") ?? "", secret);
+        if (!valid) return json(request, { error: "Invalid signature" }, 400);
+        const event = JSON.parse(payload) as { type?: string; data?: { object?: { payment_status?: string; metadata?: { item_ids?: string } } } };
+        const paid = event.data?.object?.payment_status === "paid";
+        const wanted = event.type === "checkout.session.completed" || event.type === "checkout.session.async_payment_succeeded";
+        if (!wanted || !paid) return json(request, { received: true, fulfilled: false });
+        const ids = (event.data?.object?.metadata?.item_ids ?? "").split(",").filter(Boolean);
+        const sold: string[] = [];
+        for (const id of ids) {
+          const product = await store.updateProduct(id, { status: "sold", notes: "Flagged to end the eBay listing. No eBay write has been made." });
+          if (product) sold.push(id);
+        }
+        return json(request, { received: true, fulfilled: true, sold, ebayEndQueue: sold });
       }
 
       return json(request, { error: "Not found" }, 404);
