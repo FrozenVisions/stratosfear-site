@@ -28,6 +28,7 @@ export function Vault({ route }: { route: Route }) {
   const [arrived, setArrived] = useState(false);
   const [sound, setSound] = useState(false);
   const [notice, setNotice] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const sky = readBrowse(location.hash);
   const list = sky.layout === "list";
   const recordId = route.name === "record" ? route.id : null;
@@ -162,21 +163,33 @@ export function Vault({ route }: { route: Route }) {
 
   return (
     <div className={`${arrived ? "vault is-here" : "vault is-arriving"}${list ? " is-list" : ""}`}>
-      <button
-        type="button"
-        className={sound ? "hud-btn sound-btn is-on" : "hud-btn sound-btn"}
-        aria-pressed={sound}
-        onClick={() => setSound(toggleAmbient())}
-      >
-        <span className="waves" aria-hidden="true">
-          ♪
-        </span>
-        {sound ? "Ambient on" : "Ambient off"}
-      </button>
-      <button type="button" className="hud-btn cargo-btn" onClick={() => navigate("/cargo")}>
-        Cargo hold <span className="count">{cargo.ids.length}</span>
-      </button>
-      <SiteNav current={navCurrent} />
+      <div className="phone-bar">
+        <button
+          type="button"
+          className="menu-btn"
+          aria-label="Menu"
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          <img src={logo} alt="" width={28} height={28} />
+        </button>
+        <button
+          type="button"
+          className={sound ? "hud-btn sound-btn is-on" : "hud-btn sound-btn"}
+          aria-pressed={sound}
+          aria-label={sound ? "Ambient on" : "Ambient off"}
+          onClick={() => setSound(toggleAmbient())}
+        >
+          <span className="waves" aria-hidden="true">
+            ♪
+          </span>
+          <span className="btn-label">{sound ? "Ambient on" : "Ambient off"}</span>
+        </button>
+        <button type="button" className="hud-btn cargo-btn" aria-label={`Cargo hold, ${cargo.ids.length}`} onClick={() => navigate("/cargo")}>
+          <span className="btn-label">Cargo hold</span> <span className="count">{cargo.ids.length}</span>
+        </button>
+      </div>
+      <SiteNav current={navCurrent} menuOpen={menuOpen} onClose={() => setMenuOpen(false)} />
 
       {info ? (
         <InfoPage id={info} />
