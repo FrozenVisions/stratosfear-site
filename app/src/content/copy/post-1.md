@@ -8,7 +8,7 @@ Every record below is a single used copy. If it has sold since 30 November 2026,
 
 ## What this list is
 
-The 30 November 2026 eBay report is the stock list for Stratosfear Records. Of the 855 active listings, 672 were Buy It Now and 183 were auctions. Most of the list is LPs (652 listings, plus 23 double LPs and a few boxes). There were 128 twelve-inch singles, and only a handful of seven-inch items. 781 of the listings were priced between £10 and £14. The dearest copy on the list was £250.
+The 30 November 2026 eBay report is the stock list for Stratosfear Records. All 855 active listings were Buy It Now. The report’s Current price column is that fixed price, not a bid. Most of the list is LPs (652 listings, plus 23 double LPs and a few boxes). There were 128 twelve-inch singles, and only a handful of seven-inch items. 781 of the listings were priced between £10 and £14. The dearest copy on the list was £250.
 
 Where a year was present on the listing, the 1970s (298 records) and 1980s (305 records) made up the bulk of the dated stock, with 73 from the 1960s. Those year counts only cover the 783 listings that had a year in the report.
 
@@ -62,7 +62,7 @@ Also listed as Buy It Now, with the details taken from the eBay titles:
 - Stomu Yamashta's Go – *Go Too*, LP, SPARTY1011, 1977, VG+/G+, £10, described on the eBay title as a first press. [eBay listing](https://www.ebay.co.uk/itm/168880295774)
 - Stomu Yamash'ta – *Tempest*, LP, NBLPH7269, 1982, EX/VG, £10. [eBay listing](https://www.ebay.co.uk/itm/168883864844)
 
-Tomita – *The Bermuda Triangle*, LP, ARL1-2885, 1979, VG/VG, also appeared on the report, but as an auction listing at £10. Auction prices on that file are not treated as Buy It Now prices, so it is not part of the priced crate below.
+Tomita – *The Bermuda Triangle*, LP, ARL1-2885, 1979, VG/VG, was also on the report at £10 Buy It Now.
 
 ## A starter crate from this list
 

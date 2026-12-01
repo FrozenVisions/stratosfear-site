@@ -67,7 +67,10 @@ export function ebayRowToProduct(row: EbayActiveRow): Product | null {
     example: false,
     cover: { a: "#12141c", b: "#d7c4a3", c: "#1b2430", monogram: item.slice(-2) },
     buyUrl: clean(row.ebay_url) || `https://www.ebay.co.uk/itm/${item}`,
-    listingType: row.listing_type === "AUCTION" ? "auction" : "fixed",
+    // eBay's active report stores the Buy It Now amount in "Current price".
+    // That column is not a bid. An earlier read marked 183 rows AUCTION by
+    // treating Current price as a bid. This seller has no auction listings.
+    listingType: "fixed",
   };
 }
 

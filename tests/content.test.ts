@@ -22,7 +22,7 @@ describe("content pages", () => {
     const shipping = await readFile(new URL("shipping.md", copyDir), "utf8");
     const post = await readFile(new URL("post-1.md", copyDir), "utf8");
     assert.match(terms, /Chris Faulkes t\/a WholelottaVinyl/);
-    assert.match(terms, /does not send them through Stripe/);
+    assert.match(terms, /does not take payment/);
     assert.match(shipping, /60 days from delivery/);
     assert.match(shipping, /statutory 14-day right to cancel/);
     assert.match(shipping, /dispatch within one working day/i);
