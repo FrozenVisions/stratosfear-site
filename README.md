@@ -1,6 +1,6 @@
 # Stratosfear Records
 
-A records-only vinyl shop from Mansfield, UK, run by Chris Faulkes. This repository is a **preview**. The shelves are example stock. Checkout does not take payment.
+A records-only vinyl shop from Mansfield, UK, run by Chris Faulkes. The shelves are Chris's in-stock Whole Lotta Vinyl records at £10 or more. Checkout on this site does not take payment yet; each record links to its Whole Lotta Vinyl page.
 
 The front end is a Vite + React shop with a dim canvas space scene behind the pages. The API is a Cloudflare Worker with D1: products, a cargo hold, and an admin path that stays off until a token is set.
 
@@ -97,5 +97,6 @@ Still intentionally off:
 
 - `app/` Vite shop and the causeway flight. `app/public/img/` is the shop mark
 - `index.html`, `assets/`, `img/`, `.nojekyll` at the repo root: the site Pages serves
-- `shared/catalog.ts` fictional example stock, about a thousand EXAMPLE rows so the shelves can be tested at scale
+- `app/public/stock.json` the published shelves, refreshed from the public Whole Lotta Vinyl shop list
+- `shared/catalog.ts` fictional rows kept for the worker tests only; the shop does not show them
 - `worker/` Cloudflare Worker and D1 migration

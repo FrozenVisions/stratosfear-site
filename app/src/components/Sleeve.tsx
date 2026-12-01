@@ -6,15 +6,31 @@ function sleeveIndex(id: string): number {
 
 export function Sleeve({
   id,
+  photo,
   eager = false,
   sizes = "(max-width: 700px) 46vw, 200px",
   alt = "",
 }: {
   id: string;
+  photo?: string;
   eager?: boolean;
   sizes?: string;
   alt?: string;
 }) {
+  if (photo) {
+    return (
+      <img
+        className="sleeve"
+        src={photo}
+        alt={alt}
+        width={320}
+        height={320}
+        loading={eager ? "eager" : "lazy"}
+        decoding="async"
+        fetchPriority={eager ? "high" : "auto"}
+      />
+    );
+  }
   const base = import.meta.env.BASE_URL;
   const n = sleeveIndex(id);
   const small = `${base}sleeves/s${n}-320.webp`;

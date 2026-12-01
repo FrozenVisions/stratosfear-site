@@ -239,6 +239,7 @@ body.sheet-open .sky-label { opacity: 0; }
   padding: max(0.35rem, env(safe-area-inset-top)) 0 0.45rem;
   background: linear-gradient(rgba(7, 9, 16, 0.96), rgba(7, 9, 16, 0));
 }
+.drawer a.btn-primary, .drawer .btn-primary { display: flex; width: 100%; margin-top: 0.75rem; }
 .drawer-close {
   width: 44px; height: 44px; border-radius: 50%;
   border: 1px solid rgba(243, 234, 220, 0.75);

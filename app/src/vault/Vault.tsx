@@ -18,7 +18,7 @@ function skyLabel(genre: string, band: string, list: boolean): string {
 }
 
 export function Vault({ route }: { route: Route }) {
-  const { products } = useCatalog();
+  const { products, ready } = useCatalog();
   const cargo = useCargo();
   const [arrived, setArrived] = useState(false);
   const [sound, setSound] = useState(false);
@@ -162,7 +162,6 @@ export function Vault({ route }: { route: Route }) {
         <main id="content" tabIndex={-1}>
           <header className="topbar">
             <img className="logo-mark" src={logo} alt="Stratosfear Records" width={72} height={72} />
-            <p className="badge">Example stock — preview</p>
           </header>
           <h1 className="sr-only">Stratosfear Records</h1>
           <div className="tools">
@@ -251,7 +250,9 @@ export function Vault({ route }: { route: Route }) {
           <p className="sky-label" aria-live="polite">
             {skyLabel(sky.genre, sky.band, list)}
           </p>
-          {page.total === 0 ? (
+          {!ready ? (
+            <p className="no-results">Opening the shelves…</p>
+          ) : page.total === 0 ? (
             <p className="no-results">No records match that search.</p>
           ) : (
             <>
@@ -272,7 +273,7 @@ export function Vault({ route }: { route: Route }) {
                     }}
                   >
                     <span className="planet-vis">
-                      <Sleeve id={product.id} eager={index === 0} alt="" />
+                      <Sleeve id={product.id} photo={product.photos[0]} eager={index === 0} alt="" />
                     </span>
                     <span className="planet-meta">
                       <span className="artist">{product.artist}</span>
@@ -298,7 +299,7 @@ export function Vault({ route }: { route: Route }) {
               </nav>
             </>
           )}
-          <p className="foot">Stratosfear Records · Chris Faulkes · Mansfield, UK · Example items, not for sale yet</p>
+          <p className="foot">Stratosfear Records · Chris Faulkes · Mansfield, UK · Checkout is coming soon</p>
         </main>
       )}
 
@@ -320,19 +321,23 @@ export function Vault({ route }: { route: Route }) {
             </div>
             <div className="turntable">
               <div className="tt-platter">
-                <Sleeve id={record.id} eager sizes="280px" alt="" />
+                <Sleeve id={record.id} photo={record.photos[0]} eager sizes="280px" alt="" />
               </div>
               <div className="tt-arm" aria-hidden="true" />
             </div>
-            <p className="badge">Example stock — preview</p>
             <p className="rp-artist">{record.artist}</p>
             <h2 id="rp-title">{record.title}</h2>
             <p className="rp-meta">
-              {genreLabel(record.genre)} · {record.format} · {record.catalogNumber}
+              {record.shelfGenre || genreLabel(record.genre)} · {record.format} · {record.catalogNumber}
             </p>
             <p>{record.grade}</p>
             <p className="rp-price">{formatPrice(record.pricePence)}</p>
             <p>{record.blurb}</p>
+            {record.buyUrl ? (
+              <a className="btn-primary" href={record.buyUrl} target="_blank" rel="noreferrer">
+                Buy on Whole Lotta Vinyl
+              </a>
+            ) : null}
             {record.status === "sold" ? (
               <button type="button" className="btn-primary" disabled>
                 Sold
@@ -367,14 +372,13 @@ export function Vault({ route }: { route: Route }) {
               </button>
             </div>
             <h2 id="cargo-title">Cargo hold</h2>
-            <p className="badge">Example stock — preview</p>
             {cargo.records.length === 0 ? (
               <p className="cargo-empty">Cargo hold is empty. Choose a record from the sky, or swipe for records.</p>
             ) : (
               <ul className="cargo-list">
                 {cargo.records.map((product) => (
                   <li key={product.id}>
-                    <Sleeve id={product.id} sizes="56px" alt="" />
+                    <Sleeve id={product.id} photo={product.photos[0]} sizes="56px" alt="" />
                     <p className="cargo-item-title">
                       <strong>{product.title}</strong>
                       <span>{product.artist}</span>
