@@ -12,6 +12,7 @@ import returns from "./copy/returns.md?raw";
 import shipping from "./copy/shipping.md?raw";
 import shop from "./copy/shop.md?raw";
 import terms from "./copy/terms.md?raw";
+import { PUBLISHED_POSTS } from "../../../shared/posts.ts";
 import { PAGE_META } from "../../../shared/seo.ts";
 
 export type InfoCopy = {
@@ -44,12 +45,14 @@ export const INFO_PAGES: readonly InfoCopy[] = [
   page("checkout-cancel", checkoutCancel),
 ];
 
+const firstPost = PUBLISHED_POSTS[0];
+if (!firstPost) throw new Error("missing post");
+
 export const DRAFT_POST = {
-  slug: "electronic-vinyl-east-midlands-tangerine-dream-kraftwerk-gottsching",
-  title: "Electronic Vinyl UK | Tangerine Dream & Kraftwerk",
-  description:
-    "Used electronic vinyl from Mansfield: Tangerine Dream, Kraftwerk and Göttsching, checked on the 30 Nov 2026 eBay list, posted across the East Midlands.",
-  draft: true,
+  slug: firstPost.slug,
+  title: firstPost.title,
+  description: firstPost.description,
+  draft: false,
   body: post1,
 };
 

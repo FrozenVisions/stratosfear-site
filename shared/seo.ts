@@ -210,6 +210,32 @@ export function productJsonLd(product: Product): unknown {
   return node;
 }
 
+export function articleJsonLd(article: {
+  headline: string;
+  description: string;
+  path: string;
+  datePublished: string;
+}): unknown {
+  const url = absoluteUrl(article.path);
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: article.headline,
+    description: article.description,
+    datePublished: article.datePublished,
+    dateModified: article.datePublished,
+    mainEntityOfPage: url,
+    image: [absoluteUrl("/img/og.jpg")],
+    author: { "@type": "Person", name: "Chris Faulkes" },
+    publisher: {
+      "@type": "Organization",
+      "@id": `${SITE_ORIGIN}/#organization`,
+      name: "Stratosfear Records",
+      logo: { "@type": "ImageObject", url: absoluteUrl("/img/logo.png") },
+    },
+  };
+}
+
 export function breadcrumbJsonLd(items: { name: string; path: string }[]): unknown {
   return {
     "@context": "https://schema.org",

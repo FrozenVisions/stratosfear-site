@@ -2,7 +2,8 @@ import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { ebayActiveToProducts } from "../shared/ebay-stock.ts";
 import { renderMarkdown } from "../shared/markdown.ts";
-import { PAGE_META, PUBLIC_PAGES, absoluteUrl, organizationJsonLd, productJsonLd, sitemapXml } from "../shared/seo.ts";
+import { PUBLISHED_POSTS } from "../shared/posts.ts";
+import { PAGE_META, PUBLIC_PAGES, absoluteUrl, articleJsonLd, breadcrumbJsonLd, organizationJsonLd, productJsonLd, sitemapXml } from "../shared/seo.ts";
 import { buyLabel, priceLine } from "../shared/types.ts";
 
 const dist = new URL("../app/dist/", import.meta.url);
@@ -58,15 +59,22 @@ const boot = `<div id="boot">
 const indexUrl = new URL("../index.html", import.meta.url);
 const shell = await readFile(indexUrl, "utf8");
 
-function withMeta(template, { title, description, canonical, jsonLd, prerender }) {
+function withMeta(template, { title, description, canonical, jsonLd, prerender, image, type }) {
   let html = template;
   html = html.replace(/<title>[^<]*<\/title>/, `<title>${escapeHtml(title)}</title>`);
   html = html.replace(/name="description"\s+content="[^"]*"/, `name="description" content="${escapeHtml(description)}"`);
+  html = html.replace(/property="og:title"\s+content="[^"]*"/, `property="og:title" content="${escapeHtml(title)}"`);
+  html = html.replace(/property="og:description"\s+content="[^"]*"/, `property="og:description" content="${escapeHtml(description)}"`);
+  html = html.replace(/property="og:url"\s+content="[^"]*"/, `property="og:url" content="${canonical}"`);
+  html = html.replace(/property="og:type"\s+content="[^"]*"/, `property="og:type" content="${type || "website"}"`);
+  if (image) html = html.replace(/property="og:image"\s+content="[^"]*"/, `property="og:image" content="${escapeHtml(image)}"`);
   const tags = `<link rel="canonical" href="${canonical}">\n    <script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, "\\u003c")}</script>`;
   html = html.replace("</head>", `    ${tags}\n  </head>`);
   if (prerender) html = html.replace('<div id="root">', `<article id="prerender">${prerender}</article>\n    <div id="root">`);
   return html;
 }
+
+const shareImage = absoluteUrl("/img/og.jpg");
 
 const org = organizationJsonLd();
 let home = shell;
@@ -77,6 +85,7 @@ home = withMeta(home, {
   canonical: absoluteUrl("/"),
   jsonLd: org,
   prerender: "",
+  image: shareImage,
 });
 await writeFile(indexUrl, home);
 
@@ -92,6 +101,7 @@ for (const id of PUBLIC_PAGES) {
     canonical: absoluteUrl(meta.path),
     jsonLd: org,
     prerender: body,
+    image: shareImage,
   });
   const dir = new URL(`../${id}/`, import.meta.url);
   await mkdir(dir, { recursive: true });
@@ -112,6 +122,7 @@ for (const [id, folder] of [
     canonical: absoluteUrl(meta.path),
     jsonLd: org,
     prerender: body,
+    image: shareImage,
   });
   const dir = new URL(`../${folder}/`, import.meta.url);
   await mkdir(dir, { recursive: true });
@@ -119,15 +130,51 @@ for (const [id, folder] of [
   paths.push(meta.path);
 }
 
+for (const post of PUBLISHED_POSTS) {
+  const file = new URL(post.file, copyDir);
+  const markdown = await readFile(file, "utf8");
+  const body = renderMarkdown(markdown);
+  const path = `/blog/${post.slug}/`;
+  const pageHtml = withMeta(shell, {
+    title: `${post.title} | Stratosfear Records`,
+    description: post.description,
+    canonical: absoluteUrl(path),
+    type: "article",
+    image: shareImage,
+    jsonLd: [
+      org,
+      articleJsonLd({
+        headline: post.headline,
+        description: post.description,
+        path,
+        datePublished: post.datePublished,
+      }),
+      breadcrumbJsonLd([
+        { name: "Home", path: "/" },
+        { name: "Blog", path: "/blog/" },
+        { name: post.title, path },
+      ]),
+    ],
+    prerender: body,
+  });
+  const dir = new URL(`../blog/${post.slug}/`, import.meta.url);
+  await mkdir(dir, { recursive: true });
+  await writeFile(new URL("index.html", dir), pageHtml);
+  paths.push(path);
+}
+
 await rm(new URL("../record", import.meta.url), { recursive: true, force: true });
 for (const product of stock) {
   const summary = `<p>${escapeHtml(product.artist)}</p><h1>${escapeHtml(product.title)}</h1><p>${escapeHtml(product.grade)} · ${escapeHtml(priceLine(product))}${product.listingType === "auction" ? " · Auction" : ""}</p>${product.buyUrl ? `<p><a href="${escapeHtml(product.buyUrl)}">${buyLabel(product.listingType)}</a></p>` : ""}`;
+  const photo = product.photos.find((item) => item.startsWith("https://i.ebayimg.com/"));
+  const description = `${product.artist} — ${product.title}. ${product.format || "Vinyl"}, grade ${product.grade}, ${priceLine(product)}. Used vinyl packed in Mansfield.`;
   const pageHtml = withMeta(shell, {
     title: `${product.artist} — ${product.title} | Stratosfear Records`,
-    description: `${product.artist} ${product.title}, ${product.grade}, ${priceLine(product)}. Packed in Mansfield.`,
+    description,
     canonical: absoluteUrl(`/record/${product.id}/`),
     jsonLd: [org, productJsonLd(product)],
     prerender: summary,
+    image: photo || shareImage,
   });
   const dir = new URL(`../record/${product.id}/`, import.meta.url);
   await mkdir(dir, { recursive: true });
