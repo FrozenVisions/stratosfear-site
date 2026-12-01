@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { EXAMPLE_PRODUCTS } from "../shared/catalog.ts";
 import { filterProducts, formatPrice, MIN_PRICE_PENCE, pageOf, recordGradeRank } from "../shared/types.ts";
-import { swipeDecision } from "../app/src/lib/swipe.ts";
+import { swipeDecision, withPhotosFirst } from "../app/src/lib/swipe.ts";
 import { createApp } from "../worker/src/app.ts";
 import { MemoryStore } from "../worker/src/store.ts";
 
@@ -74,6 +74,12 @@ describe("example catalogue", () => {
     assert.ok(copper.every((product) => `${product.artist} ${product.title}`.toLowerCase().includes("copper")));
     assert.match(copper[0].artist, /^Copper\b/i);
     assert.equal(swipeDecision(320, 90), "right");
+    const ordered = withPhotosFirst([
+      { photos: [] as string[], id: "blank" },
+      { photos: ["https://i.ebayimg.com/a.jpg"], id: "sleeve" },
+      { photos: [], id: "blank-2" },
+    ]);
+    assert.deepEqual(ordered.map((item) => item.id), ["sleeve", "blank", "blank-2"]);
     assert.equal(swipeDecision(-320, 90), "left");
     assert.equal(swipeDecision(4, 90), "tap");
   });

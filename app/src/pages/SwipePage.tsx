@@ -4,7 +4,7 @@ import { Dialog } from "../components/Dialog.tsx";
 import { SiteFooter } from "../components/SiteFooter.tsx";
 import { Sleeve } from "../components/Sleeve.tsx";
 import { navigate } from "../lib/route.ts";
-import { swipeDecision } from "../lib/swipe.ts";
+import { swipeDecision, withPhotosFirst } from "../lib/swipe.ts";
 import { prefersReducedMotion } from "../lib/quality.ts";
 import { useCargo, useCatalog } from "../state.tsx";
 
@@ -23,6 +23,8 @@ export function SwipePage() {
   const [detail, setDetail] = useState<Product | null>(null);
   const [drag, setDrag] = useState({ x: 0, y: 0, active: false });
   const [live, setLive] = useState("");
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const [touch, setTouch] = useState(false);
   const gesture = useRef({ id: -1, originX: 0, originY: 0, dx: 0, dy: 0, moved: false, suppressClick: false });
   const busy = useRef(false);
   const phaseRef = useRef(phase);
@@ -42,6 +44,14 @@ export function SwipePage() {
   useEffect(() => {
     document.body.classList.add("is-locked");
     return () => document.body.classList.remove("is-locked");
+  }, []);
+
+  useEffect(() => {
+    const query = window.matchMedia("(pointer: coarse)");
+    const sync = () => setTouch(query.matches);
+    sync();
+    query.addEventListener("change", sync);
+    return () => query.removeEventListener("change", sync);
   }, []);
 
   useEffect(() => {
@@ -79,7 +89,7 @@ export function SwipePage() {
   }
 
   useEffect(() => {
-    const next = availableDeck(filterProducts(products, { genre, band, sort }));
+    const next = withPhotosFirst(availableDeck(filterProducts(products, { genre, band, sort })));
     setDeck(next);
     setIndex(0);
     setEmpty(next.length === 0);
@@ -174,7 +184,10 @@ export function SwipePage() {
         </button>
       </div>
       <h2 id="swipe-title" className="sr-only">Swipe for records</h2>
-      <div className="swipe-filters">
+      <button type="button" className="hud-btn filters-launch" onClick={() => setFiltersOpen(true)}>
+        Filters
+      </button>
+      <div className="swipe-filters desk-filters">
         <fieldset className="field">
           <legend>Genre</legend>
           <div className="chips">
@@ -211,11 +224,11 @@ export function SwipePage() {
       </div>
 
       {phase === "deck" && current ? (
-        <div>
+        <div className="deck-live">
           <p className="deck-summary">
             {genreLabel(genre)} · {bandLabel} · {deck.length - index} left
           </p>
-          <p className="deck-hint">Drag, use the buttons, or the arrow keys. Tap a card for details.</p>
+          {touch ? null : <p className="deck-hint">Drag, use the buttons, or the arrow keys. Tap a card for details.</p>}
           <div className="deck-stack" aria-label="Record deck">
             {deck.slice(index, index + 3).map((product, depth) => {
               const top = depth === 0;
@@ -313,6 +326,51 @@ export function SwipePage() {
 
       <SiteFooter />
       </div>
+      {filtersOpen ? (
+        <div className="filter-sheet">
+          <button type="button" className="nav-back" aria-label="Close filters" onClick={() => setFiltersOpen(false)} />
+          <div className="filter-panel" role="dialog" aria-modal="true" aria-label="Filters">
+            <div className="swipe-filters">
+              <fieldset className="field">
+                <legend>Genre</legend>
+                <div className="chips">
+                  <button type="button" className="chip" aria-pressed={genre === "any"} onClick={() => setGenre("any")}>
+                    Any
+                  </button>
+                  {GENRES.map((item) => (
+                    <button key={item} type="button" className="chip" aria-pressed={genre === item} onClick={() => setGenre(item)}>
+                      {genreLabel(item)}
+                    </button>
+                  ))}
+                </div>
+              </fieldset>
+              <fieldset className="field">
+                <legend>Price</legend>
+                <div className="chips">
+                  {PRICE_BANDS.map((item) => (
+                    <button key={item.id} type="button" className="chip" aria-pressed={band === item.id} onClick={() => setBand(item.id)}>
+                      {item.label}
+                    </button>
+                  ))}
+                </div>
+              </fieldset>
+              <label className="swipe-sort">
+                <span className="sr-only">Sort</span>
+                <select value={sort} onChange={(event) => setSort(event.target.value as SortId)}>
+                  {SORTS.map((item) => (
+                    <option key={item.id} value={item.id}>
+                      {item.label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
+            <button type="button" className="btn-primary" onClick={() => setFiltersOpen(false)}>
+              Show records
+            </button>
+          </div>
+        </div>
+      ) : null}
       {detail ? (
         <Dialog title={detail.title} onClose={() => setDetail(null)}>
           <p className="artist">{detail.artist}</p>
