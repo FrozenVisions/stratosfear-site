@@ -81,7 +81,7 @@ npx wrangler secret put STRIPE_SECRET_KEY
 npx wrangler secret put STRIPE_WEBHOOK_SECRET
 ```
 
-`STRIPE_SECRET_KEY` must be a live restricted key (`rk_live_…`). Test keys are refused. `CHECKOUT_ENABLED` is also a var in `wrangler.jsonc`, set to `false`; the secret overrides it. Point the webhook at `https://<worker>/api/stripe/webhook` for `checkout.session.completed` and `checkout.session.async_payment_succeeded`. Rebuild the site with `VITE_CHECKOUT_ENABLED=true` and `VITE_API_BASE` set to the worker origin only when Chris wants the button visible. Success and cancel pages are `/checkout/success/` and `/checkout/cancel/`.
+`STRIPE_SECRET_KEY` must be a live restricted key (`rk_live_…`). Test keys are refused. `CHECKOUT_ENABLED` is `"true"` in `wrangler.jsonc`. Point the webhook at `https://stratosfear-records.wholelottavinyl.workers.dev/api/stripe/webhook` for `checkout.session.completed` and `checkout.session.async_payment_succeeded`. After this repo changes, apply `worker/migrations/0002_sold.sql` with `npx wrangler d1 migrations apply stratosfear --remote` and redeploy from the box. The site build reads `VITE_API_BASE` from `.env.production`. Success and cancel pages are `/checkout/success/` and `/checkout/cancel/`.
 
 8. Rebuild the site with the Worker origin:
 

@@ -1,3 +1,3 @@
 # Checkout cancelled
 
-No payment was taken. The records are still in the cargo hold, and the eBay prices are unchanged.
+No payment was taken. Your basket is still here, and the eBay prices are unchanged.

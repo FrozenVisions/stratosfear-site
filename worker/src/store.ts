@@ -19,6 +19,8 @@ export interface Store {
   listCargo(sessionId: string): Promise<string[]>;
   insertProduct(product: Product): Promise<"created" | "conflict">;
   updateProduct(id: string, patch: ProductPatch): Promise<Product | null>;
+  markSold(ids: readonly string[]): Promise<void>;
+  listSold(): Promise<string[]>;
 }
 
 export type ProductRow = {
@@ -104,6 +106,7 @@ export function productBinds(product: Product, now: string): unknown[] {
 export class MemoryStore implements Store {
   private products = new Map<string, Product>();
   private cargo: { sessionId: string; productId: string; addedAt: string }[] = [];
+  private sold = new Set<string>();
 
   async ensureSeed(products: readonly Product[]): Promise<void> {
     for (const product of products) {
@@ -164,5 +167,13 @@ export class MemoryStore implements Store {
     };
     this.products.set(id, next);
     return structuredClone(next);
+  }
+
+  async markSold(ids: readonly string[]): Promise<void> {
+    for (const id of ids) if (id) this.sold.add(id);
+  }
+
+  async listSold(): Promise<string[]> {
+    return [...this.sold];
   }
 }

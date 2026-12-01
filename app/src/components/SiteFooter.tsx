@@ -25,7 +25,7 @@ export function SiteFooter() {
           Instagram
         </a>
       </p>
-      <p>Chris Faulkes t/a WholelottaVinyl · Mansfield · Checkout on this site is switched off</p>
+      <p>Chris Faulkes t/a WholelottaVinyl · Mansfield · Card checkout by Stripe</p>
     </footer>
   );
 }

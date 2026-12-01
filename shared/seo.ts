@@ -80,7 +80,7 @@ export const PAGE_META: Record<string, PageMeta> = {
   },
   "checkout-cancel": {
     title: "Checkout cancelled | Stratosfear Records",
-    description: "No payment was taken. The records are still in the cargo hold.",
+    description: "No payment was taken. Your basket is still here.",
     path: "/checkout/cancel/",
   },
 };

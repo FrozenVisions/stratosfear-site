@@ -28,14 +28,22 @@ export type AppEnv = {
 
 const MAX_BODY = 20_000;
 
+function shopOrigin(origin: string | null): string | null {
+  if (!origin) return null;
+  if (origin === "https://stratosfearrecords.com" || origin === "https://www.stratosfearrecords.com") return origin;
+  if (/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)) return origin;
+  return null;
+}
+
 function corsHeaders(request: Request): HeadersInit {
-  const origin = request.headers.get("Origin");
-  return {
-    "access-control-allow-origin": origin || "*",
+  const headers: Record<string, string> = {
     "access-control-allow-methods": "GET, POST, DELETE, PATCH, OPTIONS",
     "access-control-allow-headers": "content-type, authorization",
     vary: "Origin",
   };
+  const allowed = shopOrigin(request.headers.get("Origin"));
+  if (allowed) headers["access-control-allow-origin"] = allowed;
+  return headers;
 }
 
 function json(request: Request, data: unknown, status = 200, cache = "no-store"): Response {
@@ -206,6 +214,8 @@ export function createApp(store: Store) {
     async fetch(request: Request, env: AppEnv = {}): Promise<Response> {
       const url = new URL(request.url);
       if (request.method === "OPTIONS") return empty(request, 204);
+      const origin = request.headers.get("Origin");
+      if (origin && !shopOrigin(origin)) return json(request, { error: "Origin is not allowed." }, 403);
 
       try {
         await store.ensureSeed(EXAMPLE_PRODUCTS);
@@ -314,18 +324,23 @@ export function createApp(store: Store) {
         }
         const ids = isRecord(event) ? paidItemIds(event as { type?: string; data?: { object?: { payment_status?: string; metadata?: { item_ids?: string } } } }) : null;
         if (!ids) return json(request, { received: true, fulfilled: false });
+        await store.markSold(ids);
         const queued: string[] = [];
         for (const id of ids) {
           const product = await store.getProduct(id);
           if (product && product.status !== "sold") {
             await store.updateProduct(id, {
               status: "sold",
-              notes: "Paid via Stripe Checkout. eBay end queued; this worker does not call eBay.",
+              notes: "Paid via Stripe Checkout. This worker does not call eBay.",
             });
           }
           queued.push(id);
         }
         return json(request, { received: true, fulfilled: true, ebayEndQueued: queued });
+      }
+
+      if (path === "/api/sold" && request.method === "GET") {
+        return json(request, { ids: await store.listSold() });
       }
 
       if (path === "/api/checkout" && request.method === "POST") {
@@ -339,6 +354,8 @@ export function createApp(store: Store) {
         const code = asString(body.value.code, 40) ?? "";
         if (!isPostageService(service)) return json(request, { error: "Choose a postage service." }, 400);
         if (!ids.length) return json(request, { error: "The basket is empty." }, 400);
+        const sold = new Set(await store.listSold());
+        if (ids.some((id) => sold.has(id))) return json(request, { error: "A record in the basket has already sold." }, 409);
         const catalogue = ebayActiveToProducts(ebayRows as EbayActiveRow[]);
         const items = [];
         for (const id of ids) {

@@ -11,16 +11,14 @@
   },
   "workers_dev": true,
   "vars": {
-    "CHECKOUT_ENABLED": "false"
+    "CHECKOUT_ENABLED": "true"
   },
   "preview_urls": false,
-  // Replace database_id after `wrangler d1 create stratosfear`.
-  // The placeholder is enough for `wrangler dev --local`. Do not deploy until it is real.
   "d1_databases": [
     {
       "binding": "DB",
       "database_name": "stratosfear",
-      "database_id": "00000000-0000-0000-0000-000000000001",
+      "database_id": "8a3dec49-71b2-48b5-880a-5e8ee2e86146",
       "migrations_dir": "worker/migrations"
     }
   ]
