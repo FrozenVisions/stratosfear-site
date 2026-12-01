@@ -31,6 +31,8 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+        env:
+          VITE_API_BASE: https://stratosfear-records.wholelottavinyl.workers.dev
       - name: Commit the root build when it changed
         run: |
           git config user.name "github-actions[bot]"

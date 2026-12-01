@@ -105,8 +105,8 @@ export function SwipePage() {
     const from = indexRef.current;
     if (dir === "right") {
       const result = await cargo.add(id);
-      if (result === "added") setLive(`Added ${title} to the cargo hold`);
-      else if (result === "duplicate") setLive(`Already in the cargo hold. ${title}`);
+      if (result === "added") setLive(`Added ${title} to the basket`);
+      else if (result === "duplicate") setLive(`Already in the basket. ${title}`);
       else if (result === "sold") setLive(`${title} is sold`);
     } else {
       setLive(`Skipped ${title}`);
@@ -240,7 +240,7 @@ export function SwipePage() {
                   aria-hidden={top ? undefined : true}
                   aria-label={
                     top
-                      ? `${product.artist}, ${product.title}. ${genreLabel(product.genre)}. ${product.grade}. ${formatPrice(product.pricePence)}. Left skips, right adds to cargo.`
+                      ? `${product.artist}, ${product.title}. ${genreLabel(product.genre)}. ${product.grade}. ${formatPrice(product.pricePence)}. Left skips, right adds to the basket.`
                       : undefined
                   }
                   style={
@@ -264,7 +264,7 @@ export function SwipePage() {
                   ) : null}
                   {top ? (
                     <span className="stamp stamp-cargo" style={{ opacity: Math.max(0, tilt) }}>
-                      To cargo
+                      To basket
                     </span>
                   ) : null}
                   <Sleeve id={product.id} photo={product.photos[0]} eager={top} sizes="360px" alt="" />
@@ -281,7 +281,7 @@ export function SwipePage() {
                           {product.listingType === "auction" ? " · Auction" : ""}
                         </span>
                       </p>
-                      {cargo.ids.includes(product.id) ? <p className="fine">In the cargo hold</p> : null}
+                      {cargo.ids.includes(product.id) ? <p className="fine">In the basket</p> : null}
                     </>
                   ) : null}
                 </article>
@@ -302,7 +302,7 @@ export function SwipePage() {
               <span className="orb orb-cargo" aria-hidden="true">
                 ◉
               </span>
-              Cargo
+              Basket
             </button>
           </div>
         </div>
@@ -314,11 +314,11 @@ export function SwipePage() {
           <p className="note">
             {empty
               ? "Nothing in stock matches that genre and price. Widen the filters above."
-              : "Change the filters above, or look through the cargo hold."}
+              : "Change the filters above, or look through the basket."}
           </p>
           <div className="actions">
             <button type="button" className="quiet" onClick={() => navigate("/cargo")}>
-              View cargo hold
+              View basket
             </button>
           </div>
         </div>
@@ -389,7 +389,7 @@ export function SwipePage() {
           </p>
           <div className="actions">
             <button type="button" className="primary" onClick={() => void cargo.add(detail.id)}>
-              Add to cargo
+              Add to basket
             </button>
             <a className="quiet" href={`#/record/${detail.id}`}>
               Full page

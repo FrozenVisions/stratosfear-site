@@ -2,6 +2,20 @@ import { discountedRecordAmounts, quoteBasket, type BasketLine } from "./basket.
 import type { PostageService } from "./postage.ts";
 import { SITE_ORIGIN } from "./seo.ts";
 
+/** EU, EEA and Switzerland. UK postage uses GB on its own. */
+export const EUROPE_COUNTRIES = [
+  "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT",
+  "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "IS", "LI", "NO", "CH",
+] as const;
+
+export function shippingCountries(service: PostageService): readonly string[] | null {
+  if (service === "collect") return null;
+  if (service === "uk-door" || service === "uk-locker" || service === "uk-tracked") return ["GB"];
+  if (service === "americas") return ["US", "CA"];
+  if (service === "australia") return ["AU", "NZ"];
+  return EUROPE_COUNTRIES;
+}
+
 export type CheckoutEnv = {
   CHECKOUT_ENABLED?: string;
   STRIPE_SECRET_KEY?: string;
@@ -47,7 +61,12 @@ export function checkoutSessionParams(
     "metadata[postage_service]": service,
     "metadata[item_ids]": quote.payable.map((item) => item.id).join(","),
     integration_identifier: "stratosfear-checkout-m4q8w2ln",
+    "phone_number_collection[enabled]": "true",
   };
+  const countries = shippingCountries(service);
+  countries?.forEach((country, index) => {
+    params[`shipping_address_collection[allowed_countries][${index}]`] = country;
+  });
   quote.payable.forEach((item, index) => {
     params[`line_items[${index}][quantity]`] = "1";
     params[`line_items[${index}][price_data][currency]`] = "gbp";

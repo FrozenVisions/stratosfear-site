@@ -6,6 +6,7 @@ const root = fileURLToPath(new URL(".", import.meta.url));
 
 export default defineConfig({
   root,
+  envDir: fileURLToPath(new URL("..", import.meta.url)),
   plugins: [react()],
   // The custom domain serves the shop at the root. github.io redirects here.
   base: "/",

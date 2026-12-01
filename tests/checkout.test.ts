@@ -4,6 +4,7 @@ import { quoteBasket } from "../shared/basket.ts";
 import { checkoutAllowed, checkoutSessionParams } from "../shared/checkout.ts";
 import { paidItemIds, stripeSignatureHeader } from "../shared/stripe-webhook.ts";
 import { EXAMPLE_PRODUCTS } from "../shared/catalog.ts";
+import ebayRows from "../data/ebay-active.json" with { type: "json" };
 import { createApp } from "../worker/src/app.ts";
 import { MemoryStore } from "../worker/src/store.ts";
 
@@ -32,6 +33,24 @@ describe("checkout stays off until the live key is allowed", () => {
     assert.equal(params["shipping_options[0][shipping_rate_data][fixed_amount][amount]"], "520");
     assert.equal(params.success_url, "https://stratosfearrecords.com/checkout/success/");
     assert.equal(params["payment_method_types"], undefined);
+    assert.equal(params["phone_number_collection[enabled]"], "true");
+    assert.equal(params["shipping_address_collection[allowed_countries][0]"], "GB");
+    const europe = checkoutSessionParams([{ id: "a", title: "One", format: "LP", pricePence: 1000 }], "europe", "");
+    assert.equal(europe["shipping_address_collection[allowed_countries][0]"], "AT");
+    assert.equal(Object.values(europe).includes("GB"), false);
+    const americas = checkoutSessionParams([{ id: "a", title: "One", format: "LP", pricePence: 1000 }], "americas", "");
+    assert.deepEqual(
+      [americas["shipping_address_collection[allowed_countries][0]"], americas["shipping_address_collection[allowed_countries][1]"]],
+      ["US", "CA"],
+    );
+    const australia = checkoutSessionParams([{ id: "a", title: "One", format: "LP", pricePence: 1000 }], "australia", "");
+    assert.deepEqual(
+      [australia["shipping_address_collection[allowed_countries][0]"], australia["shipping_address_collection[allowed_countries][1]"]],
+      ["AU", "NZ"],
+    );
+    const collect = checkoutSessionParams([{ id: "a", title: "One", format: "LP", pricePence: 1000 }], "collect", "");
+    assert.equal(collect["shipping_address_collection[allowed_countries][0]"], undefined);
+    assert.equal(collect["phone_number_collection[enabled]"], "true");
   });
 
   it("refuses to open checkout while the flag is off, and refuses a test key", async () => {
@@ -68,5 +87,34 @@ describe("checkout stays off until the live key is allowed", () => {
     assert.equal(body.fulfilled, true);
     assert.deepEqual(body.ebayEndQueued, [product.id]);
     assert.equal((await store.getProduct(product.id))?.status, "sold");
+    assert.equal((await store.listSold()).includes(product.id), true);
+  });
+
+  it("refuses checkout for an id already recorded as sold", async () => {
+    const store = new MemoryStore();
+    const id = String(ebayRows[0]?.item);
+    await store.markSold([id]);
+    const listed = (await (await createApp(store).fetch(new Request("https://shop.test/api/sold"))).json()) as { ids: string[] };
+    assert.equal(listed.ids.includes(id), true);
+    const response = await createApp(store).fetch(
+      new Request("https://shop.test/api/checkout", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ ids: [id], service: "uk-door", code: "" }),
+      }),
+      { CHECKOUT_ENABLED: "true", STRIPE_SECRET_KEY: "rk_live_example" },
+    );
+    assert.equal(response.status, 409);
+  });
+
+  it("allows the shop and localhost, and refuses another origin", async () => {
+    const app = createApp(new MemoryStore());
+    const shop = await app.fetch(new Request("https://shop.test/api/health", { headers: { origin: "https://www.stratosfearrecords.com" } }));
+    assert.equal(shop.headers.get("access-control-allow-origin"), "https://www.stratosfearrecords.com");
+    const local = await app.fetch(new Request("https://shop.test/api/health", { headers: { origin: "http://127.0.0.1:4173" } }));
+    assert.equal(local.headers.get("access-control-allow-origin"), "http://127.0.0.1:4173");
+    const blocked = await app.fetch(new Request("https://shop.test/api/sold", { headers: { origin: "https://example.com" } }));
+    assert.equal(blocked.status, 403);
+    assert.equal(blocked.headers.get("access-control-allow-origin"), null);
   });
 });

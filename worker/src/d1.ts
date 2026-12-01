@@ -93,4 +93,18 @@ export class D1Store implements Store {
       .run();
     return next;
   }
+
+  async markSold(ids: readonly string[]): Promise<void> {
+    const rows = ids.filter(Boolean);
+    if (!rows.length) return;
+    const now = new Date().toISOString();
+    await this.db.batch(
+      rows.map((id) => this.db.prepare("INSERT OR IGNORE INTO sold (ebay_item_id, sold_at) VALUES (?, ?)").bind(id, now)),
+    );
+  }
+
+  async listSold(): Promise<string[]> {
+    const { results } = await this.db.prepare("SELECT ebay_item_id FROM sold ORDER BY sold_at ASC").all<{ ebay_item_id: string }>();
+    return results.map((row) => row.ebay_item_id);
+  }
 }

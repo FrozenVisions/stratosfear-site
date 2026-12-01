@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { PAGE_META } from "../../../shared/seo.ts";
-import { buyLabel, filterProducts, formatPrice, GENRES, genreLabel, isSortId, pageOf, PRICE_BANDS, priceLine, SORTS } from "../../../shared/types.ts";
+import { buyLabel, filterProducts, GENRES, genreLabel, isSortId, pageOf, PRICE_BANDS, priceLine, SORTS } from "../../../shared/types.ts";
+import { BasketPanel } from "../components/BasketPanel.tsx";
 import { Sleeve } from "../components/Sleeve.tsx";
 import { SiteFooter } from "../components/SiteFooter.tsx";
 import { SiteNav } from "../components/SiteNav.tsx";
@@ -27,7 +28,6 @@ export function Vault({ route }: { route: Route }) {
   const cargo = useCargo();
   const [arrived, setArrived] = useState(false);
   const [sound, setSound] = useState(false);
-  const [notice, setNotice] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const sky = readBrowse(location.hash);
   const list = sky.layout === "list";
@@ -192,8 +192,8 @@ export function Vault({ route }: { route: Route }) {
           </span>
           <span className="btn-label">{sound ? "Ambient on" : "Ambient off"}</span>
         </button>
-        <button type="button" className="hud-btn cargo-btn" aria-label={`Cargo hold, ${cargo.ids.length}`} onClick={() => navigate("/cargo")}>
-          <span className="btn-label">Cargo hold</span> <span className="count">{cargo.ids.length}</span>
+        <button type="button" className="hud-btn cargo-btn" aria-label={`Basket, ${cargo.ids.length}`} onClick={() => navigate("/cargo")}>
+          <span className="btn-label">Basket</span> <span className="count">{cargo.ids.length}</span>
         </button>
       </div>
       <SiteNav current={navCurrent} menuOpen={menuOpen} onClose={() => setMenuOpen(false)} />
@@ -396,11 +396,11 @@ export function Vault({ route }: { route: Route }) {
               </button>
             ) : cargo.ids.includes(record.id) ? (
               <button type="button" className="btn-primary" onClick={() => navigate("/cargo")}>
-                In the cargo hold
+                In the basket
               </button>
             ) : (
               <button type="button" className="btn-primary" onClick={() => void cargo.add(record.id)}>
-                Add to cargo
+                Add to basket
               </button>
             )}
           </aside>
@@ -423,9 +423,9 @@ export function Vault({ route }: { route: Route }) {
                 <span aria-hidden="true">×</span>
               </button>
             </div>
-            <h2 id="cargo-title">Cargo hold</h2>
+            <h2 id="cargo-title">Basket</h2>
             {cargo.records.length === 0 ? (
-              <p className="cargo-empty">Cargo hold is empty. Choose a record from the sky, or swipe for records.</p>
+              <p className="cargo-empty">Your basket is empty. Swipe a record to the right, or add one from its page.</p>
             ) : (
               <ul className="cargo-list">
                 {cargo.records.map((product) => (
@@ -435,7 +435,9 @@ export function Vault({ route }: { route: Route }) {
                       <strong>{product.title}</strong>
                       <span>{product.artist}</span>
                     </p>
-                    <p className="cargo-item-price">{priceLine(product)}</p>
+                    <p className="cargo-item-price">
+                      {product.status === "sold" ? "Sold" : priceLine(product)}
+                    </p>
                     <button type="button" className="hud-btn" onClick={() => void cargo.remove(product.id)}>
                       Remove
                     </button>
@@ -443,29 +445,9 @@ export function Vault({ route }: { route: Route }) {
                 ))}
               </ul>
             )}
-            {cargo.records.length > 0 ? (
-              <div className="cargo-footer">
-                <p className="total">
-                  Total <span>{formatPrice(cargo.totalPence)}</span>
-                </p>
-                <button type="button" className="btn-primary" onClick={() => setNotice(true)}>
-                  Dock & checkout
-                </button>
-              </div>
-            ) : null}
+            {cargo.records.length > 0 ? <BasketPanel records={cargo.records} /> : null}
           </aside>
         </>
-      ) : null}
-
-      {notice ? (
-        <div className="notice" role="alertdialog" aria-modal="true" aria-labelledby="notice-text">
-          <p id="notice-text">
-            Checkout is coming soon. This preview does not take payment. Buy a record on its eBay listing.
-          </p>
-          <button type="button" className="btn-primary" onClick={() => setNotice(false)}>
-            Close
-          </button>
-        </div>
       ) : null}
     </div>
   );
