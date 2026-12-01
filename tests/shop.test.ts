@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { EXAMPLE_PRODUCTS } from "../shared/catalog.ts";
-import { filterProducts, formatPrice, MIN_PRICE_PENCE, pageOf } from "../shared/types.ts";
+import { filterProducts, formatPrice, MIN_PRICE_PENCE, pageOf, recordGradeRank } from "../shared/types.ts";
 import { swipeDecision } from "../app/src/lib/swipe.ts";
 import { createApp } from "../worker/src/app.ts";
 import { MemoryStore } from "../worker/src/store.ts";
@@ -43,6 +43,11 @@ describe("example catalogue", () => {
     const low = filterProducts(EXAMPLE_PRODUCTS, { band: "10-15" });
     assert.ok(low.every((product) => product.pricePence >= 1000 && product.pricePence <= 1500));
     assert.equal(formatPrice(1800), "£18");
+    assert.ok(recordGradeRank("M/M") > recordGradeRank("NM/VG+"));
+    assert.ok(recordGradeRank("NM/EX") > recordGradeRank("EX/VG"));
+    assert.ok(recordGradeRank("EX/VG+") > recordGradeRank("VG+/VG"));
+    assert.ok(recordGradeRank("VG+/G") > recordGradeRank("VG/G"));
+    assert.ok(recordGradeRank("VG/G") > recordGradeRank("G/G"));
     assert.equal(formatPrice(1850), "£18.50");
   });
 

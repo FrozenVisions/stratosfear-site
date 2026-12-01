@@ -1,10 +1,15 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { filterProducts, formatPrice, GENRES, genreLabel, pageOf, PRICE_BANDS } from "../../../shared/types.ts";
+import { PAGE_META } from "../../../shared/seo.ts";
+import { buyLabel, filterProducts, formatPrice, GENRES, genreLabel, isSortId, pageOf, PRICE_BANDS, priceLine, SORTS } from "../../../shared/types.ts";
 import { Sleeve } from "../components/Sleeve.tsx";
+import { SiteFooter } from "../components/SiteFooter.tsx";
+import { SiteNav } from "../components/SiteNav.tsx";
 import { browsePath, readBrowse, type BrowseState } from "../lib/browse.ts";
 import { toggleAmbient } from "../lib/audio.ts";
 import { navigate, type Route } from "../lib/route.ts";
 import { useCargo, useCatalog } from "../state.tsx";
+import { FeaturedPage } from "../pages/FeaturedPage.tsx";
+import { InfoPage, PostPage } from "../pages/InfoPage.tsx";
 import { SwipePage } from "../pages/SwipePage.tsx";
 
 const logo = `${import.meta.env.BASE_URL}img/logo-128.webp`;
@@ -28,6 +33,13 @@ export function Vault({ route }: { route: Route }) {
   const recordId = route.name === "record" ? route.id : null;
   const cargoOpen = route.name === "cargo";
   const swipe = route.name === "swipe";
+  const info = route.name === "page" && route.page !== "featured" ? route.page : null;
+  const featured = route.name === "page" && route.page === "featured";
+  const post = route.name === "post" ? route.slug : null;
+  const navCurrent = info || (featured ? "featured" : swipe ? "shop" : "");
+  const sheetFrom = useRef<"swipe" | "sky">("swipe");
+  if (route.name === "swipe") sheetFrom.current = "swipe";
+  if (route.name === "home" || route.name === "browse") sheetFrom.current = "sky";
   const record = products.find((item) => item.id === recordId) ?? null;
   const formats = useMemo(() => [...new Set(products.map((item) => item.format))].sort(), [products]);
   const grades = useMemo(() => [...new Set(products.map((item) => item.grade))].sort(), [products]);
@@ -113,15 +125,21 @@ export function Vault({ route }: { route: Route }) {
   }
 
   useEffect(() => {
-    document.title =
-      route.name === "swipe"
-        ? "Swipe for records — Stratosfear Records"
+    const meta =
+      route.name === "page" ? PAGE_META[route.page] : route.name === "swipe" && location.pathname.includes("/shop") ? PAGE_META.shop : route.name === "swipe" ? PAGE_META.home : undefined;
+    document.title = meta
+      ? meta.title
+      : route.name === "record" && record
+        ? `${record.artist} — ${record.title} | Stratosfear Records`
         : route.name === "cargo"
           ? "Cargo hold — Stratosfear Records"
-          : list
-            ? "The vault — Stratosfear Records"
-            : "Stratosfear Records — preview";
-  }, [route.name, list]);
+          : route.name === "post"
+            ? "Not published | Stratosfear Records"
+            : list
+              ? "The vault — Stratosfear Records"
+              : "Stratosfear Records";
+    if (meta) document.querySelector('meta[name="description"]')?.setAttribute("content", meta.description);
+  }, [route, list, record]);
 
   function retune(next: Partial<BrowseState>, keepPage = false) {
     const layout = next.layout ?? (list ? "list" : "sky");
@@ -135,12 +153,15 @@ export function Vault({ route }: { route: Route }) {
   }
 
   function closePanel() {
-    navigate(browsePath(sky.layout === "list" ? "/browse" : "/", sky, { layout: sky.layout }));
+    if (sheetFrom.current === "swipe") {
+      navigate("/swipe");
+      return;
+    }
+    navigate(browsePath(sky.layout === "list" ? "/browse" : "/sky", sky, { layout: sky.layout }));
   }
 
   return (
     <div className={`${arrived ? "vault is-here" : "vault is-arriving"}${list ? " is-list" : ""}`}>
-      <div className="nebula" aria-hidden="true" />
       <button
         type="button"
         className={sound ? "hud-btn sound-btn is-on" : "hud-btn sound-btn"}
@@ -155,8 +176,15 @@ export function Vault({ route }: { route: Route }) {
       <button type="button" className="hud-btn cargo-btn" onClick={() => navigate("/cargo")}>
         Cargo hold <span className="count">{cargo.ids.length}</span>
       </button>
+      <SiteNav current={navCurrent} />
 
-      {swipe ? (
+      {info ? (
+        <InfoPage id={info} />
+      ) : featured ? (
+        <FeaturedPage />
+      ) : post ? (
+        <PostPage slug={post} />
+      ) : swipe ? (
         <SwipePage />
       ) : (
         <main id="content" tabIndex={-1}>
@@ -186,7 +214,7 @@ export function Vault({ route }: { route: Route }) {
               {list ? "Browse as sky" : "Browse as list"}
             </button>
             <button type="button" className="hud-btn" onClick={() => navigate("/swipe")}>
-              Swipe for records
+              Back to swipe
             </button>
           </div>
           <nav className="constellations" aria-label="Genre constellations">
@@ -239,11 +267,13 @@ export function Vault({ route }: { route: Route }) {
               <span className="sr-only">Sort</span>
               <select
                 value={sky.sort}
-                onChange={(event) => retune({ sort: event.target.value === "price-asc" || event.target.value === "price-desc" ? event.target.value : "newest" })}
+                onChange={(event) => retune({ sort: isSortId(event.target.value) ? event.target.value : "popular" })}
               >
-                <option value="newest">Newest</option>
-                <option value="price-asc">Price, low to high</option>
-                <option value="price-desc">Price, high to low</option>
+                {SORTS.map((item) => (
+                  <option key={item.id} value={item.id}>
+                    {item.label}
+                  </option>
+                ))}
               </select>
             </label>
           </div>
@@ -259,7 +289,7 @@ export function Vault({ route }: { route: Route }) {
               <p className="result-count">
                 {page.start + 1}–{page.start + page.items.length} of {page.total}
               </p>
-              <div className="orbit" aria-label="Example records">
+              <div className="orbit" aria-label="Records">
                 {page.items.map((product, index) => (
                   <button
                     key={product.id}
@@ -279,7 +309,8 @@ export function Vault({ route }: { route: Route }) {
                       <span className="artist">{product.artist}</span>
                       <span className="title">{product.title}</span>
                       <span className="price">
-                        {formatPrice(product.pricePence)}
+                        {priceLine(product)}
+                        {product.listingType === "auction" ? " · Auction" : ""}
                         {product.status === "sold" ? " · Sold" : ""}
                       </span>
                     </span>
@@ -299,7 +330,7 @@ export function Vault({ route }: { route: Route }) {
               </nav>
             </>
           )}
-          <p className="foot">Stratosfear Records · Chris Faulkes · Mansfield, UK · Checkout is coming soon</p>
+          <SiteFooter />
         </main>
       )}
 
@@ -331,11 +362,14 @@ export function Vault({ route }: { route: Route }) {
               {record.shelfGenre || genreLabel(record.genre)} · {record.format} · {record.catalogNumber}
             </p>
             <p>{record.grade}</p>
-            <p className="rp-price">{formatPrice(record.pricePence)}</p>
+            <p className="rp-price">
+              {priceLine(record)}
+              {record.listingType === "auction" ? " · Auction" : ""}
+            </p>
             <p>{record.blurb}</p>
             {record.buyUrl ? (
               <a className="btn-primary" href={record.buyUrl} target="_blank" rel="noreferrer">
-                Buy on Whole Lotta Vinyl
+                {buyLabel(record.listingType)}
               </a>
             ) : null}
             {record.status === "sold" ? (
@@ -383,7 +417,7 @@ export function Vault({ route }: { route: Route }) {
                       <strong>{product.title}</strong>
                       <span>{product.artist}</span>
                     </p>
-                    <p className="cargo-item-price">{formatPrice(product.pricePence)}</p>
+                    <p className="cargo-item-price">{priceLine(product)}</p>
                     <button type="button" className="hud-btn" onClick={() => void cargo.remove(product.id)}>
                       Remove
                     </button>
@@ -408,7 +442,7 @@ export function Vault({ route }: { route: Route }) {
       {notice ? (
         <div className="notice" role="alertdialog" aria-modal="true" aria-labelledby="notice-text">
           <p id="notice-text">
-            Checkout is coming soon. This preview does not take payment, and the records in the hold are examples.
+            Checkout is coming soon. This preview does not take payment. Buy a record on its eBay listing.
           </p>
           <button type="button" className="btn-primary" onClick={() => setNotice(false)}>
             Close

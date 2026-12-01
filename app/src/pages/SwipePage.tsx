@@ -1,6 +1,7 @@
-import { useEffect, useMemo, useRef, useState, type PointerEvent } from "react";
-import { filterProducts, formatPrice, GENRES, genreLabel, PRICE_BANDS, type PriceBandId, type Product } from "../../../shared/types.ts";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { buyLabel, filterProducts, formatPrice, GENRES, genreLabel, PRICE_BANDS, priceLine, SORTS, type PriceBandId, type Product, type SortId } from "../../../shared/types.ts";
 import { Dialog } from "../components/Dialog.tsx";
+import { SiteFooter } from "../components/SiteFooter.tsx";
 import { Sleeve } from "../components/Sleeve.tsx";
 import { navigate } from "../lib/route.ts";
 import { swipeDecision } from "../lib/swipe.ts";
@@ -14,7 +15,8 @@ export function SwipePage() {
   const cargo = useCargo();
   const [genre, setGenre] = useState("any");
   const [band, setBand] = useState<PriceBandId>("any");
-  const [phase, setPhase] = useState<Phase>("setup");
+  const [sort, setSort] = useState<SortId>("popular");
+  const [phase, setPhase] = useState<Phase>("deck");
   const [deck, setDeck] = useState<Product[]>([]);
   const [index, setIndex] = useState(0);
   const [empty, setEmpty] = useState(false);
@@ -31,12 +33,6 @@ export function SwipePage() {
   detailRef.current = detail;
   indexRef.current = index;
   deckRef.current = deck;
-
-  const genres = useMemo(() => {
-    const seen: string[] = [];
-    for (const product of products) if (!seen.includes(product.genre)) seen.push(product.genre);
-    return seen;
-  }, [products]);
 
   const current = deck[index];
   const topRef = useRef<Product | null>(null);
@@ -60,7 +56,6 @@ export function SwipePage() {
           setDetail(null);
           return;
         }
-        navigate("/");
         return;
       }
       if (detailRef.current || phaseRef.current !== "deck" || !topRef.current) return;
@@ -83,15 +78,13 @@ export function SwipePage() {
     return source.filter((product) => product.status === "in_stock" && !held.has(product.id));
   }
 
-  function begin(event?: { preventDefault?: () => void; stopPropagation?: () => void }) {
-    event?.preventDefault?.();
-    event?.stopPropagation?.();
-    const next = availableDeck(filterProducts(products, { genre, band }));
+  useEffect(() => {
+    const next = availableDeck(filterProducts(products, { genre, band, sort }));
     setDeck(next);
     setIndex(0);
     setEmpty(next.length === 0);
     setPhase(next.length ? "deck" : "end");
-  }
+  }, [products, genre, band, sort]);
 
   async function commit(dir: "left" | "right") {
     const product = deckRef.current[indexRef.current];
@@ -176,50 +169,46 @@ export function SwipePage() {
     <section className="swipe" aria-labelledby="swipe-title">
       <div className="swipe-bay">
       <div className="swipe-top">
-        <button type="button" className="hud-btn" onClick={() => navigate("/")}>
-          Back to the sky
+        <button type="button" className="hud-btn explore-sky" onClick={() => navigate("/sky")}>
+          Explore the sky
         </button>
       </div>
-      <p className="kicker">Launch bay</p>
-      <h2 id="swipe-title">Swipe for records</h2>
-
-      {phase === "setup" ? (
-        <div>
-          <p className="swipe-lead">Pick a genre, a price band, or both. Every record is £10 or more.</p>
-          <fieldset className="field">
-            <legend>Genre</legend>
-            <div className="chips">
-              <button type="button" className="chip" aria-pressed={genre === "any"} onClick={() => setGenre("any")}>
-                Any
+      <h2 id="swipe-title" className="sr-only">Swipe for records</h2>
+      <div className="swipe-filters">
+        <fieldset className="field">
+          <legend>Genre</legend>
+          <div className="chips">
+            <button type="button" className="chip" aria-pressed={genre === "any"} onClick={() => setGenre("any")}>
+              Any
+            </button>
+            {GENRES.map((item) => (
+              <button key={item} type="button" className="chip" aria-pressed={genre === item} onClick={() => setGenre(item)}>
+                {genreLabel(item)}
               </button>
-              {(genres.length ? genres : [...GENRES]).map((item) => (
-                <button key={item} type="button" className="chip" aria-pressed={genre === item} onClick={() => setGenre(item)}>
-                  {genreLabel(item)}
-                </button>
-              ))}
-            </div>
-          </fieldset>
-          <fieldset className="field">
-            <legend>Price</legend>
-            <div className="chips">
-              {PRICE_BANDS.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  className="chip"
-                  aria-pressed={band === item.id}
-                  onClick={() => setBand(item.id)}
-                >
-                  {item.label}
-                </button>
-              ))}
-            </div>
-          </fieldset>
-          <button type="button" className="primary deck-open" onClick={(event) => begin(event)}>
-            Show the deck
-          </button>
-        </div>
-      ) : null}
+            ))}
+          </div>
+        </fieldset>
+        <fieldset className="field">
+          <legend>Price</legend>
+          <div className="chips">
+            {PRICE_BANDS.map((item) => (
+              <button key={item.id} type="button" className="chip" aria-pressed={band === item.id} onClick={() => setBand(item.id)}>
+                {item.label}
+              </button>
+            ))}
+          </div>
+        </fieldset>
+        <label className="swipe-sort">
+          <span className="sr-only">Sort</span>
+          <select value={sort} onChange={(event) => setSort(event.target.value as SortId)}>
+            {SORTS.map((item) => (
+              <option key={item.id} value={item.id}>
+                {item.label}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
 
       {phase === "deck" && current ? (
         <div>
@@ -238,7 +227,7 @@ export function SwipePage() {
                   aria-hidden={top ? undefined : true}
                   aria-label={
                     top
-                      ? `${product.artist}, ${product.title}. ${genreLabel(product.genre)}. ${product.grade}. ${formatPrice(product.pricePence)}. Example item. Left skips, right adds to cargo.`
+                      ? `${product.artist}, ${product.title}. ${genreLabel(product.genre)}. ${product.grade}. ${formatPrice(product.pricePence)}. Left skips, right adds to cargo.`
                       : undefined
                   }
                   style={
@@ -274,7 +263,10 @@ export function SwipePage() {
                         <span>
                           {genreLabel(product.genre)} · {product.grade}
                         </span>
-                        <span className="price">{formatPrice(product.pricePence)}</span>
+                        <span className="price">
+                          {priceLine(product)}
+                          {product.listingType === "auction" ? " · Auction" : ""}
+                        </span>
                       </p>
                       {cargo.ids.includes(product.id) ? <p className="fine">In the cargo hold</p> : null}
                     </>
@@ -308,13 +300,10 @@ export function SwipePage() {
           <h3>{empty ? "Nothing in that band" : "That’s the end of this deck"}</h3>
           <p className="note">
             {empty
-              ? "No example records match that genre and price. Widen the band, or go back to the shelves."
-              : "You can retune the genre and price, or look through the cargo hold."}
+              ? "Nothing in stock matches that genre and price. Widen the filters above."
+              : "Change the filters above, or look through the cargo hold."}
           </p>
           <div className="actions">
-            <button type="button" className="primary" onClick={() => setPhase("setup")}>
-              Change genre or price
-            </button>
             <button type="button" className="quiet" onClick={() => navigate("/cargo")}>
               View cargo hold
             </button>
@@ -322,13 +311,23 @@ export function SwipePage() {
         </div>
       ) : null}
 
+      <SiteFooter />
       </div>
       {detail ? (
         <Dialog title={detail.title} onClose={() => setDetail(null)}>
           <p className="artist">{detail.artist}</p>
           <p>{detail.blurb}</p>
           <p>
-            {detail.format} · {detail.grade} · {formatPrice(detail.pricePence)}
+            {detail.format} · {detail.grade} · {priceLine(detail)}
+            {detail.listingType === "auction" ? " · Auction" : ""}
+            {detail.buyUrl ? (
+              <>
+                {" "}
+                <a href={detail.buyUrl} target="_blank" rel="noreferrer">
+                  {buyLabel(detail.listingType)}
+                </a>
+              </>
+            ) : null}
           </p>
           <div className="actions">
             <button type="button" className="primary" onClick={() => void cargo.add(detail.id)}>

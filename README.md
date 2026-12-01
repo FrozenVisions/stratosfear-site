@@ -1,6 +1,6 @@
 # Stratosfear Records
 
-A records-only vinyl shop from Mansfield, UK, run by Chris Faulkes. The shelves are Chris's in-stock Whole Lotta Vinyl records at £10 or more. Checkout on this site does not take payment yet; each record links to its Whole Lotta Vinyl page.
+A records-only vinyl shop from Mansfield, UK, run by Chris Faulkes. The shelves are his active eBay listings at £10 or more. Checkout on this site does not take payment yet; each record links to its eBay listing.
 
 The front end is a Vite + React shop with a dim canvas space scene behind the pages. The API is a Cloudflare Worker with D1: products, a cargo hold, and an admin path that stays off until a token is set.
 
@@ -13,8 +13,9 @@ npm run dev
 
 Open http://127.0.0.1:4173/stratosfear-site/
 
-- The shop is usable as soon as it loads. A small ship loops through the background and does not take clicks.
-- `prefers-reduced-motion` leaves that scene still.
+- The first screen is the swipe deck. Explore the sky opens the planets, search, and list.
+- The background is a still Milky Way with planets at the edges. A few stars twinkle slowly, and `prefers-reduced-motion` leaves them still. There is no spacecraft.
+- Ambient is off until the button is tapped.
 
 ```bash
 npm test
@@ -60,7 +61,7 @@ Pages stays on the existing setting: legacy, branch `main`, folder `/`. The Vite
 
 `.github/workflows/rebuild-pages.yml` runs when `app/` or `shared/` changes on `main`, rebuilds, and commits the root output with `GITHUB_TOKEN` only if it differs. The commit message includes `[skip ci]`, and the workflow does not listen to the root output, so it does not loop. There is no Pages deploy job.
 
-The Pages build has no Worker, so the shop uses the example catalogue in the bundle and keeps cargo in `localStorage`.
+The Pages build has no Worker. The shelves are `data/ebay-active.json`, copied to `ebay-active.json` at the site root, and cargo stays in `localStorage`.
 
 ## Deploy the API (Cloudflare, free tier)
 
@@ -97,6 +98,6 @@ Still intentionally off:
 
 - `app/` Vite shop and the causeway flight. `app/public/img/` is the shop mark
 - `index.html`, `assets/`, `img/`, `.nojekyll` at the repo root: the site Pages serves
-- `app/public/stock.json` the published shelves, refreshed from the public Whole Lotta Vinyl shop list
+- `data/ebay-active.json` the shelves, from the eBay active-listings report
 - `shared/catalog.ts` fictional rows kept for the worker tests only; the shop does not show them
 - `worker/` Cloudflare Worker and D1 migration

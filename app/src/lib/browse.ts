@@ -1,4 +1,4 @@
-import type { SortId } from "../../../shared/types.ts";
+import { isSortId, type SortId } from "../../../shared/types.ts";
 
 export type BrowseState = {
   genre: string;
@@ -21,7 +21,7 @@ export function readBrowse(hash: string): BrowseState {
     q: params.get("q") || "",
     format: params.get("format") || "any",
     grade: params.get("grade") || "any",
-    sort: sort === "price-asc" || sort === "price-desc" ? sort : "newest",
+    sort: isSortId(sort) ? sort : "popular",
     page: Number.isFinite(page) && page > 0 ? Math.floor(page) : 1,
     layout: params.get("layout") === "list" ? "list" : "sky",
   };
@@ -34,7 +34,7 @@ export function browseParams(state: BrowseState, overrides: Partial<BrowseState>
   if (next.band !== "any") params.set("band", next.band);
   if (next.format !== "any") params.set("format", next.format);
   if (next.grade !== "any") params.set("grade", next.grade);
-  if (next.sort !== "newest") params.set("sort", next.sort);
+  if (next.sort !== "popular") params.set("sort", next.sort);
   if (next.q) params.set("q", next.q);
   if (next.page > 1) params.set("page", String(next.page));
   if (next.layout === "list") params.set("layout", "list");

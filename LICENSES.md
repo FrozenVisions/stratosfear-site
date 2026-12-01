@@ -4,7 +4,7 @@
 
 The shop, the Worker, and the space backdrop are original to this repository.
 
-The spaceship, planets, atoms and stars in the backdrop are drawn on a canvas in code. Sleeve art is generated, not photographed. Stratosfear is also the name of a Tangerine Dream album; that artwork is not used.
+The Milky Way, planets and stars in the backdrop are original pictures drawn for this shop. They are not photographs. Stratosfear is also the name of a Tangerine Dream album; that artwork is not used.
 
 ## Fonts
 
@@ -16,4 +16,4 @@ The spaceship, planets, atoms and stars in the backdrop are drawn on a canvas in
 
 ## Stock
 
-Every record in `shared/catalog.ts` is fictional example stock. Artists, titles, labels and prices were invented for the preview and are not offers of real records.
+The shop shelves are Chris’s active eBay listings in `data/ebay-active.json`. Prices and listing links come from that report. A sleeve photo is the picture on that listing’s own eBay page, or a placeholder when eBay does not provide one. `shared/catalog.ts` is still a fictional catalogue used only by the local API tests.
