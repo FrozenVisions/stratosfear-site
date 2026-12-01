@@ -13,7 +13,7 @@ describe("content pages", () => {
     const names = await readdir(copyDir);
     for (const name of names) {
       const text = await readFile(new URL(name, copyDir), "utf8");
-      assert.equal(text.includes("wholelottavinyl.com"), false, name);
+      assert.equal(text.includes("supabase.co"), false, name);
     }
   });
 
@@ -28,21 +28,22 @@ describe("content pages", () => {
     assert.match(shipping, /dispatch within one working day/i);
     assert.match(post, /E2-E4/);
     const html = renderMarkdown("[Shipping](/shipping)\n\n| Service | Price |\n| --- | --- |\n| InPost | £2.70 |");
-    assert.match(html, /href="\/stratosfear-site\/shipping\/"/);
+    assert.match(html, /href="\/shipping\/"/);
     assert.match(html, /<td>InPost<\/td>/);
     const map = sitemapXml(["/", "/about/", "/record/1/"]);
     assert.equal(map.includes("electronic-vinyl"), false);
-    assert.match(map, /stratosfear-site\/about\//);
+    assert.match(map, /stratosfearrecords.com\/about\//);
   });
 
   it("routes content paths and keeps the swipe landing", () => {
-    assert.equal(parseLocation("/stratosfear-site/", "").name, "swipe");
-    assert.equal(parseLocation("/stratosfear-site/shop/", "").name, "swipe");
+    assert.equal(parseLocation("/", "").name, "swipe");
+    assert.equal(parseLocation("/shop/", "").name, "swipe");
+    assert.equal(parseLocation("/about/", "").name, "page");
+    assert.equal(parseLocation("/", "#/sky?genre=Jazz").name, "home");
     assert.equal(parseLocation("/stratosfear-site/about/", "").name, "page");
-    assert.equal(parseLocation("/stratosfear-site/", "#/sky?genre=Jazz").name, "home");
-    const record = parseLocation("/stratosfear-site/record/168883848586/", "");
+    const record = parseLocation("/record/168883848586/", "");
     assert.deepEqual(record, { name: "record", id: "168883848586" });
-    assert.equal(parseLocation("/stratosfear-site/blog/electronic-vinyl-east-midlands-tangerine-dream-kraftwerk-gottsching/", "").name, "post");
+    assert.equal(parseLocation("/blog/electronic-vinyl-east-midlands-tangerine-dream-kraftwerk-gottsching/", "").name, "post");
   });
 
   it("describes an auction as a current bid and links the shop as an online store", () => {
@@ -75,11 +76,12 @@ describe("content pages", () => {
     assert.match(json, /"price":"10.00"/);
     assert.match(json, /MusicAlbum/);
     const org = JSON.stringify(organizationJsonLd());
+    assert.match(org, /stratosfearrecords.com/);
     assert.match(org, /OnlineStore/);
     assert.match(org, /Chris Faulkes t\/a WholelottaVinyl/);
     assert.match(org, /merchantReturnDays":60/);
     assert.match(org, /tiktok.com\/@wholelottavinylstore/);
-    assert.equal(org.includes("wholelottavinyl.com"), false);
+    assert.match(org, /wholelottavinyl.com/);
     assert.equal(buyLabel("auction"), "Bid on eBay");
     assert.equal(buyLabel("fixed"), "Buy on eBay");
   });

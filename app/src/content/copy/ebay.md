@@ -1,6 +1,6 @@
 # Also on eBay
 
-The records on Stratosfear are the same used copies listed in the eBay shop. Prices here are the eBay prices. If you would rather buy or bid on eBay itself, the shop is here:
+The records on Stratosfear are the same used copies listed in the eBay shop, and the same stock the sister shop sells at [wholelottavinyl.com](https://www.wholelottavinyl.com/). Prices here are the eBay prices. If you would rather buy on eBay itself, the shop is here:
 
 [ebay.co.uk/str/wholelottavinyl](https://www.ebay.co.uk/str/wholelottavinyl)
 

@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://frozenvisions.github.io/stratosfear-site/sitemap.xml
+Sitemap: https://stratosfearrecords.com/sitemap.xml

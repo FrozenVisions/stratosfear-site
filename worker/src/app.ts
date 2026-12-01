@@ -11,10 +11,19 @@ import {
   type ProductSource,
   type ProductStatus,
 } from "../../shared/types.ts";
+import ebayRows from "../../data/ebay-active.json" with { type: "json" };
+import { quoteBasket } from "../../shared/basket.ts";
+import { checkoutAllowed, checkoutEnabled, checkoutSessionParams } from "../../shared/checkout.ts";
+import { ebayActiveToProducts, type EbayActiveRow } from "../../shared/ebay-stock.ts";
+import { isPostageService } from "../../shared/postage.ts";
+import { paidItemIds, verifyStripeSignature } from "../../shared/stripe-webhook.ts";
 import type { ProductPatch, Store } from "./store.ts";
 
 export type AppEnv = {
   ADMIN_TOKEN?: string;
+  CHECKOUT_ENABLED?: string;
+  STRIPE_SECRET_KEY?: string;
+  STRIPE_WEBHOOK_SECRET?: string;
 };
 
 const MAX_BODY = 20_000;
@@ -212,7 +221,7 @@ export function createApp(store: Store) {
           ok: true,
           service: "stratosfear-records",
           preview: true,
-          checkout: false,
+          checkout: checkoutEnabled(env),
         });
       }
 
@@ -287,6 +296,77 @@ export function createApp(store: Store) {
           sessionId,
           productIds: await store.listCargo(sessionId),
         });
+      }
+
+      if (path === "/api/stripe/webhook" && request.method === "POST") {
+        const secret = env.STRIPE_WEBHOOK_SECRET ?? "";
+        if (!secret.startsWith("whsec_")) return json(request, { error: "Webhook secret is not configured." }, 400);
+        const payload = await request.text();
+        const signature = request.headers.get("stripe-signature") ?? "";
+        if (!(await verifyStripeSignature(payload, signature, secret))) {
+          return json(request, { error: "Bad signature" }, 400);
+        }
+        let event: unknown;
+        try {
+          event = JSON.parse(payload) as unknown;
+        } catch {
+          return json(request, { error: "Invalid JSON" }, 400);
+        }
+        const ids = isRecord(event) ? paidItemIds(event as { type?: string; data?: { object?: { payment_status?: string; metadata?: { item_ids?: string } } } }) : null;
+        if (!ids) return json(request, { received: true, fulfilled: false });
+        const queued: string[] = [];
+        for (const id of ids) {
+          const product = await store.getProduct(id);
+          if (product && product.status !== "sold") {
+            await store.updateProduct(id, {
+              status: "sold",
+              notes: "Paid via Stripe Checkout. eBay end queued; this worker does not call eBay.",
+            });
+          }
+          queued.push(id);
+        }
+        return json(request, { received: true, fulfilled: true, ebayEndQueued: queued });
+      }
+
+      if (path === "/api/checkout" && request.method === "POST") {
+        const gate = checkoutAllowed(env);
+        if (!gate.ok) return json(request, { error: gate.error }, gate.status);
+        const body = await readJson(request);
+        if (!body.ok) return body.response;
+        if (!isRecord(body.value)) return json(request, { error: "Expected an object" }, 400);
+        const ids = Array.isArray(body.value.ids) ? body.value.ids.filter((id): id is string => typeof id === "string") : [];
+        const service = asString(body.value.service, 40) ?? "";
+        const code = asString(body.value.code, 40) ?? "";
+        if (!isPostageService(service)) return json(request, { error: "Choose a postage service." }, 400);
+        if (!ids.length) return json(request, { error: "The basket is empty." }, 400);
+        const catalogue = ebayActiveToProducts(ebayRows as EbayActiveRow[]);
+        const items = [];
+        for (const id of ids) {
+          const product = catalogue.find((item) => item.id === id);
+          if (!product || product.status !== "in_stock") return json(request, { error: "A record in the basket is no longer for sale." }, 409);
+          items.push({
+            id: product.id,
+            title: `${product.artist} — ${product.title}`,
+            format: product.format,
+            pricePence: product.pricePence,
+            listingType: "fixed" as const,
+          });
+        }
+        const quote = quoteBasket(items, service, code);
+        if (quote.payable.length !== items.length) return json(request, { error: "The basket could not be priced." }, 400);
+        const params = checkoutSessionParams(items, service, code);
+        const stripe = await fetch("https://api.stripe.com/v1/checkout/sessions", {
+          method: "POST",
+          headers: {
+            authorization: `Bearer ${env.STRIPE_SECRET_KEY}`,
+            "content-type": "application/x-www-form-urlencoded",
+            "stripe-version": "2026-11-18.endive",
+          },
+          body: new URLSearchParams(params),
+        });
+        const payload = (await stripe.json()) as { url?: string; error?: { message?: string } };
+        if (!stripe.ok || !payload.url) return json(request, { error: payload.error?.message || "Stripe did not open checkout." }, 502);
+        return json(request, { url: payload.url });
       }
 
       return json(request, { error: "Not found" }, 404);

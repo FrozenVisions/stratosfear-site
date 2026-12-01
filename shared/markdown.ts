@@ -16,7 +16,7 @@ function inline(value: string, base: string): string {
 }
 
 /** A small Markdown subset: headings, paragraphs, lists, quotes, tables and links. */
-export function renderMarkdown(source: string, base = "/stratosfear-site/"): string {
+export function renderMarkdown(source: string, base = "/"): string {
   const root = base.endsWith("/") ? base : `${base}/`;
   const lines = source.replace(/\r\n/g, "\n").split("\n");
   const html: string[] = [];

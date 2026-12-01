@@ -1,6 +1,8 @@
 # Shipping
 
-Postage on Stratosfear Records is the eBay shop’s postage, and nothing else. The price you pay is the postage on the eBay listing, or the rate below when you are comparing a parcel. We dispatch within one working day. Collection in person in Mansfield is free, by appointment.
+Postage on this shop matches the eBay listings. The basket, when checkout is on, charges one combined postage for the whole parcel. We dispatch within one working day. Collection in Mansfield is free, by appointment, Monday to Friday, 10:00 to 20:00. There is no walk-in shop.
+
+The sister shop, [Whole Lotta Vinyl](https://www.wholelottavinyl.com/shipping), has its own checkout: InPost to the door and Royal Mail Tracked 24 only, free UK postage when the records reach £40, and free local delivery within 30 miles of NG18 4RB on orders of £50 or more. Orders there that are placed before 2pm, Monday to Friday, usually go the next working day. Those offers are not added on this eBay rate card. This shop still dispatches within one working day.
 
 ## UK — LPs, 12" singles and box sets
 
@@ -36,7 +38,7 @@ International orders may be subject to customs duties, import taxes or handling 
 
 ## Packaging and grading
 
-Records are sleeved in fresh poly-lined inners when needed, and shipped in rigid LP mailers. They are graded to the Goldmine standard. Any sleeve or media flaw beyond the listed grade is noted on the listing. If a record arrives below the grade described, get in touch and it will be put right.
+Records are sleeved in fresh poly-lined inners when needed, and shipped in rigid LP mailers, packed the way we would want to receive one. They are graded to the Goldmine standard, the same way Whole Lotta Vinyl grades. Any sleeve or media flaw beyond the listed grade is noted on the listing. Every shop copy is cleaned on a Pro-Ject VC-S3 before it is sent. If a record arrives below the grade described, get in touch and it will be put right.
 
 ## Returns
 

@@ -1,12 +1,14 @@
 # Privacy
 
-Chris Faulkes t/a WholelottaVinyl runs Stratosfear Records from 33 Lichfield Lane, Mansfield, Nottinghamshire, NG18 4RB. Questions about your information go to [chris@wholelottavinyl.co.uk](mailto:chris@wholelottavinyl.co.uk). We aim to reply within 30 days.
+Chris Faulkes t/a WholelottaVinyl runs Stratosfear Records from 33 Lichfield Lane, Mansfield, Nottinghamshire, NG18 4RB. This page says what this shop collects. The sister shop explains its own checkout, mailing list and advertising cookies on [its privacy page](https://www.wholelottavinyl.com/privacy). Questions come to [chris@wholelottavinyl.co.uk](mailto:chris@wholelottavinyl.co.uk). We aim to reply within 30 days. You can also complain to the Information Commissioner's Office at [ico.org.uk](https://www.ico.org.uk/).
 
 ## What this site stores
 
-This shopfront does not ask you to create an account. The cargo hold, if you use it, is kept in your browser’s local storage on your device. It is a list of record ids. It is not sent to us as an order, because checkout on this site is not open.
+This shopfront does not ask you to create an account. The cargo hold is kept in your browser until you clear it. It is a list of record ids.
 
-If you email or telephone, we keep what you send so we can answer and, if needed, arrange a return or a collection. We do not sell personal information.
+When checkout is switched on, an order will collect your name, email, delivery address and the records in the parcel, so they can be packed and posted. Card numbers are handled by Stripe and are not stored here. Order and contact records are kept for six years, for tax and accounting, the same period Whole Lotta Vinyl uses. We do not sell personal information.
+
+If you email or telephone, we keep what you send so we can answer, and so a return or a collection can be arranged.
 
 ## Buying on eBay
 

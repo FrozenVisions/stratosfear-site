@@ -1,6 +1,6 @@
 import type { Product } from "./types.ts";
 
-export const SITE_ORIGIN = "https://frozenvisions.github.io/stratosfear-site";
+export const SITE_ORIGIN = "https://stratosfearrecords.com";
 
 export const LEGAL_NAME = "Chris Faulkes t/a WholelottaVinyl";
 
@@ -79,6 +79,16 @@ export const PAGE_META: Record<string, PageMeta> = {
       "60 days to return a record with a prepaid UK label, plus the statutory 14-day right to cancel. Packed in Mansfield.",
     path: "/returns/",
   },
+  "checkout-success": {
+    title: "Payment received | Stratosfear Records",
+    description: "Stripe has taken the payment. We pack the records in Mansfield.",
+    path: "/checkout/success/",
+  },
+  "checkout-cancel": {
+    title: "Checkout cancelled | Stratosfear Records",
+    description: "No payment was taken. The records are still in the cargo hold.",
+    path: "/checkout/cancel/",
+  },
 };
 
 export const PUBLIC_PAGES = ["shop", "about", "contact", "feedback", "shipping", "blog", "ebay", "featured", "terms", "privacy", "returns"] as const;
@@ -116,6 +126,7 @@ export function organizationJsonLd(): unknown {
           "https://www.ebay.co.uk/fdbk/feedback_profile/wholelottavinyl",
           "https://www.tiktok.com/@wholelottavinylstore",
           "https://www.instagram.com/wholelottavinylstore/",
+          "https://www.wholelottavinyl.com/",
         ],
         hasMerchantReturnPolicy: {
           "@type": "MerchantReturnPolicy",

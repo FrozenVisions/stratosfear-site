@@ -21,6 +21,7 @@ for (const name of ["img", "sleeves"]) {
   await cp(new URL(name, dist), new URL(`../${name}`, import.meta.url), { recursive: true });
 }
 await writeFile(new URL("../.nojekyll", import.meta.url), "");
+await writeFile(new URL("../CNAME", import.meta.url), "stratosfearrecords.com\n");
 await rm(new URL("../stock.json", import.meta.url), { force: true });
 const ebayFile = new URL("../data/ebay-active.json", import.meta.url);
 if (!existsSync(ebayFile)) throw new Error("data/ebay-active.json is missing.");
@@ -49,7 +50,7 @@ const cards = first
   .join("");
 const boot = `<div id="boot">
   <header class="boot-head">
-    <img class="logo-mark" src="/stratosfear-site/img/logo-128.webp" width="72" height="72" alt="Stratosfear Records">
+    <img class="logo-mark" src="/img/logo-128.webp" width="72" height="72" alt="Stratosfear Records">
   </header>
   <p class="result-count">1–24 of ${stock.length}</p>
   <div class="orbit">${cards}</div>
@@ -93,6 +94,26 @@ for (const id of PUBLIC_PAGES) {
     prerender: body,
   });
   const dir = new URL(`../${id}/`, import.meta.url);
+  await mkdir(dir, { recursive: true });
+  await writeFile(new URL("index.html", dir), pageHtml);
+  paths.push(meta.path);
+}
+
+for (const [id, folder] of [
+  ["checkout-success", "checkout/success"],
+  ["checkout-cancel", "checkout/cancel"],
+]) {
+  const meta = PAGE_META[id];
+  const file = new URL(`${id}.md`, copyDir);
+  const body = existsSync(file) ? renderMarkdown(await readFile(file, "utf8")) : "";
+  const pageHtml = withMeta(shell, {
+    title: meta.title,
+    description: meta.description,
+    canonical: absoluteUrl(meta.path),
+    jsonLd: org,
+    prerender: body,
+  });
+  const dir = new URL(`../${folder}/`, import.meta.url);
   await mkdir(dir, { recursive: true });
   await writeFile(new URL("index.html", dir), pageHtml);
   paths.push(meta.path);

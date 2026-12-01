@@ -1,6 +1,6 @@
 # Blog
 
-Notes for people buying used records. Each post is a short guide built only from records that are on the eBay active list: artist, title, format, grade, catalogue number, year and the eBay price, with the date of the stock check.
+The Needle Drop, in Stratosfear colours. The sister shop's [blog](https://www.wholelottavinyl.com/blog) is a run of short buyer guides: a hook, a standfirst, clear sections, a "what to check" passage, named records with grade and price, a Mansfield close, and a link back to the shop. Posts here follow that shape, in plain UK English, and only name records that are on the eBay list, with that list's price and the date it was checked.
 
 No collection buying, no cleaning service, no vouchers and no mystery bundles. When a post names a price, that price is the eBay price from the report it cites.
 

@@ -26,6 +26,12 @@
     <link rel="icon" type="image/png" href="%BASE_URL%img/favicon.png" />
     <script>document.documentElement.classList.add("js")</script>
     <script>
+      if (location.hostname.endsWith("github.io")) {
+        var path = location.pathname.replace(/^\/stratosfear-site\/?/, "/");
+        location.replace("https://stratosfearrecords.com" + (path || "/") + location.search + location.hash);
+      }
+    </script>
+    <script>
       if (new URLSearchParams(location.search).get("view") === "store") document.documentElement.classList.add("show-boot");
     </script>
   </head>
