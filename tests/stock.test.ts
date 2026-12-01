@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { describe, it } from "node:test";
 import { ebayActiveToProducts, type EbayActiveRow } from "../shared/ebay-stock.ts";
-import { filterProducts, priceLine, SORTS } from "../shared/types.ts";
+import { buyLabel, filterProducts, priceLine, SORTS } from "../shared/types.ts";
 
 describe("eBay active listings", () => {
   it("is the only shelf, at eBay prices from £10 to £250", async () => {
@@ -21,8 +21,13 @@ describe("eBay active listings", () => {
     assert.equal(gottsching?.title, "E2-E4");
     assert.equal(gottsching?.pricePence, 25000);
     assert.equal(gottsching?.buyUrl, "https://www.ebay.co.uk/itm/168883848586");
-    assert.equal(products.filter((product) => product.listingType === "auction").length, 183);
-    assert.match(priceLine(products.find((product) => product.listingType === "auction")!), /current bid$/);
+    assert.equal(rows.filter((row) => row.listing_type === "AUCTION").length, 0);
+    assert.equal(products.filter((product) => product.listingType === "auction").length, 0);
+    const cobham = products.find((product) => product.id === "168883874040");
+    assert.equal(cobham?.title, "Spectrum");
+    assert.equal(cobham?.pricePence, 1500);
+    assert.equal(priceLine(cobham!), "£15");
+    assert.equal(buyLabel(cobham?.listingType), "Buy on eBay");
     for (const product of products) {
       assert.equal(product.genreGuessed, true);
       assert.equal(product.source, "ebay");
@@ -73,6 +78,8 @@ describe("eBay active listings", () => {
     assert.equal(filterProducts(products, { sort: "price-desc" })[0]?.id, "2");
     assert.equal(filterProducts(products, { sort: "artist" })[0]?.artist, "Amy");
     assert.equal(filterProducts(products, { sort: "grade" })[0]?.id, "2");
-    assert.equal(priceLine(products[1]!), "£40 current bid");
+    assert.equal(products[1]?.listingType, "fixed");
+    assert.equal(products[1]?.pricePence, 4000);
+    assert.equal(priceLine(products[1]!), "£40");
   });
 });

@@ -4,9 +4,9 @@ These terms are for Stratosfear Records, the shopfront at this website. The sell
 
 ## What you are buying
 
-The shelves are the seller’s active eBay listings at £10 or more. The price on a card is the eBay price. It is not a price taken from another website. A fixed-price listing shows the buy price. An auction shows the current bid and is labelled Auction. Bidding on an auction happens on eBay. This site does not take auction bids and does not send them through Stripe.
+The shelves are the seller’s active eBay listings at £10 or more. The price on a card is the Buy It Now price from eBay. It is not a bid, and it is not a price taken from another website. Buy opens the eBay listing. This site does not take payment.
 
-Checkout on this website is not open yet. Buy and Bid buttons open the eBay listing. When you complete a purchase on eBay, eBay’s checkout is the contract for payment. These terms still describe who is selling, how the record is packed, and how returns work with this seller.
+Checkout on this website is not open yet. Buy opens the eBay listing. When you complete a purchase on eBay, eBay’s checkout is the contract for payment. These terms still describe who is selling, how the record is packed, and how returns work with this seller.
 
 ## Postage and dispatch
 
