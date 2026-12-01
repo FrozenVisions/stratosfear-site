@@ -1,31 +1,78 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { describe, it } from "node:test";
-import { MIN_PRICE_PENCE, type Product } from "../shared/types.ts";
-import { albumTitle, wlvBuyUrl } from "../shared/wlv.ts";
+import { ebayActiveToProducts, type EbayActiveRow } from "../shared/ebay-stock.ts";
+import { filterProducts, priceLine, SORTS } from "../shared/types.ts";
 
-describe("published shelves", () => {
-  it("lists real Whole Lotta Vinyl records at £10 or more", async () => {
-    const products = JSON.parse(await readFile(new URL("../app/public/stock.json", import.meta.url), "utf8")) as Product[];
-    assert.ok(products.length >= 100);
-    const ids = new Set<string>();
+describe("eBay active listings", () => {
+  it("is the only shelf, at eBay prices from £10 to £250", async () => {
+    const raw = await readFile(new URL("../data/ebay-active.json", import.meta.url), "utf8");
+    assert.equal(raw.includes("wholelottavinyl"), false);
+    assert.equal(raw.includes("supabase.co"), false);
+    const rows = JSON.parse(raw) as EbayActiveRow[];
+    assert.equal(rows.length, 855);
+    const products = ebayActiveToProducts(rows);
+    assert.equal(products.length, 855);
+    const prices = products.map((product) => product.pricePence);
+    assert.equal(Math.min(...prices), 1000);
+    assert.equal(Math.max(...prices), 25000);
+    const gottsching = products.find((product) => product.id === "168883848586");
+    assert.equal(gottsching?.artist, "Manuel Göttsching");
+    assert.equal(gottsching?.title, "E2-E4");
+    assert.equal(gottsching?.pricePence, 25000);
+    assert.equal(gottsching?.buyUrl, "https://www.ebay.co.uk/itm/168883848586");
+    assert.equal(products.filter((product) => product.listingType === "auction").length, 183);
+    assert.match(priceLine(products.find((product) => product.listingType === "auction")!), /current bid$/);
     for (const product of products) {
-      assert.equal(product.example, false);
-      assert.equal(product.source, "wlv");
-      assert.ok(product.pricePence >= MIN_PRICE_PENCE);
-      assert.ok(product.artist.length > 0 || product.title.length > 0);
-      assert.ok(product.photos[0]?.startsWith("https://"));
-      assert.ok(product.buyUrl?.startsWith("https://www.wholelottavinyl.com/record/"));
-      assert.ok(!ids.has(product.id));
-      ids.add(product.id);
+      assert.equal(product.genreGuessed, true);
+      assert.equal(product.source, "ebay");
+      assert.match(product.buyUrl ?? "", /^https:\/\/www\.ebay\.co\.uk\/itm\/\d+$/);
+      assert.ok(product.photos.every((url) => url.startsWith("https://i.ebayimg.com/")));
     }
+    assert.ok(!SORTS.some((item) => /best seller/i.test(item.label)));
+    assert.deepEqual(SORTS.map((item) => item.label), [
+      "Popular",
+      "Newest in",
+      "Price, low to high",
+      "Price, high to low",
+      "Artist A–Z",
+      "Best grade",
+    ]);
   });
 
-  it("keeps the shop's own record address", () => {
-    assert.equal(albumTitle("The Beatles", 'The Beatles From Me To You Vinyl Record 7" VG/VG R5015'), "From Me To You");
-    assert.equal(
-      wlvBuyUrl("10fe9171-58d1-5a4d-b3ad-fbca0431b44c", "Tangerine Dream", "Tangerine Dream Zeit Vinyl Record 2LP Box EX/EX REATD001 2011"),
-      "https://www.wholelottavinyl.com/record/tangerine-dream-zeit-10fe9171",
-    );
+  it("sorts by watchers, arrival, price, artist, and grade", () => {
+    const products = ebayActiveToProducts([
+      {
+        item: "1",
+        ebay_url: "https://www.ebay.co.uk/itm/1",
+        title: "Later",
+        artist: "Zed",
+        price: 12,
+        listing_type: "FIXED_PRICE",
+        watchers: 1,
+        start_date: "2026-01-01",
+        grade: "G/G",
+        genre: "Rock",
+      },
+      {
+        item: "2",
+        ebay_url: "https://www.ebay.co.uk/itm/2",
+        title: "First",
+        artist: "Amy",
+        price: 40,
+        listing_type: "AUCTION",
+        watchers: 9,
+        start_date: "2026-06-01",
+        grade: "M/M",
+        genre: "Jazz",
+      },
+    ]);
+    assert.equal(filterProducts(products, { sort: "popular" })[0]?.id, "2");
+    assert.equal(filterProducts(products, { sort: "newest" })[0]?.id, "2");
+    assert.equal(filterProducts(products, { sort: "price-asc" })[0]?.id, "1");
+    assert.equal(filterProducts(products, { sort: "price-desc" })[0]?.id, "2");
+    assert.equal(filterProducts(products, { sort: "artist" })[0]?.artist, "Amy");
+    assert.equal(filterProducts(products, { sort: "grade" })[0]?.id, "2");
+    assert.equal(priceLine(products[1]!), "£40 current bid");
   });
 });

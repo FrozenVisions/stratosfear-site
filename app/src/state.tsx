@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { productById } from "../../shared/catalog.ts";
-import { MIN_PRICE_PENCE, isUuid, type Product } from "../../shared/types.ts";
+import { ebayActiveToProducts, type EbayActiveRow } from "../../shared/ebay-stock.ts";
+import { isUuid, type Product } from "../../shared/types.ts";
 
 const API = (import.meta.env.VITE_API_BASE || "").trim().replace(/\/$/, "");
 const SESSION_KEY = "stratosfear-session";
@@ -66,41 +67,27 @@ const CatalogContext = createContext<CatalogValue>({
   ready: false,
 });
 
-function pricedStock(list: Product[]): Product[] {
-  return list.filter((product) => product.pricePence >= MIN_PRICE_PENCE && product.example !== true);
-}
-
 export function CatalogProvider({ children }: { children: ReactNode }) {
   const [products, setProducts] = useState<Product[]>([]);
-  const [source, setSource] = useState<"stock" | "api">("stock");
+  const source = "stock" as const;
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
     let cancel = false;
-    const stock = fetch(`${import.meta.env.BASE_URL}stock.json`)
+    fetch(`${import.meta.env.BASE_URL}ebay-active.json`)
       .then((response) => {
         if (!response.ok) throw new Error(String(response.status));
-        return response.json() as Promise<Product[]>;
+        return response.json() as Promise<EbayActiveRow[]>;
       })
       .then((list) => {
-        if (!cancel && Array.isArray(list)) setProducts(pricedStock(list));
+        if (!cancel && Array.isArray(list)) setProducts(ebayActiveToProducts(list));
+      })
+      .catch(() => {
+        /* Leave the shelves empty rather than invent records. */
+      })
+      .finally(() => {
+        if (!cancel) setReady(true);
       });
-    const live = API
-      ? request("/api/products")
-          .then((body) => {
-            const list = (body as { products?: Product[] }).products;
-            if (!cancel && Array.isArray(list) && list.length) {
-              setProducts(pricedStock(list));
-              setSource("api");
-            }
-          })
-          .catch(() => {
-            /* The published shelves stay on the stock snapshot. */
-          })
-      : Promise.resolve();
-    Promise.allSettled([stock, live]).finally(() => {
-      if (!cancel) setReady(true);
-    });
     return () => {
       cancel = true;
     };

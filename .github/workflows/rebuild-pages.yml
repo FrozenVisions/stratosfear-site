@@ -9,6 +9,7 @@ on:
       - "package.json"
       - "package-lock.json"
       - "scripts/publish-pages.mjs"
+      - "data/**"
 
 permissions:
   contents: write
@@ -34,7 +35,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A index.html assets img sleeves stock.json .nojekyll
+          git add -A index.html assets img sleeves ebay-active.json .nojekyll sitemap.xml robots.txt about contact feedback shipping blog ebay featured terms privacy returns shop record
+          git rm -f --ignore-unmatch stock.json
           if git diff --cached --quiet; then
             echo "Build output matches main."
             exit 0
