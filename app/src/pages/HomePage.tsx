@@ -4,11 +4,11 @@ import { useCatalog } from "../state.tsx";
 
 export function HomePage() {
   const { products } = useCatalog();
-  const featured =
+  const lead =
     products.find((product) => product.id === "sf-ex-03" && product.status === "in_stock") ??
     products.find((product) => product.status === "in_stock") ??
     products[0];
-  const shelf = products.filter((product) => product.id !== featured?.id).slice(0, 4);
+  const shelf = products.filter((product) => product.id !== lead?.id).slice(0, 4);
 
   return (
     <>
@@ -29,9 +29,9 @@ export function HomePage() {
             </a>
           </div>
         </div>
-        {featured ? (
+        {lead ? (
           <div className="hero-stage">
-            <RecordCard product={featured} />
+            <RecordCard product={lead} />
           </div>
         ) : null}
       </section>

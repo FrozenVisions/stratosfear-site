@@ -55,12 +55,6 @@ export const PAGE_META: Record<string, PageMeta> = {
       "The same used vinyl is listed in the wholelottavinyl eBay shop. Buy here or on eBay; both are packed by Chris Faulkes in Mansfield.",
     path: "/ebay/",
   },
-  featured: {
-    title: "Featured Vinyl | Stratosfear Records",
-    description:
-      "Featured used records from the live eBay list, from £10, packed in Mansfield. Each copy has its grade, price and catalogue number.",
-    path: "/featured/",
-  },
   terms: {
     title: "Terms of Sale | Stratosfear Records",
     description:
@@ -91,7 +85,7 @@ export const PAGE_META: Record<string, PageMeta> = {
   },
 };
 
-export const PUBLIC_PAGES = ["shop", "about", "contact", "feedback", "shipping", "blog", "ebay", "featured", "terms", "privacy", "returns"] as const;
+export const PUBLIC_PAGES = ["shop", "about", "contact", "feedback", "shipping", "blog", "ebay", "terms", "privacy", "returns"] as const;
 
 export function absoluteUrl(path: string): string {
   if (path === "/") return `${SITE_ORIGIN}/`;

@@ -2,7 +2,6 @@ import about from "./copy/about.md?raw";
 import blog from "./copy/blog.md?raw";
 import contact from "./copy/contact.md?raw";
 import ebay from "./copy/ebay.md?raw";
-import featured from "./copy/featured.md?raw";
 import feedback from "./copy/feedback.md?raw";
 import post1 from "./copy/post-1.md?raw";
 import privacy from "./copy/privacy.md?raw";
@@ -37,7 +36,6 @@ export const INFO_PAGES: readonly InfoCopy[] = [
   page("shipping", shipping),
   page("blog", blog),
   page("ebay", ebay),
-  page("featured", featured),
   page("terms", terms),
   page("privacy", privacy),
   page("returns", returns),

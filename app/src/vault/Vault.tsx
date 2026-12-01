@@ -8,7 +8,6 @@ import { browsePath, readBrowse, type BrowseState } from "../lib/browse.ts";
 import { toggleAmbient } from "../lib/audio.ts";
 import { navigate, type Route } from "../lib/route.ts";
 import { useCargo, useCatalog } from "../state.tsx";
-import { FeaturedPage } from "../pages/FeaturedPage.tsx";
 import { publishedPosts } from "../content/pages.ts";
 import { InfoPage, PostPage } from "../pages/InfoPage.tsx";
 import { SwipePage } from "../pages/SwipePage.tsx";
@@ -35,10 +34,9 @@ export function Vault({ route }: { route: Route }) {
   const recordId = route.name === "record" ? route.id : null;
   const cargoOpen = route.name === "cargo";
   const swipe = route.name === "swipe";
-  const info = route.name === "page" && route.page !== "featured" ? route.page : null;
-  const featured = route.name === "page" && route.page === "featured";
+  const info = route.name === "page" ? route.page : null;
   const post = route.name === "post" ? route.slug : null;
-  const navCurrent = info || (featured ? "featured" : swipe ? "shop" : "");
+  const navCurrent = info || (swipe ? "shop" : "");
   const sheetFrom = useRef<"swipe" | "sky">("swipe");
   if (route.name === "swipe") sheetFrom.current = "swipe";
   if (route.name === "home" || route.name === "browse") sheetFrom.current = "sky";
@@ -202,8 +200,6 @@ export function Vault({ route }: { route: Route }) {
 
       {info ? (
         <InfoPage id={info} />
-      ) : featured ? (
-        <FeaturedPage />
       ) : post ? (
         <PostPage slug={post} />
       ) : swipe ? (
