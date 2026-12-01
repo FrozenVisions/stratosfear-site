@@ -7,8 +7,8 @@ const root = fileURLToPath(new URL(".", import.meta.url));
 export default defineConfig({
   root,
   plugins: [react()],
-  // Legacy GitHub Pages serves this repo at /stratosfear-site/.
-  base: "/stratosfear-site/",
+  // The custom domain serves the shop at the root. github.io redirects here.
+  base: "/",
   publicDir: "public",
   resolve: {
     alias: {

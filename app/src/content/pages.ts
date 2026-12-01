@@ -6,6 +6,8 @@ import featured from "./copy/featured.md?raw";
 import feedback from "./copy/feedback.md?raw";
 import post1 from "./copy/post-1.md?raw";
 import privacy from "./copy/privacy.md?raw";
+import checkoutCancel from "./copy/checkout-cancel.md?raw";
+import checkoutSuccess from "./copy/checkout-success.md?raw";
 import returns from "./copy/returns.md?raw";
 import shipping from "./copy/shipping.md?raw";
 import shop from "./copy/shop.md?raw";
@@ -38,6 +40,8 @@ export const INFO_PAGES: readonly InfoCopy[] = [
   page("terms", terms),
   page("privacy", privacy),
   page("returns", returns),
+  page("checkout-success", checkoutSuccess),
+  page("checkout-cancel", checkoutCancel),
 ];
 
 export const DRAFT_POST = {

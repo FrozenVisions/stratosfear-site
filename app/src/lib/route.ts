@@ -7,7 +7,7 @@ export type Route =
   | { name: "record"; id: string }
   | { name: "swipe" }
   | { name: "cargo" }
-  | { name: "page"; page: ContentPageId }
+  | { name: "page"; page: ContentPageId | "checkout-success" | "checkout-cancel" }
   | { name: "post"; slug: string };
 
 export function parseHash(hash: string): Route {
@@ -30,15 +30,19 @@ export function parseHash(hash: string): Route {
   return { name: "swipe" };
 }
 
-export function parseLocation(pathname: string, hash: string, base = "/stratosfear-site/"): Route {
-  const root = base.endsWith("/") ? base.slice(0, -1) : base;
+export function parseLocation(pathname: string, hash: string, base = "/"): Route {
   let path = pathname || "/";
+  path = path.replace(/^\/stratosfear-site(?=\/|$)/, "") || "/";
+  const root = base.endsWith("/") ? base.slice(0, -1) : base;
   if (root && path.startsWith(root)) path = path.slice(root.length);
   path = path.replace(/\/index\.html$/, "").replace(/\/+$/, "");
   const parts = path.split("/").filter(Boolean);
   if (parts[0] === "record" && parts[1]) return { name: "record", id: decodeURIComponent(parts[1]) };
   if (parts[0] === "blog" && parts[1]) return { name: "post", slug: decodeURIComponent(parts[1]) };
   if (parts[0] === "shop") return { name: "swipe" };
+  if (parts[0] === "checkout" && (parts[1] === "success" || parts[1] === "cancel")) {
+    return { name: "page", page: parts[1] === "success" ? "checkout-success" : "checkout-cancel" };
+  }
   if (parts[0] && (CONTENT_PAGES as readonly string[]).includes(parts[0])) {
     return { name: "page", page: parts[0] as ContentPageId };
   }
@@ -69,7 +73,7 @@ function emitLocation(): void {
 export function navigate(hash: string): void {
   const fragment = hash.startsWith("#") ? hash.slice(1) : hash;
   const url = new URL(location.href);
-  const base = import.meta.env.BASE_URL || "/stratosfear-site/";
+  const base = import.meta.env.BASE_URL || "/";
   const root = new URL(base, location.origin);
   const parts = fragment.split("?")[0]?.split("/").filter(Boolean) ?? [];
   const head = parts[0] || "";

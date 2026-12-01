@@ -15,6 +15,9 @@ export function SiteFooter() {
         </button>
       </p>
       <p className="social">
+        <a href="https://www.wholelottavinyl.com/" target="_blank" rel="noreferrer">
+          Whole Lotta Vinyl
+        </a>
         <a href="https://www.tiktok.com/@wholelottavinylstore" target="_blank" rel="noreferrer">
           TikTok
         </a>
@@ -22,7 +25,7 @@ export function SiteFooter() {
           Instagram
         </a>
       </p>
-      <p>Chris Faulkes t/a WholelottaVinyl · Mansfield · Checkout on this site is coming soon</p>
+      <p>Chris Faulkes t/a WholelottaVinyl · Mansfield · Checkout on this site is switched off</p>
     </footer>
   );
 }

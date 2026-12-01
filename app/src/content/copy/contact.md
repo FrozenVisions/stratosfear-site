@@ -1,10 +1,12 @@
-# Contact Stratosfear Records
+# Contact
 
-A question about a record, a grade, or an order? Send a message. We read everything, and we typically reply within one working day.
+A question about a grade, a parcel, or an order? Send a message. We read everything, and we typically reply within one working day.
 
 ## Email
 
 [chris@wholelottavinyl.co.uk](mailto:chris@wholelottavinyl.co.uk)
+
+If the order was placed on the sister shop, include the reference. Those references start with WLV-.
 
 ## Phone
 
@@ -17,12 +19,8 @@ Chris Faulkes t/a WholelottaVinyl
 Mansfield, Nottinghamshire  
 NG18 4RB, United Kingdom
 
-## Where we are based
+## Where the records are packed
 
-Stratosfear Records is an online record shop based in Mansfield, Nottinghamshire (NG18). There is no walk-in shop. You can click and collect by appointment, Monday to Friday between 10am and 8pm. Records are packed here and posted across the UK and worldwide, including Nottingham, Derby, Leicester, Lincoln and the rest of the East Midlands. Orders are picked and dispatched Monday to Friday, and we dispatch within one working day.
+Stratosfear is an online shop in Mansfield (NG18). There is no walk-in shop. Click and collect is by appointment, Monday to Friday, 10:00 to 20:00. Records are graded and packed by hand here, then posted across the UK and worldwide, including Nottingham, Derby, Leicester and Lincoln. Orders are picked Monday to Friday, and we dispatch within one working day. Local delivery within 30 miles of NG18 4RB, on orders of £50 or more, is arranged on the sister shop, not in this basket.
 
-## More help
-
-- [Shipping](/shipping) — postage rates, collection and returns
-- [Feedback](/feedback) — WholeLottaVinyl reviews from buyers of this stock
-- [Also on eBay](/ebay) — the eBay shop, where this stock is also listed
+The same phone, email and collection details are published on [Whole Lotta Vinyl's contact page](https://www.wholelottavinyl.com/contact).

@@ -55,9 +55,9 @@ ADMIN_TOKEN=replace-me
 
 ## Deploy the front end (GitHub Pages, free)
 
-The live site is a project page: `https://frozenvisions.github.io/stratosfear-site/`.
+The live site is `https://stratosfearrecords.com/`. `https://frozenvisions.github.io/stratosfear-site/` redirects there. `CNAME` in the repo root is what GitHub Pages reads.
 
-Pages stays on the existing setting: legacy, branch `main`, folder `/`. The Vite app lives in `app/`. `npm run build` writes the static site to the repo root (`index.html`, `assets/`, `img/`, and an empty `.nojekyll`) with every asset prefixed `/stratosfear-site/`. That root is what Pages serves. Do not switch the source to GitHub Actions.
+Pages stays on the existing setting: legacy, branch `main`, folder `/`. The Vite app lives in `app/`. `npm run build` writes the static site to the repo root (`index.html`, `assets/`, `img/`, and an empty `.nojekyll`) with assets at the root (`/assets/`, `/img/`). That root is what Pages serves on stratosfearrecords.com. Do not switch the source to GitHub Actions.
 
 `.github/workflows/rebuild-pages.yml` runs when `app/` or `shared/` changes on `main`, rebuilds, and commits the root output with `GITHUB_TOKEN` only if it differs. The commit message includes `[skip ci]`, and the workflow does not listen to the root output, so it does not loop. There is no Pages deploy job.
 
@@ -73,7 +73,17 @@ No account is wired up in this repo, and no DNS or domain is changed. When you h
 4. `npx wrangler d1 migrations apply stratosfear --remote`
 5. `npx wrangler deploy`
 6. Optional: `npx wrangler secret put ADMIN_TOKEN`
-7. Rebuild the site with the Worker origin:
+7. Checkout stays off until both of these are set, then deploy again:
+
+```bash
+printf '%s' 'true' | npx wrangler secret put CHECKOUT_ENABLED
+npx wrangler secret put STRIPE_SECRET_KEY
+npx wrangler secret put STRIPE_WEBHOOK_SECRET
+```
+
+`STRIPE_SECRET_KEY` must be a live restricted key (`rk_live_…`). Test keys are refused. `CHECKOUT_ENABLED` is also a var in `wrangler.jsonc`, set to `false`; the secret overrides it. Point the webhook at `https://<worker>/api/stripe/webhook` for `checkout.session.completed` and `checkout.session.async_payment_succeeded`. Rebuild the site with `VITE_CHECKOUT_ENABLED=true` and `VITE_API_BASE` set to the worker origin only when Chris wants the button visible. Success and cancel pages are `/checkout/success/` and `/checkout/cancel/`.
+
+8. Rebuild the site with the Worker origin:
 
 ```bash
 VITE_API_BASE=https://stratosfear-records.<account>.workers.dev npm run build
@@ -87,11 +97,10 @@ Leave `VITE_API_BASE` empty when the site and the API share an origin. Do not po
 
 Still intentionally off:
 
-- **Real stock.** Replace example rows from Whole Lotta Vinyl, eBay or Discogs. Keep `source` and `source_id`. Do not invent prices. Photos are `https` URLs on the product; until then the sleeves are generated.
+- **Real stock.** The public shelves are `data/ebay-active.json`. Prices and photos come from that eBay report. Do not invent prices, and do not use another record's photo.
 - **Sold sync.** When a copy sells on one channel, `PATCH /api/admin/products/:id` with `{ "status": "sold" }`. The unique `(source, source_id)` index is there so the same item is not listed twice. Cargo refuses a sold row.
-- **Payments.** Checkout shows “coming soon”. No Stripe (or other) keys are present. Add a provider only when you are ready to take money, on a paid or free tier you choose then, and only after the stock is real.
-- **Postage.** The cargo page says postage is not calculated yet. Mansfield collection and UK postage need real rates.
-- **Domain and DNS.** Not purchased and not changed here. Point a domain only after the shop should be public.
+- **Payments.** Checkout stays off until `CHECKOUT_ENABLED` and `STRIPE_SECRET_KEY` are set on the Worker. No key is in this repo.
+- **Domain.** `stratosfearrecords.com` is the public host. DNS is managed on Vercel.
 - **Admin UI.** The API is ready; there is no admin screen, so the token stays out of the browser.
 
 ## Layout

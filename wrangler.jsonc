@@ -10,6 +10,9 @@
     }
   },
   "workers_dev": true,
+  "vars": {
+    "CHECKOUT_ENABLED": "false"
+  },
   "preview_urls": false,
   // Replace database_id after `wrangler d1 create stratosfear`.
   // The placeholder is enough for `wrangler dev --local`. Do not deploy until it is real.

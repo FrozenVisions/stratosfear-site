@@ -1,15 +1,18 @@
 # Returns
 
-You have 60 days from delivery to return a record bought from this shop. Ask by email within 60 days and we send a prepaid UK return label, for a change of mind as well as a fault. The record must come back in the same condition it was sent. We refund the purchase price once it is back. On a change of mind, the original postage is not refunded.
+If you are not happy with a record, you have 60 days from delivery to return it. Message us first so we can arrange it. Ask by email within 60 days and we send a free prepaid UK return label, for a change of mind as well as a fault. The record must come back in the same condition it was sent.
 
-If a record is faulty, damaged in transit or not as described, return postage is covered. For damage in transit, photograph the parcel and the record first.
+For a change of mind, the original postage is not refunded. If a record is faulty, damaged in transit or not as described, we cover the return postage. For damage in transit, photograph the parcel and the record before you write, so a courier claim can be made.
 
-You also have the statutory 14-day right to cancel. The refund is made within 14 days of us receiving the goods back, or of you providing proof of return. The 60-day window sits on top of that right. It does not replace your statutory rights.
+Once the record is back and checked, the purchase price is refunded to the original payment method.
 
-Until checkout on this site opens, buying and bidding happen on the eBay listing. eBay’s own resolution path still applies to an eBay purchase. The 60-day prepaid label is the returns promise for this seller either way.
+Under the 14-day right to cancel in the Consumer Contracts Regulations 2013, we refund within 14 days of receiving the goods back, or of you providing proof that you have returned them. The 60-day window is in addition to that right. It does not affect your statutory rights under the Consumer Rights Act 2015.
+
+Email [chris@wholelottavinyl.co.uk](mailto:chris@wholelottavinyl.co.uk) or call [07517 214483](tel:+447517214483). If the order was placed on the sister shop, quote the WLV- reference.
+
+Returns address:
 
 Chris Faulkes t/a WholelottaVinyl  
-33 Lichfield Lane, Mansfield, Nottinghamshire, NG18 4RB  
-[chris@wholelottavinyl.co.uk](mailto:chris@wholelottavinyl.co.uk) · [07517 214483](tel:+447517214483)
+33 Lichfield Lane, Mansfield, Nottinghamshire, NG18 4RB
 
-Postage rates are on the [Shipping](/shipping) page. The contract wording is in the [Terms](/terms).
+The same promise is on [Whole Lotta Vinyl's returns page](https://www.wholelottavinyl.com/returns). Postage rates for this shop are on the [Shipping](/shipping) page.
