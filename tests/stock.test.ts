@@ -5,29 +5,29 @@ import { ebayActiveToProducts, type EbayActiveRow } from "../shared/ebay-stock.t
 import { buyLabel, filterProducts, priceLine, SORTS } from "../shared/types.ts";
 
 describe("eBay active listings", () => {
-  it("is the only shelf, at eBay prices from £10 to £250", async () => {
+  it("is the only shelf, at eBay prices from £10 up", async () => {
     const raw = await readFile(new URL("../data/ebay-active.json", import.meta.url), "utf8");
     assert.equal(raw.includes("wholelottavinyl"), false);
     assert.equal(raw.includes("supabase.co"), false);
     const rows = JSON.parse(raw) as EbayActiveRow[];
-    assert.equal(rows.length, 855);
+    assert.ok(rows.length > 0);
     const products = ebayActiveToProducts(rows);
-    assert.equal(products.length, 855);
+    // The daily eBay sync changes the count, so check it against the data, not a fixed number.
+    assert.equal(products.length, rows.length);
+    assert.equal(new Set(products.map((product) => product.id)).size, products.length);
     const prices = products.map((product) => product.pricePence);
-    assert.equal(Math.min(...prices), 1000);
-    assert.equal(Math.max(...prices), 25000);
-    const gottsching = products.find((product) => product.id === "168883848586");
-    assert.equal(gottsching?.artist, "Manuel Göttsching");
-    assert.equal(gottsching?.title, "E2-E4");
-    assert.equal(gottsching?.pricePence, 25000);
-    assert.equal(gottsching?.buyUrl, "https://www.ebay.co.uk/itm/168883848586");
+    assert.ok(Math.min(...prices) >= 1000, "every record is £10 or more");
+    assert.equal(Math.max(...prices), Math.max(...rows.map((row) => Math.round(row.price * 100))));
+    for (const row of rows) {
+      assert.ok(row.price >= 10, `${row.item} is under £10`);
+      assert.equal(row.ebay_url, `https://www.ebay.co.uk/itm/${row.item}`);
+    }
     assert.equal(rows.filter((row) => row.listing_type === "AUCTION").length, 0);
     assert.equal(products.filter((product) => product.listingType === "auction").length, 0);
-    const cobham = products.find((product) => product.id === "168883874040");
-    assert.equal(cobham?.title, "Spectrum");
-    assert.equal(cobham?.pricePence, 1500);
-    assert.equal(priceLine(cobham!), "£15");
-    assert.equal(buyLabel(cobham?.listingType), "Buy on eBay");
+    const sample = products[0]!;
+    assert.equal(sample.buyUrl, `https://www.ebay.co.uk/itm/${sample.id}`);
+    assert.equal(priceLine(sample), `£${sample.pricePence / 100}`);
+    assert.equal(buyLabel(sample.listingType), "Buy on eBay");
     for (const product of products) {
       assert.equal(product.genreGuessed, true);
       assert.equal(product.source, "ebay");

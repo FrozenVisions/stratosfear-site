@@ -199,8 +199,8 @@ export function productJsonLd(product: Product): unknown {
     offers: offer,
     isRelatedTo: album,
   };
-  const photo = product.photos.find((item) => item.startsWith("https://i.ebayimg.com/"));
-  if (photo) node.image = [photo];
+  const photos = product.photos.filter((item) => item.startsWith("https://i.ebayimg.com/"));
+  if (photos.length) node.image = photos;
   return node;
 }
 
