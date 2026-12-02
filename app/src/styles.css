@@ -284,6 +284,10 @@ body.sheet-open .sky-label { opacity: 0; }
   box-shadow: 0 0 0 10px #12141c, 0 18px 40px rgba(0,0,0,0.45);
 }
 .tt-platter .sleeve { width: 100%; height: auto; border-radius: 50%; animation: none; }
+.rp-photos { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; list-style: none; margin: 0 0 1rem; padding: 0; }
+.rp-photo { padding: 0; border: 2px solid transparent; border-radius: 6px; background: none; cursor: pointer; line-height: 0; }
+.rp-photo img { width: 56px; height: 56px; object-fit: cover; border-radius: 4px; }
+.rp-photo.is-on, .rp-photo:focus-visible { border-color: var(--teal-glow); }
 .tt-arm {
   position: absolute; right: 8%; top: 8%; width: 8px; height: 46%;
   background: linear-gradient(#d9cbb0, #8d7043); border-radius: 4px; transform-origin: top center; transform: rotate(18deg);

@@ -29,6 +29,7 @@ export function Vault({ route }: { route: Route }) {
   const [arrived, setArrived] = useState(false);
   const [sound, setSound] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [photoPick, setPhotoPick] = useState<{ id: string; index: number }>({ id: "", index: 0 });
   const sky = readBrowse(location.hash);
   const list = sky.layout === "list";
   const recordId = route.name === "record" ? route.id : null;
@@ -41,6 +42,7 @@ export function Vault({ route }: { route: Route }) {
   if (route.name === "swipe") sheetFrom.current = "swipe";
   if (route.name === "home" || route.name === "browse") sheetFrom.current = "sky";
   const record = products.find((item) => item.id === recordId) ?? null;
+  const photoIndex = record && photoPick.id === record.id ? Math.min(photoPick.index, Math.max(record.photos.length - 1, 0)) : 0;
   const formats = useMemo(() => [...new Set(products.map((item) => item.format))].sort(), [products]);
   const grades = useMemo(() => [...new Set(products.map((item) => item.grade))].sort(), [products]);
 
@@ -370,10 +372,27 @@ export function Vault({ route }: { route: Route }) {
             </div>
             <div className="turntable">
               <div className="tt-platter">
-                <Sleeve id={record.id} photo={record.photos[0]} eager sizes="280px" alt="" />
+                <Sleeve id={record.id} photo={record.photos[photoIndex]} eager sizes="280px" alt={`${record.artist} — ${record.title}, photo ${photoIndex + 1}`} />
               </div>
               <div className="tt-arm" aria-hidden="true" />
             </div>
+            {record.photos.length > 1 ? (
+              <ul className="rp-photos" aria-label="Photos of this record">
+                {record.photos.map((url, index) => (
+                  <li key={url}>
+                    <button
+                      type="button"
+                      className={index === photoIndex ? "rp-photo is-on" : "rp-photo"}
+                      aria-label={`Photo ${index + 1} of ${record.photos.length}`}
+                      aria-pressed={index === photoIndex}
+                      onClick={() => setPhotoPick({ id: record.id, index })}
+                    >
+                      <img src={url} alt="" width={56} height={56} loading="lazy" decoding="async" />
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
             <p className="rp-artist">{record.artist}</p>
             <h2 id="rp-title">{record.title}</h2>
             <p className="rp-meta">
