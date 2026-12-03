@@ -7,7 +7,11 @@ photos come from eBay only; anything not in the report (sold/ended) is removed.
 
 Usage:
   sync_from_ebay.py [--repo DIR] [--report CSV] [--exports DIR] [--dry-run]
-                    [--allow-stale] [--hide-photoless]
+                    [--allow-stale] [--hide-photoless | --show-photoless]
+
+Default (Chris, 3 Dec 2026, option 1b): records with no real eBay photo are left
+out of the shop, sitemap and search, and come back on the next sync once they
+have a photo.
 """
 import argparse, collections, csv, datetime as dt, glob, json, os, re, sys, urllib.request, zoneinfo
 
@@ -119,8 +123,10 @@ def main():
     ap.add_argument('--exports', default=EXPORTS)
     ap.add_argument('--dry-run', action='store_true')
     ap.add_argument('--allow-stale', action='store_true')
-    ap.add_argument('--hide-photoless', action='store_true',
-                    help='leave out records that have no real eBay photo yet (default: list them, flagged)')
+    ap.add_argument('--hide-photoless', dest='hide_photoless', action='store_true', default=True,
+                    help='leave out records that have no real eBay photo yet (default)')
+    ap.add_argument('--show-photoless', dest='hide_photoless', action='store_false',
+                    help='list records that have no real eBay photo yet')
     a = ap.parse_args()
 
     report = a.report or pick_report(a.exports, a.allow_stale)
@@ -178,8 +184,10 @@ def main():
     removed = sorted(set(old_by) - {x['item'] for x in out})
     added = sorted({x['item'] for x in out} - set(old_by))
     stats = dict(report=report, report_rows=len(rows), report_gbp10_plus=len(live), before=len(old), after=len(out),
-                 removed=len(removed), added=len(added), no_photo=len(nophoto), one_photo_only=len(onephoto),
-                 two_plus_photos=sum(1 for x in out if len(x['photos']) >= 2), photo_sources=len(src_files))
+                 removed=len(removed), added=len(added), no_photo=len(nophoto), hidden_photoless=len(nophoto) if a.hide_photoless else 0,
+                 one_photo_only=len(onephoto),
+                 two_plus_photos=sum(1 for x in out if len(x['photos']) >= 2), photo_sources=len(src_files),
+                 hide_photoless=bool(a.hide_photoless))
     print(json.dumps(stats, indent=1))
     work = os.path.dirname(os.path.abspath(__file__))
     if not a.dry_run:
@@ -191,6 +199,7 @@ def main():
         open(os.path.join(work, 'removed_items.txt'), 'w').write('\n'.join(removed) + '\n')
         open(os.path.join(work, 'added_items.txt'), 'w').write('\n'.join(added) + '\n')
         open(os.path.join(work, 'need_photos.txt'), 'w').write('\n'.join(nophoto + onephoto) + '\n')
+        open(os.path.join(work, 'hidden_photoless.txt'), 'w').write('\n'.join(nophoto) + '\n' if a.hide_photoless else '')
         json.dump(stats, open(os.path.join(work, 'last_sync.json'), 'w'), indent=1)
     print('dry run, nothing written' if a.dry_run else f'wrote {data_path}')
 
