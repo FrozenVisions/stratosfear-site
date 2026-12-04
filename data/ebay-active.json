@@ -1,5 +1,337 @@
 [
   {
+    "item": "168900902940",
+    "ebay_url": "https://www.ebay.co.uk/itm/168900902940",
+    "raw_title": "The Beatles Last Live Show Vinyl Record LP VG/VG+ TMQ71012",
+    "artist": "The Beatles",
+    "title": "Last Live Show",
+    "genre": "Rock",
+    "genre_guessed": true,
+    "parse_guessed": true,
+    "photos": [
+      "https://i.ebayimg.com/images/g/~JgAAeSw8ZZq1I9I/s-l1600.jpg",
+      "https://i.ebayimg.com/images/g/VikAAeSwS09q0pla/s-l1600.jpg",
+      "https://i.ebayimg.com/images/g/7WAAAeSwEXhq0pla/s-l1600.jpg",
+      "https://i.ebayimg.com/images/g/DnwAAeSwpTxq1I9Y/s-l1600.jpg"
+    ],
+    "price": 50,
+    "listing_type": "FIXED_PRICE",
+    "start_date": "2026-12-02T10:26:34-08:00",
+    "watchers": 1,
+    "grade": "VG/VG+",
+    "catno": "TMQ71012",
+    "year": null,
+    "format": "LP"
+  },
+  {
+    "item": "168899970105",
+    "ebay_url": "https://www.ebay.co.uk/itm/168899970105",
+    "raw_title": "Bob Dylan Pat Garrett & Billy The Kid Vinyl Record LP VG/VG+ S 69042 1973",
+    "artist": "Bob Dylan",
+    "title": "Pat Garrett & Billy The Kid",
+    "genre": "Rock",
+    "genre_guessed": true,
+    "parse_guessed": true,
+    "photos": [
+      "https://i.ebayimg.com/images/g/hHcAAeSwiv9rD3ck/s-l1600.jpg",
+      "https://i.ebayimg.com/images/g/fu8AAeSwhZRrD3cm/s-l1600.jpg"
+    ],
+    "price": 10,
+    "listing_type": "FIXED_PRICE",
+    "start_date": "2026-12-02T02:20:09-08:00",
+    "watchers": 1,
+    "grade": "VG/VG+",
+    "catno": "S 69042",
+    "year": 1973,
+    "format": "LP"
+  },
+  {
+    "item": "168899968027",
+    "ebay_url": "https://www.ebay.co.uk/itm/168899968027",
+    "raw_title": "Judy Page Portrait Vinyl Record LP VG/G+ ACL 11000 1973",
+    "artist": "Judy Page",
+    "title": "Portrait",
+    "genre": "Rock",
+    "genre_guessed": true,
+    "parse_guessed": true,
+    "photos": [
+      "https://i.ebayimg.com/images/g/eWMAAeSwZSRrD3Z-/s-l1600.jpg",
+      "https://i.ebayimg.com/images/g/fvQAAeSw98prD3aB/s-l1600.jpg"
+    ],
+    "price": 20,
+    "listing_type": "FIXED_PRICE",
+    "start_date": "2026-12-02T02:19:13-08:00",
+    "watchers": 0,
+    "grade": "VG/G+",
+    "catno": "ACL 11000",
+    "year": 1973,
+    "format": "LP"
+  },
+  {
+    "item": "168899965622",
+    "ebay_url": "https://www.ebay.co.uk/itm/168899965622",
+    "raw_title": "Genesis Seconds Out Vinyl Record 2LP VG/G+ GE 2001 1977",
+    "artist": "Genesis Seconds",
+    "title": "Out",
+    "genre": "Rock",
+    "genre_guessed": true,
+    "parse_guessed": true,
+    "photos": [
+      "https://i.ebayimg.com/images/g/AbcAAeSwqQFrD3cO/s-l1600.jpg",
+      "https://i.ebayimg.com/images/g/g8sAAeSwGl5rD3cQ/s-l1600.jpg"
+    ],
+    "price": 10,
+    "listing_type": "FIXED_PRICE",
+    "start_date": "2026-12-02T02:17:38-08:00",
+    "watchers": 0,
+    "grade": "VG/G+",
+    "catno": "GE 2001",
+    "year": 1977,
+    "format": "2LP"
+  },
+  {
+    "item": "168899964912",
+    "ebay_url": "https://www.ebay.co.uk/itm/168899964912",
+    "raw_title": "Alice Cooper Love It To Death Vinyl Record LP VG/VG K 46177 1972",
+    "artist": "Alice Cooper",
+    "title": "Love It To Death",
+    "genre": "Rock",
+    "genre_guessed": true,
+    "parse_guessed": true,
+    "photos": [
+      "https://i.ebayimg.com/images/g/ak4AAeSwueJrD3fg/s-l1600.jpg",
+      "https://i.ebayimg.com/images/g/g~wAAeSwPztrD3fh/s-l1600.jpg"
+    ],
+    "price": 15,
+    "listing_type": "FIXED_PRICE",
+    "start_date": "2026-12-02T02:17:05-08:00",
+    "watchers": 0,
+    "grade": "VG/VG",
+    "catno": "K 46177",
+    "year": 1972,
+    "format": "LP"
+  },
+  {
+    "item": "168899964262",
+    "ebay_url": "https://www.ebay.co.uk/itm/168899964262",
+    "raw_title": "Visage Visage Vinyl Record LP VG/VG PD-1-6304 1980",
+    "artist": "Visage Visage",
+    "title": "Visage Visage",
+    "genre": "Rock",
+    "genre_guessed": true,
+    "parse_guessed": true,
+    "photos": [
+      "https://i.ebayimg.com/images/g/XuUAAeSw~9lrD3Na/s-l1600.jpg",
+      "https://i.ebayimg.com/images/g/Y5YAAeSwhDZrD3Nb/s-l1600.jpg"
+    ],
+    "price": 15,
+    "listing_type": "FIXED_PRICE",
+    "start_date": "2026-12-02T02:16:32-08:00",
+    "watchers": 0,
+    "grade": "VG/VG",
+    "catno": "PD-1-6304",
+    "year": 1980,
+    "format": "LP"
+  },
+  {
+    "item": "168899962859",
+    "ebay_url": "https://www.ebay.co.uk/itm/168899962859",
+    "raw_title": "James Brown / Tribe Frank Booker Edits Vinyl Record 12\" VG+/VG RNT003 2013",
+    "artist": "James Brown",
+    "title": "/ Tribe Frank Booker Edits",
+    "genre": "Soul",
+    "genre_guessed": true,
+    "parse_guessed": true,
+    "photos": [
+      "https://i.ebayimg.com/images/g/Ux0AAeSw-MxrD3Vu/s-l1600.jpg",
+      "https://i.ebayimg.com/images/g/UqEAAeSwiDZrD3Vw/s-l1600.jpg"
+    ],
+    "price": 10,
+    "listing_type": "FIXED_PRICE",
+    "start_date": "2026-12-02T02:16:04-08:00",
+    "watchers": 0,
+    "grade": "VG+/VG",
+    "catno": "RNT003",
+    "year": 2013,
+    "format": "12\""
+  },
+  {
+    "item": "168899961933",
+    "ebay_url": "https://www.ebay.co.uk/itm/168899961933",
+    "raw_title": "Simple Minds Promised You A Miracle Vinyl Record 12\" VG/VG+ VS 488-12 1982",
+    "artist": "Simple Minds",
+    "title": "Promised You A Miracle",
+    "genre": "Rock",
+    "genre_guessed": true,
+    "parse_guessed": true,
+    "photos": [
+      "https://i.ebayimg.com/images/g/fhoAAeSwrxxrD3b6/s-l1600.jpg",
+      "https://i.ebayimg.com/images/g/YgkAAeSwnYRrD3b8/s-l1600.jpg"
+    ],
+    "price": 10,
+    "listing_type": "FIXED_PRICE",
+    "start_date": "2026-12-02T02:15:29-08:00",
+    "watchers": 0,
+    "grade": "VG/VG+",
+    "catno": "VS 488-12",
+    "year": 1982,
+    "format": "12\""
+  },
+  {
+    "item": "168899961275",
+    "ebay_url": "https://www.ebay.co.uk/itm/168899961275",
+    "raw_title": "Rainbow On Stage Vinyl Record 2LP VG/VG+ 2657 016 1977",
+    "artist": "Rainbow On",
+    "title": "Stage",
+    "genre": "Rock",
+    "genre_guessed": true,
+    "parse_guessed": true,
+    "photos": [
+      "https://i.ebayimg.com/images/g/E28AAeSwId1rD3Zk/s-l1600.jpg",
+      "https://i.ebayimg.com/images/g/d-8AAeSwDFNrD3Zl/s-l1600.jpg"
+    ],
+    "price": 15,
+    "listing_type": "FIXED_PRICE",
+    "start_date": "2026-12-02T02:14:54-08:00",
+    "watchers": 0,
+    "grade": "VG/VG+",
+    "catno": "2657 016",
+    "year": 1977,
+    "format": "2LP"
+  },
+  {
+    "item": "168899953716",
+    "ebay_url": "https://www.ebay.co.uk/itm/168899953716",
+    "raw_title": "Stomu Yamash'ta's East Wind One By One Vinyl Record LP VG/VG ILPS 9269 1974",
+    "artist": "Stomu Yamash'ta's",
+    "title": "East Wind One By One",
+    "genre": "Rock",
+    "genre_guessed": true,
+    "parse_guessed": true,
+    "photos": [
+      "https://i.ebayimg.com/images/g/YfIAAeSwWvhrD3PW/s-l1600.jpg",
+      "https://i.ebayimg.com/images/g/YTwAAeSwxKprD3PY/s-l1600.jpg"
+    ],
+    "price": 10,
+    "listing_type": "FIXED_PRICE",
+    "start_date": "2026-12-02T02:11:33-08:00",
+    "watchers": 0,
+    "grade": "VG/VG",
+    "catno": "ILPS 9269",
+    "year": 1974,
+    "format": "LP"
+  },
+  {
+    "item": "168899952102",
+    "ebay_url": "https://www.ebay.co.uk/itm/168899952102",
+    "raw_title": "OMD Dazzle Ships Vinyl Record LP VG/G+ V 2261 1983",
+    "artist": "OMD Dazzle",
+    "title": "Ships",
+    "genre": "Rock",
+    "genre_guessed": true,
+    "parse_guessed": true,
+    "photos": [
+      "https://i.ebayimg.com/images/g/YVkAAeSw0m5rD3PD/s-l1600.jpg",
+      "https://i.ebayimg.com/images/g/RvoAAeSw5FNrD3PE/s-l1600.jpg"
+    ],
+    "price": 12,
+    "listing_type": "FIXED_PRICE",
+    "start_date": "2026-12-02T02:10:34-08:00",
+    "watchers": 0,
+    "grade": "VG/G+",
+    "catno": "V 2261",
+    "year": 1983,
+    "format": "LP"
+  },
+  {
+    "item": "168899951057",
+    "ebay_url": "https://www.ebay.co.uk/itm/168899951057",
+    "raw_title": "Rainbow Rising Vinyl Record LP VG/G+ 2490 137 1976",
+    "artist": "Rainbow Rising",
+    "title": "Rainbow Rising",
+    "genre": "Rock",
+    "genre_guessed": true,
+    "parse_guessed": true,
+    "photos": [
+      "https://i.ebayimg.com/images/g/SaQAAeSwC3xrD3QM/s-l1600.jpg",
+      "https://i.ebayimg.com/images/g/aPcAAeSwKv9rD3QP/s-l1600.jpg"
+    ],
+    "price": 12,
+    "listing_type": "FIXED_PRICE",
+    "start_date": "2026-12-02T02:10:00-08:00",
+    "watchers": 1,
+    "grade": "VG/G+",
+    "catno": "2490 137",
+    "year": 1976,
+    "format": "LP"
+  },
+  {
+    "item": "168899945476",
+    "ebay_url": "https://www.ebay.co.uk/itm/168899945476",
+    "raw_title": "Bob Marley & The Wailers Reggae Revolution Vol. 1 Vinyl Record LP VG/VG F 50027",
+    "artist": "Bob Marley",
+    "title": "& The Wailers Reggae Revolution Vol. 1",
+    "genre": "Rock",
+    "genre_guessed": true,
+    "parse_guessed": true,
+    "photos": [
+      "https://i.ebayimg.com/images/g/Tq8AAeSwDVxrD3R4/s-l1600.jpg",
+      "https://i.ebayimg.com/images/g/a-sAAeSw5SdrD3R6/s-l1600.jpg"
+    ],
+    "price": 12,
+    "listing_type": "FIXED_PRICE",
+    "start_date": "2026-12-02T02:07:23-08:00",
+    "watchers": 0,
+    "grade": "VG/VG",
+    "catno": "F 50027",
+    "year": null,
+    "format": "LP"
+  },
+  {
+    "item": "168899944640",
+    "ebay_url": "https://www.ebay.co.uk/itm/168899944640",
+    "raw_title": "Bob Marley & The Wailers Reggae Revolution Vol. 2 Vinyl Record LP VG/VG F 50028",
+    "artist": "Bob Marley",
+    "title": "& The Wailers Reggae Revolution Vol. 2",
+    "genre": "Rock",
+    "genre_guessed": true,
+    "parse_guessed": true,
+    "photos": [
+      "https://i.ebayimg.com/images/g/bM8AAeSwvPVrD3Sw/s-l1600.jpg",
+      "https://i.ebayimg.com/images/g/TQYAAeSw40drD3Sx/s-l1600.jpg"
+    ],
+    "price": 12,
+    "listing_type": "FIXED_PRICE",
+    "start_date": "2026-12-02T02:06:55-08:00",
+    "watchers": 0,
+    "grade": "VG/VG",
+    "catno": "F 50028",
+    "year": null,
+    "format": "LP"
+  },
+  {
+    "item": "168899938648",
+    "ebay_url": "https://www.ebay.co.uk/itm/168899938648",
+    "raw_title": "Ian Dury & The Blockheads Laughter Vinyl Record LP VG/G+ SEEZ 30 1980",
+    "artist": "Ian Dury",
+    "title": "& The Blockheads Laughter",
+    "genre": "Rock",
+    "genre_guessed": true,
+    "parse_guessed": true,
+    "photos": [
+      "https://i.ebayimg.com/images/g/XuoAAeSww6xrD3Y3/s-l1600.jpg",
+      "https://i.ebayimg.com/images/g/WugAAeSw-Z5rD3Y4/s-l1600.jpg"
+    ],
+    "price": 10,
+    "listing_type": "FIXED_PRICE",
+    "start_date": "2026-12-02T02:03:29-08:00",
+    "watchers": 0,
+    "grade": "VG/G+",
+    "catno": "SEEZ 30",
+    "year": 1980,
+    "format": "LP"
+  },
+  {
     "item": "168897777926",
     "ebay_url": "https://www.ebay.co.uk/itm/168897777926",
     "raw_title": "J.J Quinn China In A Bull Shop Vinyl Record LP VG+/VG+ STIRRING101 1982",
@@ -1949,27 +2281,6 @@
     "parse_guessed": false
   },
   {
-    "item": "168894219381",
-    "ebay_url": "https://www.ebay.co.uk/itm/168894219381",
-    "raw_title": "UB40 Signing Off Vinyl Record LP + 12\" VG/G+ GRAD LP 2 1980",
-    "artist": "UB40",
-    "title": "Signing Off",
-    "format": "LP + 12\"",
-    "grade": "VG/G+",
-    "catno": "GRAD LP 2",
-    "year": 1980,
-    "price": 15,
-    "listing_type": "FIXED_PRICE",
-    "watchers": 2,
-    "start_date": "2026-11-29T09:50:08-08:00",
-    "photos": [
-      "https://i.ebayimg.com/images/g/LawAAeSw86FrC11q/s-l1600.jpg"
-    ],
-    "genre": "Soul",
-    "genre_guessed": true,
-    "parse_guessed": false
-  },
-  {
     "item": "168894218342",
     "ebay_url": "https://www.ebay.co.uk/itm/168894218342",
     "raw_title": "The Police Ghost In The Machine Vinyl Record LP VG+/G+ AMLK 63730 1981",
@@ -2792,28 +3103,6 @@
     "photos": [
       "https://i.ebayimg.com/images/g/fTwAAeSwb6ZrBK4u/s-l1600.jpg",
       "https://i.ebayimg.com/images/g/UcwAAeSwX9BrBK4u/s-l1600.jpg"
-    ],
-    "genre": "Rock",
-    "genre_guessed": true,
-    "parse_guessed": true
-  },
-  {
-    "item": "168883863700",
-    "ebay_url": "https://www.ebay.co.uk/itm/168883863700",
-    "raw_title": "Peter Michael Hamel Nada Vinyl Record LP EX/VG SM 1013 1977",
-    "artist": "Peter Michael",
-    "title": "Hamel Nada",
-    "format": "LP",
-    "grade": "EX/VG",
-    "catno": "SM 1013",
-    "year": 1977,
-    "price": 10,
-    "listing_type": "FIXED_PRICE",
-    "watchers": 0,
-    "start_date": "2026-11-24T02:14:49-08:00",
-    "photos": [
-      "https://i.ebayimg.com/images/g/EbAAAeSwZDVrBIjN/s-l1600.jpg",
-      "https://i.ebayimg.com/images/g/F54AAeSwS7RrBIjM/s-l1600.jpg"
     ],
     "genre": "Rock",
     "genre_guessed": true,
@@ -5115,28 +5404,6 @@
     "parse_guessed": false
   },
   {
-    "item": "168874085644",
-    "ebay_url": "https://www.ebay.co.uk/itm/168874085644",
-    "raw_title": "Gheorghe Zamfir The Best Of Vinyl Record LP VG+/VG+ WEF 3 1986",
-    "artist": "Gheorghe Zamfir",
-    "title": "The Best Of",
-    "format": "LP",
-    "grade": "VG+/VG+",
-    "catno": "WEF 3",
-    "year": 1986,
-    "price": 10,
-    "listing_type": "FIXED_PRICE",
-    "watchers": 0,
-    "start_date": "2026-11-19T13:47:17-08:00",
-    "photos": [
-      "https://i.ebayimg.com/images/g/oREAAeSwaCJq~25v/s-l1600.jpg",
-      "https://i.ebayimg.com/images/g/n5sAAeSwA6dq~25v/s-l1600.jpg"
-    ],
-    "genre": "Jazz",
-    "genre_guessed": true,
-    "parse_guessed": true
-  },
-  {
     "item": "168874068220",
     "ebay_url": "https://www.ebay.co.uk/itm/168874068220",
     "raw_title": "Eagles On The Border Vinyl Record LP VG/VG SYL 9016 1974",
@@ -6918,28 +7185,6 @@
     "genre": "Soul",
     "genre_guessed": true,
     "parse_guessed": true
-  },
-  {
-    "item": "168871662834",
-    "ebay_url": "https://www.ebay.co.uk/itm/168871662834",
-    "raw_title": "Various The Immediate Story Vinyl Record LP VG+/VG+ V2165 1980",
-    "artist": "Various",
-    "title": "The Immediate Story",
-    "format": "LP",
-    "grade": "VG+/VG+",
-    "catno": "V2165",
-    "year": 1980,
-    "price": 10,
-    "listing_type": "FIXED_PRICE",
-    "watchers": 0,
-    "start_date": "2026-11-18T12:27:37-08:00",
-    "photos": [
-      "https://i.ebayimg.com/images/g/mNcAAeSwAS9okffe/s-l1600.jpg",
-      "https://i.ebayimg.com/images/g/fLQAAeSwt5pokffe/s-l1600.jpg"
-    ],
-    "genre": "Rock",
-    "genre_guessed": true,
-    "parse_guessed": false
   },
   {
     "item": "168871662835",
