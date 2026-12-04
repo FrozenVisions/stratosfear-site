@@ -125,7 +125,7 @@
     "price": 15,
     "listing_type": "FIXED_PRICE",
     "start_date": "2026-12-01T02:37:57-08:00",
-    "watchers": 1,
+    "watchers": 2,
     "grade": "VG/VG",
     "catno": "VSX1140",
     "year": 1981,
@@ -1885,28 +1885,6 @@
     "format": "LP"
   },
   {
-    "item": "168897776549",
-    "ebay_url": "https://www.ebay.co.uk/itm/168897776549",
-    "raw_title": "Colosseum Those Who are About to Die Vinyl Record LP VG/VG STL 5510 1969",
-    "artist": "Colosseum Those",
-    "title": "Who are About to Die",
-    "genre": "Rock",
-    "genre_guessed": true,
-    "parse_guessed": true,
-    "photos": [
-      "https://i.ebayimg.com/images/g/074AAeSwE8Zp7KLj/s-l1600.jpg",
-      "https://i.ebayimg.com/images/g/gZsAAeSwf8Fp7KLr/s-l1600.jpg"
-    ],
-    "price": 10,
-    "listing_type": "FIXED_PRICE",
-    "start_date": "2026-12-01T02:36:27-08:00",
-    "watchers": 0,
-    "grade": "VG/VG",
-    "catno": "STL 5510",
-    "year": 1969,
-    "format": "LP"
-  },
-  {
     "item": "168897776551",
     "ebay_url": "https://www.ebay.co.uk/itm/168897776551",
     "raw_title": "Various Discoteca Vinyl Record LP VG+/VG+ OCHOLP007 2001",
@@ -1927,27 +1905,6 @@
     "catno": "OCHOLP007",
     "year": 2001,
     "format": "LP"
-  },
-  {
-    "item": "168894223897",
-    "ebay_url": "https://www.ebay.co.uk/itm/168894223897",
-    "raw_title": "Phil Collins No Jacket Required Vinyl Record LP VG/VG V 2345 1985",
-    "artist": "Phil Collins",
-    "title": "No Jacket Required",
-    "format": "LP",
-    "grade": "VG/VG",
-    "catno": "V 2345",
-    "year": 1985,
-    "price": 10,
-    "listing_type": "FIXED_PRICE",
-    "watchers": 1,
-    "start_date": "2026-11-29T09:55:15-08:00",
-    "photos": [
-      "https://i.ebayimg.com/images/g/iKEAAeSwMZprC0x-/s-l1600.jpg"
-    ],
-    "genre": "Rock",
-    "genre_guessed": true,
-    "parse_guessed": false
   },
   {
     "item": "168894223525",
@@ -2118,27 +2075,6 @@
     "parse_guessed": false
   },
   {
-    "item": "168892825817",
-    "ebay_url": "https://www.ebay.co.uk/itm/168892825817",
-    "raw_title": "China Crisis Flaunt The Imperfection Vinyl Record LP VG/G+ V2342 1985",
-    "artist": "China Crisis",
-    "title": "Flaunt The Imperfection",
-    "format": "LP",
-    "grade": "VG/G+",
-    "catno": "V2342",
-    "year": 1985,
-    "price": 10,
-    "listing_type": "FIXED_PRICE",
-    "watchers": 0,
-    "start_date": "2026-11-28T16:18:39-08:00",
-    "photos": [
-      "https://i.ebayimg.com/images/g/DEoAAeSw~05q9eN2/s-l1600.jpg"
-    ],
-    "genre": "Rock",
-    "genre_guessed": true,
-    "parse_guessed": false
-  },
-  {
     "item": "168890811134",
     "ebay_url": "https://www.ebay.co.uk/itm/168890811134",
     "raw_title": "Wire Train Between Two Words Vinyl Record LP VG+/G+ CBS 26670 1985",
@@ -2199,27 +2135,6 @@
     "photos": [
       "https://i.ebayimg.com/images/g/G-QAAeSwgAVrBxt6/s-l1600.jpg",
       "https://i.ebayimg.com/images/g/H38AAeSwVJJrBxt9/s-l1600.jpg"
-    ],
-    "genre": "Rock",
-    "genre_guessed": true,
-    "parse_guessed": true
-  },
-  {
-    "item": "168889010255",
-    "ebay_url": "https://www.ebay.co.uk/itm/168889010255",
-    "raw_title": "Lindisfarne Happy Daze Vinyl Record LP VG+/G+ K 56070 1974",
-    "artist": "Lindisfarne",
-    "title": "Happy Daze",
-    "format": "LP",
-    "grade": "VG+/G+",
-    "catno": "K 56070",
-    "year": 1974,
-    "price": 10,
-    "listing_type": "FIXED_PRICE",
-    "watchers": 0,
-    "start_date": "2026-11-26T14:22:00-08:00",
-    "photos": [
-      "https://i.ebayimg.com/images/g/uT0AAeSwKl9rBxss/s-l1600.jpg"
     ],
     "genre": "Rock",
     "genre_guessed": true,
@@ -3543,27 +3458,6 @@
     "parse_guessed": false
   },
   {
-    "item": "168880295789",
-    "ebay_url": "https://www.ebay.co.uk/itm/168880295789",
-    "raw_title": "Mick Karn Titles Vinyl Record LP VG/VG V2249 1982",
-    "artist": "Mick Karn",
-    "title": "Titles",
-    "format": "LP",
-    "grade": "VG/VG",
-    "catno": "V2249",
-    "year": 1982,
-    "price": 10,
-    "listing_type": "FIXED_PRICE",
-    "watchers": 0,
-    "start_date": "2026-11-22T11:13:01-08:00",
-    "photos": [
-      "https://i.ebayimg.com/images/g/bE4AAeSwBjtpMJJi/s-l1600.jpg"
-    ],
-    "genre": "Rock",
-    "genre_guessed": true,
-    "parse_guessed": false
-  },
-  {
     "item": "168880295737",
     "ebay_url": "https://www.ebay.co.uk/itm/168880295737",
     "raw_title": "Charlie Parker At Storyville Vinyl Record LP VG+/VG+ BT85108 1985",
@@ -4052,28 +3946,6 @@
     "genre": "Prog",
     "genre_guessed": true,
     "parse_guessed": true
-  },
-  {
-    "item": "168876695668",
-    "ebay_url": "https://www.ebay.co.uk/itm/168876695668",
-    "raw_title": "Scorpions All Night Long Vinyl Record 12\" EX/VG PC9402 1978",
-    "artist": "Scorpions",
-    "title": "All Night Long",
-    "format": "12\"",
-    "grade": "EX/VG",
-    "catno": "PC9402",
-    "year": 1978,
-    "price": 10,
-    "listing_type": "FIXED_PRICE",
-    "watchers": 0,
-    "start_date": "2026-11-20T12:01:09-08:00",
-    "photos": [
-      "https://i.ebayimg.com/images/g/rGIAAeSwXH1ppiKp/s-l1600.jpg",
-      "https://i.ebayimg.com/images/g/togAAeSwKeVppiKy/s-l1600.jpg"
-    ],
-    "genre": "Rock",
-    "genre_guessed": true,
-    "parse_guessed": false
   },
   {
     "item": "168876695595",
@@ -4748,7 +4620,7 @@
     "year": 1984,
     "price": 10,
     "listing_type": "FIXED_PRICE",
-    "watchers": 0,
+    "watchers": 1,
     "start_date": "2026-11-20T12:01:08-08:00",
     "photos": [
       "https://i.ebayimg.com/images/g/-rQAAeSwGQJoyyIz/s-l1600.jpg",
@@ -5435,28 +5307,6 @@
     "photos": [
       "https://i.ebayimg.com/images/g/~7gAAeSwNxFq9eHj/s-l1600.jpg",
       "https://i.ebayimg.com/images/g/cE8AAeSwZvtq9eHj/s-l1600.jpg"
-    ],
-    "genre": "Rock",
-    "genre_guessed": true,
-    "parse_guessed": false
-  },
-  {
-    "item": "168872854716",
-    "ebay_url": "https://www.ebay.co.uk/itm/168872854716",
-    "raw_title": "Yes Yesterdays Vinyl Record LP VG+/G+ K 50048 1975",
-    "artist": "Yes",
-    "title": "Yesterdays",
-    "format": "LP",
-    "grade": "VG+/G+",
-    "catno": "K 50048",
-    "year": 1975,
-    "price": 10,
-    "listing_type": "FIXED_PRICE",
-    "watchers": 0,
-    "start_date": "2026-11-19T04:12:07-08:00",
-    "photos": [
-      "https://i.ebayimg.com/images/g/kQMAAeSwh7Fq9dnU/s-l1600.jpg",
-      "https://i.ebayimg.com/images/g/Lb8AAeSw8CRq9dnU/s-l1600.jpg"
     ],
     "genre": "Rock",
     "genre_guessed": true,
@@ -7532,48 +7382,6 @@
     "parse_guessed": true
   },
   {
-    "item": "168867198950",
-    "ebay_url": "https://www.ebay.co.uk/itm/168867198950",
-    "raw_title": "Various It Ain't Me Babe Vinyl Record LP VG+/VG BOB TV1 1980",
-    "artist": "Various",
-    "title": "It Ain't Me Babe",
-    "format": "LP",
-    "grade": "VG+/VG",
-    "catno": "BOB TV1",
-    "year": 1980,
-    "price": 12,
-    "listing_type": "FIXED_PRICE",
-    "watchers": 0,
-    "start_date": "2026-11-16T12:09:38-08:00",
-    "photos": [
-      "https://i.ebayimg.com/images/g/U5UAAeSwI5Fq5HOV/s-l1600.jpg"
-    ],
-    "genre": "Rock",
-    "genre_guessed": true,
-    "parse_guessed": true
-  },
-  {
-    "item": "168867198953",
-    "ebay_url": "https://www.ebay.co.uk/itm/168867198953",
-    "raw_title": "Kid Creole Private Waters In The Great Divide Vinyl LP VG/VG 466251 1 1990",
-    "artist": "Kid Creole & The Coconuts",
-    "title": "Kid Creole Private Waters In The Great Divide",
-    "format": "LP",
-    "grade": "VG/VG",
-    "catno": "466251 1",
-    "year": 1990,
-    "price": 10,
-    "listing_type": "FIXED_PRICE",
-    "watchers": 0,
-    "start_date": "2026-11-16T12:09:38-08:00",
-    "photos": [
-      "https://i.ebayimg.com/images/g/aBUAAeSwzH1q6JYL/s-l1600.jpg"
-    ],
-    "genre": "Soul",
-    "genre_guessed": true,
-    "parse_guessed": false
-  },
-  {
     "item": "168867198956",
     "ebay_url": "https://www.ebay.co.uk/itm/168867198956",
     "raw_title": "Various Candlelight Classics Vinyl Record 8LP Box Set EX/VG+ GCAND-A-204 1990",
@@ -7736,27 +7544,6 @@
     "start_date": "2026-11-16T05:04:49-08:00",
     "photos": [
       "https://i.ebayimg.com/images/g/WZ8AAeSwHO1qksOG/s-l1600.jpg"
-    ],
-    "genre": "Rock",
-    "genre_guessed": true,
-    "parse_guessed": false
-  },
-  {
-    "item": "168866577890",
-    "ebay_url": "https://www.ebay.co.uk/itm/168866577890",
-    "raw_title": "Jethro Tull M.U. The Best Of Vinyl Record LP VG+/VG CHR 1078 1976",
-    "artist": "Jethro Tull",
-    "title": "M.U. The Best Of",
-    "format": "LP",
-    "grade": "VG+/VG",
-    "catno": "CHR 1078",
-    "year": 1976,
-    "price": 12,
-    "listing_type": "FIXED_PRICE",
-    "watchers": 0,
-    "start_date": "2026-11-16T05:04:49-08:00",
-    "photos": [
-      "https://i.ebayimg.com/images/g/qNoAAeSw9nRqxXP4/s-l1600.jpg"
     ],
     "genre": "Rock",
     "genre_guessed": true,
@@ -9861,27 +9648,6 @@
     "genre": "Prog",
     "genre_guessed": true,
     "parse_guessed": false
-  },
-  {
-    "item": "168716849892",
-    "ebay_url": "https://www.ebay.co.uk/itm/168716849892",
-    "raw_title": "Chris Rea Dancing With Strangers Vinyl Record LP VG+/VG MAGL 5071 1987",
-    "artist": "Chris Rea",
-    "title": "Dancing With Strangers",
-    "format": "LP",
-    "grade": "VG+/VG",
-    "catno": "MAGL 5071",
-    "year": 1987,
-    "price": 10,
-    "listing_type": "FIXED_PRICE",
-    "watchers": 0,
-    "start_date": "2026-09-24T04:05:37-07:00",
-    "photos": [
-      "https://i.ebayimg.com/images/g/rd8AAeSw5ehqS3af/s-l1600.jpg"
-    ],
-    "genre": "Rock",
-    "genre_guessed": true,
-    "parse_guessed": true
   },
   {
     "item": "168716849896",
