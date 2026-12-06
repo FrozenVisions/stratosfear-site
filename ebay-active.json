@@ -105,7 +105,7 @@
     "price": 15,
     "listing_type": "FIXED_PRICE",
     "start_date": "2026-12-02T02:17:05-08:00",
-    "watchers": 0,
+    "watchers": 1,
     "grade": "VG/VG",
     "catno": "K 46177",
     "year": 1972,
@@ -200,28 +200,6 @@
     "format": "2LP"
   },
   {
-    "item": "168899953716",
-    "ebay_url": "https://www.ebay.co.uk/itm/168899953716",
-    "raw_title": "Stomu Yamash'ta's East Wind One By One Vinyl Record LP VG/VG ILPS 9269 1974",
-    "artist": "Stomu Yamash'ta's",
-    "title": "East Wind One By One",
-    "genre": "Rock",
-    "genre_guessed": true,
-    "parse_guessed": true,
-    "photos": [
-      "https://i.ebayimg.com/images/g/YfIAAeSwWvhrD3PW/s-l1600.jpg",
-      "https://i.ebayimg.com/images/g/YTwAAeSwxKprD3PY/s-l1600.jpg"
-    ],
-    "price": 10,
-    "listing_type": "FIXED_PRICE",
-    "start_date": "2026-12-02T02:11:33-08:00",
-    "watchers": 0,
-    "grade": "VG/VG",
-    "catno": "ILPS 9269",
-    "year": 1974,
-    "format": "LP"
-  },
-  {
     "item": "168899952102",
     "ebay_url": "https://www.ebay.co.uk/itm/168899952102",
     "raw_title": "OMD Dazzle Ships Vinyl Record LP VG/G+ V 2261 1983",
@@ -259,32 +237,10 @@
     "price": 12,
     "listing_type": "FIXED_PRICE",
     "start_date": "2026-12-02T02:10:00-08:00",
-    "watchers": 1,
+    "watchers": 2,
     "grade": "VG/G+",
     "catno": "2490 137",
     "year": 1976,
-    "format": "LP"
-  },
-  {
-    "item": "168899945476",
-    "ebay_url": "https://www.ebay.co.uk/itm/168899945476",
-    "raw_title": "Bob Marley & The Wailers Reggae Revolution Vol. 1 Vinyl Record LP VG/VG F 50027",
-    "artist": "Bob Marley",
-    "title": "& The Wailers Reggae Revolution Vol. 1",
-    "genre": "Rock",
-    "genre_guessed": true,
-    "parse_guessed": true,
-    "photos": [
-      "https://i.ebayimg.com/images/g/Tq8AAeSwDVxrD3R4/s-l1600.jpg",
-      "https://i.ebayimg.com/images/g/a-sAAeSw5SdrD3R6/s-l1600.jpg"
-    ],
-    "price": 12,
-    "listing_type": "FIXED_PRICE",
-    "start_date": "2026-12-02T02:07:23-08:00",
-    "watchers": 0,
-    "grade": "VG/VG",
-    "catno": "F 50027",
-    "year": null,
     "format": "LP"
   },
   {
@@ -545,7 +501,7 @@
     "price": 15,
     "listing_type": "FIXED_PRICE",
     "start_date": "2026-12-01T02:37:57-08:00",
-    "watchers": 0,
+    "watchers": 1,
     "grade": "VG+/VG",
     "catno": "SRLM 2007",
     "year": 1973,
@@ -1066,7 +1022,7 @@
     "price": 10,
     "listing_type": "FIXED_PRICE",
     "start_date": "2026-12-01T02:36:27-08:00",
-    "watchers": 0,
+    "watchers": 1,
     "grade": "VG/VG",
     "catno": "LPS7",
     "year": null,
@@ -1308,7 +1264,7 @@
     "price": 10,
     "listing_type": "FIXED_PRICE",
     "start_date": "2026-12-01T02:36:27-08:00",
-    "watchers": 0,
+    "watchers": 1,
     "grade": "VG/VG",
     "catno": "UAD 60053/4",
     "year": 1973,
@@ -1814,7 +1770,7 @@
     "price": 10,
     "listing_type": "FIXED_PRICE",
     "start_date": "2026-12-01T02:36:27-08:00",
-    "watchers": 0,
+    "watchers": 1,
     "grade": "VG+/VG",
     "catno": "W0168T",
     "year": 1993,
@@ -1902,7 +1858,7 @@
     "price": 10,
     "listing_type": "FIXED_PRICE",
     "start_date": "2026-12-01T02:36:27-08:00",
-    "watchers": 0,
+    "watchers": 1,
     "grade": "VG+/VG",
     "catno": "ROLL 1",
     "year": 1975,
@@ -2038,28 +1994,6 @@
     "grade": "VG+/VG",
     "catno": "AMLH 68347",
     "year": 1975,
-    "format": "LP"
-  },
-  {
-    "item": "168897776541",
-    "ebay_url": "https://www.ebay.co.uk/itm/168897776541",
-    "raw_title": "Shame Food For Worms Vinyl Record LP VG+/VG DOC334 2023",
-    "artist": "Shame Food",
-    "title": "For Worms",
-    "genre": "Rock",
-    "genre_guessed": true,
-    "parse_guessed": true,
-    "photos": [
-      "https://i.ebayimg.com/images/g/s24AAeSw83dq8jDy/s-l1600.jpg",
-      "https://i.ebayimg.com/images/g/yNMAAeSwm9Bq8jDz/s-l1600.jpg"
-    ],
-    "price": 10,
-    "listing_type": "FIXED_PRICE",
-    "start_date": "2026-12-01T02:36:27-08:00",
-    "watchers": 0,
-    "grade": "VG+/VG",
-    "catno": "DOC334",
-    "year": 2023,
     "format": "LP"
   },
   {
@@ -2463,7 +2397,7 @@
     "year": 1977,
     "price": 12,
     "listing_type": "FIXED_PRICE",
-    "watchers": 0,
+    "watchers": 1,
     "start_date": "2026-11-26T14:19:58-08:00",
     "photos": [
       "https://i.ebayimg.com/images/g/4B8AAeSwu2prBx6v/s-l1600.jpg"
@@ -4370,28 +4304,6 @@
     "parse_guessed": true
   },
   {
-    "item": "168876695603",
-    "ebay_url": "https://www.ebay.co.uk/itm/168876695603",
-    "raw_title": "Inez & Charlie Fox Greatest Hits Past And Present Vinyl Record LP VG/VG S8-63281",
-    "artist": "Inez &",
-    "title": "Charlie Fox Greatest Hits Past And Present",
-    "format": "LP",
-    "grade": "VG/VG",
-    "catno": "S8-63281",
-    "year": null,
-    "price": 10,
-    "listing_type": "FIXED_PRICE",
-    "watchers": 0,
-    "start_date": "2026-11-20T12:01:08-08:00",
-    "photos": [
-      "https://i.ebayimg.com/images/g/Fw0AAOSwJo1nHkQk/s-l1600.jpg",
-      "https://i.ebayimg.com/images/g/JGcAAOSw3HRnHkQk/s-l1600.jpg"
-    ],
-    "genre": "Soul",
-    "genre_guessed": true,
-    "parse_guessed": true
-  },
-  {
     "item": "168876695604",
     "ebay_url": "https://www.ebay.co.uk/itm/168876695604",
     "raw_title": "Ralph Dollmore Keyboard Cocktail Vinyl Record LP VG/VG CLP-1826 1965",
@@ -5182,28 +5094,6 @@
     "genre": "Soul",
     "genre_guessed": true,
     "parse_guessed": false
-  },
-  {
-    "item": "168876675500",
-    "ebay_url": "https://www.ebay.co.uk/itm/168876675500",
-    "raw_title": "Various Soul Reflection Vinyl Record LP VG+/VG+ 845 334-1 1991",
-    "artist": "Various",
-    "title": "Soul Reflection",
-    "format": "LP",
-    "grade": "VG+/VG+",
-    "catno": "845 334-1",
-    "year": 1991,
-    "price": 10,
-    "listing_type": "FIXED_PRICE",
-    "watchers": 0,
-    "start_date": "2026-11-20T11:39:32-08:00",
-    "photos": [
-      "https://i.ebayimg.com/images/g/0I4AAeSwi0BrAKH7/s-l1600.jpg",
-      "https://i.ebayimg.com/images/g/2D0AAeSwatdrAKH7/s-l1600.jpg"
-    ],
-    "genre": "Soul",
-    "genre_guessed": true,
-    "parse_guessed": true
   },
   {
     "item": "168876669988",
@@ -6021,28 +5911,6 @@
     "parse_guessed": true
   },
   {
-    "item": "168872854682",
-    "ebay_url": "https://www.ebay.co.uk/itm/168872854682",
-    "raw_title": "James Brown Duets Vinyl Record LP VG/VG POL281 1989",
-    "artist": "James Brown",
-    "title": "Duets",
-    "format": "LP",
-    "grade": "VG/VG",
-    "catno": "POL281",
-    "year": 1989,
-    "price": 10,
-    "listing_type": "FIXED_PRICE",
-    "watchers": 0,
-    "start_date": "2026-11-19T04:12:06-08:00",
-    "photos": [
-      "https://i.ebayimg.com/images/g/3bYAAeSwXBNqDcCV/s-l1600.jpg",
-      "https://i.ebayimg.com/images/g/Qt4AAeSwEAdqDcCc/s-l1600.jpg"
-    ],
-    "genre": "Soul",
-    "genre_guessed": true,
-    "parse_guessed": false
-  },
-  {
     "item": "168872854687",
     "ebay_url": "https://www.ebay.co.uk/itm/168872854687",
     "raw_title": "Paul Simon Greatest Hits Vinyl Record LP VG/G+ LP1153 1977 Philippines Press",
@@ -6230,7 +6098,7 @@
     "year": null,
     "price": 10,
     "listing_type": "FIXED_PRICE",
-    "watchers": 1,
+    "watchers": 2,
     "start_date": "2026-11-18T12:35:45-08:00",
     "photos": [
       "https://i.ebayimg.com/images/g/EgsAAeSwAAdq1e0W/s-l1600.jpg",
@@ -6283,28 +6151,6 @@
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": false
-  },
-  {
-    "item": "168871672245",
-    "ebay_url": "https://www.ebay.co.uk/itm/168871672245",
-    "raw_title": "Status Quo End Of The Road Tour Programme 1984 Original Concert Programme Denim",
-    "artist": "Status Quo",
-    "title": "End Of The Road Tour Programme 1984 Original Concert Programme Denim",
-    "format": null,
-    "grade": null,
-    "catno": "Status Quo End Of The Road Tour Programme",
-    "year": 1984,
-    "price": 10,
-    "listing_type": "FIXED_PRICE",
-    "watchers": 0,
-    "start_date": "2026-11-18T12:35:45-08:00",
-    "photos": [
-      "https://i.ebayimg.com/images/g/GV4AAeSwldFq1e1r/s-l1600.jpg",
-      "https://i.ebayimg.com/images/g/0BoAAeSwnNZq1e1r/s-l1600.jpg"
-    ],
-    "genre": "Rock",
-    "genre_guessed": true,
-    "parse_guessed": true
   },
   {
     "item": "168871672246",
@@ -6450,7 +6296,7 @@
     "year": 1974,
     "price": 10,
     "listing_type": "FIXED_PRICE",
-    "watchers": 1,
+    "watchers": 0,
     "start_date": "2026-11-18T12:27:38-08:00",
     "photos": [
       "https://i.ebayimg.com/images/g/LpMAAeSwZeRqCJA1/s-l1600.jpg",
@@ -7487,7 +7333,7 @@
     "year": 1989,
     "price": 15,
     "listing_type": "FIXED_PRICE",
-    "watchers": 2,
+    "watchers": 1,
     "start_date": "2026-11-18T08:57:45-08:00",
     "photos": [
       "https://i.ebayimg.com/images/g/phQAAeSwQBZq0so-/s-l1600.jpg",
@@ -7665,27 +7511,6 @@
       "https://i.ebayimg.com/images/g/PxMAAeSwe2dq5JNT/s-l1600.jpg"
     ],
     "genre": "Rock",
-    "genre_guessed": true,
-    "parse_guessed": false
-  },
-  {
-    "item": "168867198981",
-    "ebay_url": "https://www.ebay.co.uk/itm/168867198981",
-    "raw_title": "Stevie Wonder Master Blaster (Jammin') Vinyl Record 12\" VG/VG K052Z-64076 1980",
-    "artist": "Stevie Wonder",
-    "title": "Master Blaster (Jammin') 12\"",
-    "format": "12\"",
-    "grade": "VG/VG",
-    "catno": "K052Z-64076",
-    "year": 1980,
-    "price": 12,
-    "listing_type": "FIXED_PRICE",
-    "watchers": 0,
-    "start_date": "2026-11-16T12:09:38-08:00",
-    "photos": [
-      "https://i.ebayimg.com/images/g/bHQAAeSwYXhq3mP8/s-l1600.jpg"
-    ],
-    "genre": "Soul",
     "genre_guessed": true,
     "parse_guessed": false
   },
@@ -8062,27 +7887,6 @@
     "start_date": "2026-11-14T12:08:12-08:00",
     "photos": [
       "https://i.ebayimg.com/images/g/xI4AAOSwy8RlvPnO/s-l1600.jpg"
-    ],
-    "genre": "Rock",
-    "genre_guessed": true,
-    "parse_guessed": false
-  },
-  {
-    "item": "168862974577",
-    "ebay_url": "https://www.ebay.co.uk/itm/168862974577",
-    "raw_title": "Joni Mitchell Dog Eat Dog Vinyl Record LP EX/VG GEF26455 1985",
-    "artist": "Joni Mitchell",
-    "title": "Dog Eat Dog",
-    "format": "LP",
-    "grade": "EX/VG",
-    "catno": "GEF26455",
-    "year": 1985,
-    "price": 12,
-    "listing_type": "FIXED_PRICE",
-    "watchers": 0,
-    "start_date": "2026-11-14T12:08:11-08:00",
-    "photos": [
-      "https://i.ebayimg.com/images/g/wbgAAeSwEHpoXIf2/s-l1600.jpg"
     ],
     "genre": "Rock",
     "genre_guessed": true,
@@ -8927,27 +8731,6 @@
     "genre": "Rock",
     "genre_guessed": true,
     "parse_guessed": false
-  },
-  {
-    "item": "168719946784",
-    "ebay_url": "https://www.ebay.co.uk/itm/168719946784",
-    "raw_title": "The Rolling Stones Dirty Work Vinyl Record LP VG/G+ CBS86321 1986 1st Press",
-    "artist": "The Rolling Stones",
-    "title": "Dirty Work",
-    "format": "LP",
-    "grade": "VG/G+",
-    "catno": "CBS86321",
-    "year": 1986,
-    "price": 10,
-    "listing_type": "FIXED_PRICE",
-    "watchers": 1,
-    "start_date": "2026-09-25T06:04:49-07:00",
-    "photos": [
-      "https://i.ebayimg.com/images/g/m-AAAOSw66Zl1gSU/s-l1600.jpg"
-    ],
-    "genre": "Rock",
-    "genre_guessed": true,
-    "parse_guessed": true
   },
   {
     "item": "168719946797",
@@ -10326,7 +10109,7 @@
     "year": 1983,
     "price": 10,
     "listing_type": "FIXED_PRICE",
-    "watchers": 0,
+    "watchers": 1,
     "start_date": "2026-09-23T01:27:31-07:00",
     "photos": [
       "https://i.ebayimg.com/images/g/ytYAAeSw2ANoZZ21/s-l1600.jpg"
@@ -10851,7 +10634,7 @@
     "year": 1987,
     "price": 10,
     "listing_type": "FIXED_PRICE",
-    "watchers": 0,
+    "watchers": 1,
     "start_date": "2026-09-22T06:09:36-07:00",
     "photos": [
       "https://i.ebayimg.com/images/g/9g8AAeSw4XVoo1jP/s-l1600.jpg"
@@ -11380,27 +11163,6 @@
     "start_date": "2026-09-20T23:39:52-07:00",
     "photos": [
       "https://i.ebayimg.com/images/g/bHMAAOSwzuZm~dao/s-l1600.jpg"
-    ],
-    "genre": "Rock",
-    "genre_guessed": true,
-    "parse_guessed": false
-  },
-  {
-    "item": "168704223868",
-    "ebay_url": "https://www.ebay.co.uk/itm/168704223868",
-    "raw_title": "Suzanne Vega Days Of Open Hand Vinyl Record LP EX/VG A&M 395 293-1 1990",
-    "artist": "Suzanne Vega",
-    "title": "Days Of Open Hand",
-    "format": "LP",
-    "grade": "EX/VG",
-    "catno": "A&M 395 293-1",
-    "year": 1990,
-    "price": 10,
-    "listing_type": "FIXED_PRICE",
-    "watchers": 2,
-    "start_date": "2026-09-20T23:39:52-07:00",
-    "photos": [
-      "https://i.ebayimg.com/images/g/554AAeSwapBqXli9/s-l1600.jpg"
     ],
     "genre": "Rock",
     "genre_guessed": true,
