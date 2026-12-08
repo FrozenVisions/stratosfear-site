@@ -14,8 +14,13 @@ export function postageClass(format: string): "lp" | "seven" {
   return "lp";
 }
 
-const UK_LP = { "uk-door": 270, "uk-locker": 340, "uk-tracked": 470 } as const;
-const UK_SEVEN = { "uk-door": 270, "uk-locker": 350, "uk-tracked": 380 } as const;
+/**
+ * UK postage matches eBay's separate postage from 8 Dec 2026, the same for every format:
+ * Royal Mail Tracked 48 £3.75 (the default), InPost store to door £2.70.
+ * "uk-locker" is no longer offered on eBay. It stays accepted so a basket opened on an
+ * older page still prices, and it costs the same as InPost store to door.
+ */
+const UK_FIRST = { "uk-door": 270, "uk-locker": 270, "uk-tracked": 375 } as const;
 const INTL_LP = { europe: 1400, americas: 2400, australia: 3400 } as const;
 
 /** One parcel. The first record sets the rate. Each extra record adds 50p in the UK or £1 abroad. */
@@ -27,15 +32,9 @@ export function combinedPostage(formats: readonly string[], service: PostageServ
   const extras = formats.length - 1;
   const international = service === "europe" || service === "americas" || service === "australia";
   const extra = international ? 100 : 50;
-  const first = international
-    ? lpParcel
-      ? INTL_LP[service]
-      : 1600
-    : lpParcel
-      ? UK_LP[service]
-      : UK_SEVEN[service];
-  const kind = lpParcel ? "LP / 12 inch" : "7 inch";
+  const first = international ? (lpParcel ? INTL_LP[service] : 1600) : UK_FIRST[service];
+  const kind = international ? (lpParcel ? " · LP / 12 inch parcel" : " · 7 inch parcel") : "";
   const extraLabel = international ? "£1" : "50p";
   const extraText = extras === 0 ? "no extras" : `${extraLabel} × ${extras} extra`;
-  return { pence: first + extras * extra, summary: `${formats.length} records · ${kind} parcel · first record plus ${extraText}` };
+  return { pence: first + extras * extra, summary: `${formats.length} records${kind} · first record plus ${extraText}` };
 }
