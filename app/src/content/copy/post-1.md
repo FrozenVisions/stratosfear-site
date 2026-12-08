@@ -68,7 +68,7 @@ Tomita – *The Bermuda Triangle*, LP, ARL1-2885, 1979, graded VG/VG, £10, Buy 
 
 If you want a first parcel of electronic LPs without going near the £250 copy, this group was all Buy It Now at £10 on 30 November 2026: *Phaedra*, *Ricochet*, *Rubycon*, Kraftwerk *Showroom Dummies*, and one of the Kitaro LPs.
 
-That is four LPs and one 12-inch, each listed at £10. UK postage is charged as for LPs and 12-inch records: £2.70 InPost store to door, £3.40 InPost locker, or £4.70 Royal Mail Tracked 24, plus 50p for each extra record after the first. Collection in Mansfield is free.
+That is four LPs and one 12-inch, each listed at £10. UK postage is charged separately: £3.75 Royal Mail Tracked 48 or £2.70 InPost store to door, plus 50p for each extra record after the first. Collection in Mansfield is free.
 
 Swap in Ian Boddy *The Climb* at £20, or Languirand *De Harmonia Universalia* at £12, if you want a different £10–£20 corner of the same list. The Tangerine Dream boxes and the Far East Family Band LPs sit above that band, and *E2-E4* sits at the top of the shop.
 
@@ -76,13 +76,12 @@ Swap in Ian Boddy *The Climb* at £20, or Languirand *De Harmonia Universalia* a
 
 There is no walk-in shop. Records leave from Mansfield, Nottinghamshire. If you can collect, collection in person is free by appointment. If you are in Nottingham, Derby, Leicester, Lincoln or anywhere else, the parcel is tracked.
 
-UK rates for LPs, 12-inch singles and box sets, matched to the eBay shop:
+UK rates for every format, matched to the eBay shop:
 
+- Royal Mail Tracked 48: £3.75, then 50p per extra record
 - InPost store to door: £2.70, then 50p per extra record
-- InPost locker: £3.40, then 50p per extra record
-- Royal Mail Tracked 24: £4.70, then 50p per extra record
 
-For 7-inch singles the same services are £2.70, £3.50 and £3.80, plus 50p per extra record. International post is Royal Mail International Tracked: LPs at £14 to Europe, £24 to the Americas and £34 to Australia, plus £1 per extra item; 7-inch singles at £16 anywhere. We dispatch within one working day.
+International post is Royal Mail International Tracked: LPs at £14 to Europe, £24 to the Americas and £34 to Australia, plus £1 per extra item; 7-inch singles at £16 anywhere. We dispatch within one working day.
 
 Full rates and the returns wording are on the [Shipping](/shipping) page. For a question about a specific listing, use the [Contact](/contact) page.
 

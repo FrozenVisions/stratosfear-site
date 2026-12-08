@@ -217,6 +217,47 @@ export function createApp(store: Store) {
       const origin = request.headers.get("Origin");
       if (origin && !shopOrigin(origin)) return json(request, { error: "Origin is not allowed." }, 403);
 
+      const path = url.pathname.replace(/\/+$/, "") || "/";
+      // Stripe webhook first: it needs no seed data and must answer 2xx for events that are not ours,
+      // even if D1 is slow.
+      if (path === "/api/stripe/webhook" && request.method === "POST") {
+        const secret = env.STRIPE_WEBHOOK_SECRET ?? "";
+        if (!secret.startsWith("whsec_")) return json(request, { error: "Webhook secret is not configured." }, 400);
+        const payload = await request.text();
+        const signature = request.headers.get("stripe-signature") ?? "";
+        if (!(await verifyStripeSignature(payload, signature, secret))) {
+          return json(request, { error: "Bad signature" }, 400);
+        }
+        let event: unknown;
+        try {
+          event = JSON.parse(payload) as unknown;
+        } catch {
+          return json(request, { error: "Invalid JSON" }, 400);
+        }
+        const ids = isRecord(event) ? paidItemIds(event as { type?: string; data?: { object?: { payment_status?: string; metadata?: { item_ids?: string } } } }) : null;
+        // The endpoint receives every Checkout Session on the WholeLottaVinyl account.
+        // Anything that is not a paid Stratosfear basket (no item_ids) is acknowledged and ignored.
+        if (!ids || ids.length === 0) return json(request, { received: true, fulfilled: false });
+        await store.markSold(ids);
+        const queued: string[] = [];
+        for (const id of ids) {
+          try {
+            await store.ensureSeed(EXAMPLE_PRODUCTS);
+            const product = await store.getProduct(id);
+            if (product && product.status !== "sold") {
+              await store.updateProduct(id, {
+                status: "sold",
+                notes: "Paid via Stripe Checkout. This worker does not call eBay.",
+              });
+            }
+          } catch {
+            // The sold table above is the record that matters. Do not fail the delivery over the product row.
+          }
+          queued.push(id);
+        }
+        return json(request, { received: true, fulfilled: true, ebayEndQueued: queued });
+      }
+
       try {
         await store.ensureSeed(EXAMPLE_PRODUCTS);
       } catch (error) {
@@ -224,7 +265,6 @@ export function createApp(store: Store) {
         return json(request, { error: "Database is not ready", detail: message }, 503);
       }
 
-      const path = url.pathname.replace(/\/+$/, "") || "/";
 
       if (request.method === "GET" && path === "/api/health") {
         return json(request, {
@@ -306,37 +346,6 @@ export function createApp(store: Store) {
           sessionId,
           productIds: await store.listCargo(sessionId),
         });
-      }
-
-      if (path === "/api/stripe/webhook" && request.method === "POST") {
-        const secret = env.STRIPE_WEBHOOK_SECRET ?? "";
-        if (!secret.startsWith("whsec_")) return json(request, { error: "Webhook secret is not configured." }, 400);
-        const payload = await request.text();
-        const signature = request.headers.get("stripe-signature") ?? "";
-        if (!(await verifyStripeSignature(payload, signature, secret))) {
-          return json(request, { error: "Bad signature" }, 400);
-        }
-        let event: unknown;
-        try {
-          event = JSON.parse(payload) as unknown;
-        } catch {
-          return json(request, { error: "Invalid JSON" }, 400);
-        }
-        const ids = isRecord(event) ? paidItemIds(event as { type?: string; data?: { object?: { payment_status?: string; metadata?: { item_ids?: string } } } }) : null;
-        if (!ids) return json(request, { received: true, fulfilled: false });
-        await store.markSold(ids);
-        const queued: string[] = [];
-        for (const id of ids) {
-          const product = await store.getProduct(id);
-          if (product && product.status !== "sold") {
-            await store.updateProduct(id, {
-              status: "sold",
-              notes: "Paid via Stripe Checkout. This worker does not call eBay.",
-            });
-          }
-          queued.push(id);
-        }
-        return json(request, { received: true, fulfilled: true, ebayEndQueued: queued });
       }
 
       if (path === "/api/sold" && request.method === "GET") {
