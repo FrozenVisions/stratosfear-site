@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { renderMarkdown } from "../../../shared/markdown.ts";
-import { DRAFT_POST, infoById, publishedPosts } from "../content/pages.ts";
+import { infoById, postBySlug, publishedPosts } from "../content/pages.ts";
 import { SiteFooter } from "../components/SiteFooter.tsx";
 
 function applyMeta(title: string, description: string) {
@@ -26,10 +26,10 @@ export function InfoPage({ id }: { id: string }) {
 }
 
 export function PostPage({ slug }: { slug: string }) {
-  const post = DRAFT_POST.slug === slug && !DRAFT_POST.draft ? DRAFT_POST : null;
+  const post = postBySlug(slug) ?? null;
   const hidden = !post;
   useEffect(() => {
-    applyMeta(hidden ? "Not published | Stratosfear Records" : (post?.title ?? "Stratosfear Records"), post?.description ?? "");
+    applyMeta(post ? `${post.title} | Stratosfear Records` : "Not published | Stratosfear Records", post?.description ?? "");
     let robots = document.querySelector('meta[name="robots"]');
     if (!robots) {
       robots = document.createElement("meta");

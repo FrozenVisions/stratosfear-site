@@ -1,8 +1,12 @@
 # Blog
 
-The Needle Drop, in Stratosfear colours. The sister shop's [blog](https://www.wholelottavinyl.com/blog) is a run of short buyer guides: a hook, a standfirst, clear sections, a "what to check" passage, named records with grade and price, a Mansfield close, and a link back to the shop. Posts here follow that shape, in plain UK English, and only name records that are on the eBay list, with that list's price and the date it was checked.
+Short buyer guides to the used records on the Stratosfear shelves: what is in the crate, what to check before you buy, and how to look after a record once it arrives. Posts only name records that were on the eBay active list on the date the post gives, and link to each record's page in the shop.
 
-No collection buying, no cleaning service, no vouchers and no mystery bundles. When a post names a price, that price is the eBay price from the report it cites.
+## Soul vinyl records UK
+
+[Soul Vinyl Records UK: Motown, Stax And Curtis Mayfield LPs](/blog/soul-vinyl-records-uk)
+
+Used soul LPs from the 15 December 2026 eBay list: The Temptations, Four Tops, Smokey Robinson & The Miracles, Stevie Wonder, Booker T. & The MG's, Eddie Floyd and Curtis Mayfield, with the grade and catalogue number of each copy.
 
 ## Electronic vinyl in the East Midlands
 
@@ -10,4 +14,4 @@ No collection buying, no cleaning service, no vouchers and no mystery bundles. W
 
 Used electronic LPs and a 12-inch from the eBay list, with the grade and the eBay price. The named copies were on the 30 November 2026 report and were still listed at those prices on 1 December 2026.
 
-Later notes will cover the £10 crate and the 12-inch singles on the same list. The [shop](/shop) is the live crate.
+The [shop](/shop) is the live crate.

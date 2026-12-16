@@ -3,7 +3,6 @@ import blog from "./copy/blog.md?raw";
 import contact from "./copy/contact.md?raw";
 import ebay from "./copy/ebay.md?raw";
 import feedback from "./copy/feedback.md?raw";
-import post1 from "./copy/post-1.md?raw";
 import privacy from "./copy/privacy.md?raw";
 import checkoutCancel from "./copy/checkout-cancel.md?raw";
 import checkoutSuccess from "./copy/checkout-success.md?raw";
@@ -43,22 +42,42 @@ export const INFO_PAGES: readonly InfoCopy[] = [
   page("checkout-cancel", checkoutCancel),
 ];
 
-const firstPost = PUBLISHED_POSTS[0];
-if (!firstPost) throw new Error("missing post");
+const postMarkdown = import.meta.glob<string>("./copy/post-*.md", {
+  query: "?raw",
+  import: "default",
+  eager: true,
+});
 
-export const DRAFT_POST = {
-  slug: firstPost.slug,
-  title: firstPost.title,
-  description: firstPost.description,
-  draft: false,
-  body: post1,
+function postBody(file: string): string {
+  const body = postMarkdown[`./copy/${file}`] ?? postMarkdown[`./copy/${file}?raw`];
+  if (typeof body !== "string") {
+    throw new Error(`Missing markdown for ${file}. Found: ${Object.keys(postMarkdown).join(", ")}`);
+  }
+  return body;
+}
+
+export type PostCopy = {
+  slug: string;
+  title: string;
+  description: string;
+  body: string;
 };
+
+const ALL_POSTS: readonly PostCopy[] = PUBLISHED_POSTS.map((post) => ({
+  slug: post.slug,
+  title: post.title,
+  description: post.description,
+  body: postBody(post.file),
+}));
+
+export function publishedPosts(): PostCopy[] {
+  return [...ALL_POSTS];
+}
+
+export function postBySlug(slug: string): PostCopy | undefined {
+  return ALL_POSTS.find((post) => post.slug === slug);
+}
 
 export function infoById(id: string): InfoCopy | undefined {
   return INFO_PAGES.find((item) => item.id === id);
-}
-
-/** Drafts stay out of the index, the nav and the sitemap. */
-export function publishedPosts(): { slug: string; title: string; description: string; body: string }[] {
-  return DRAFT_POST.draft ? [] : [{ slug: DRAFT_POST.slug, title: DRAFT_POST.title, description: DRAFT_POST.description, body: DRAFT_POST.body }];
 }
