@@ -32,27 +32,60 @@ describe("content pages", () => {
     const html = renderMarkdown("[Shipping](/shipping)\n\n| Service | Price |\n| --- | --- |\n| InPost | £2.70 |");
     assert.match(html, /href="\/shipping\/"/);
     assert.match(html, /<td>InPost<\/td>/);
-    const published = PUBLISHED_POSTS[0];
-    assert.ok(published);
-    const path = `/blog/${published.slug}/`;
+    const electronic = PUBLISHED_POSTS.find(
+      (item) => item.slug === "electronic-vinyl-east-midlands-tangerine-dream-kraftwerk-gottsching",
+    );
+    assert.ok(electronic);
+    const path = `/blog/${electronic.slug}/`;
     const map = sitemapXml(["/", "/about/", path, "/record/1/"]);
     assert.match(map, new RegExp(`stratosfearrecords.com${path.replaceAll("/", "\\/")}`));
     assert.match(map, /stratosfearrecords.com\/about\//);
     const article = JSON.stringify(articleJsonLd({
-      headline: published.headline,
-      description: published.description,
+      headline: electronic.headline,
+      description: electronic.description,
       path,
-      datePublished: published.datePublished,
+      datePublished: electronic.datePublished,
     }));
     assert.match(article, /"@type":"Article"/);
     assert.match(article, /Tangerine Dream/);
     const crumbs = JSON.stringify(breadcrumbJsonLd([
       { name: "Home", path: "/" },
       { name: "Blog", path: "/blog/" },
-      { name: published.title, path },
+      { name: electronic.title, path },
     ]));
     assert.match(crumbs, /BreadcrumbList/);
     assert.match(crumbs, /stratosfearrecords.com\/blog\//);
+
+    const soul = PUBLISHED_POSTS.find((item) => item.slug === "soul-vinyl-records-uk");
+    assert.ok(soul);
+    assert.equal(PUBLISHED_POSTS[0]?.slug, "soul-vinyl-records-uk");
+    assert.equal(soul.file, "post-2.md");
+    assert.equal(soul.datePublished, "2026-12-16");
+    const soulCopy = await readFile(new URL("post-2.md", copyDir), "utf8");
+    assert.match(soulCopy, new RegExp(`^# ${soul.headline}`));
+    const soulPath = `/blog/${soul.slug}/`;
+    const soulMap = sitemapXml(["/", "/about/", soulPath, "/record/1/"]);
+    assert.match(soulMap, /stratosfearrecords\.com\/blog\/soul-vinyl-records-uk\//);
+    const soulArticle = JSON.stringify(articleJsonLd({
+      headline: soul.headline,
+      description: soul.description,
+      path: soulPath,
+      datePublished: soul.datePublished,
+    }));
+    assert.match(soulArticle, /"@type":"Article"/);
+    assert.match(soulArticle, /Curtis Mayfield/);
+    assert.match(soulArticle, /Soul vinyl records UK/);
+    const soulCrumbs = JSON.stringify(breadcrumbJsonLd([
+      { name: "Home", path: "/" },
+      { name: "Blog", path: "/blog/" },
+      { name: soul.title, path: soulPath },
+    ]));
+    assert.match(soulCrumbs, /BreadcrumbList/);
+    assert.match(soulCrumbs, /soul-vinyl-records-uk/);
+    const blog = await readFile(new URL("blog.md", copyDir), "utf8");
+    const soulLink = blog.indexOf("/blog/soul-vinyl-records-uk");
+    const electronicLink = blog.indexOf("/blog/electronic-vinyl-east-midlands-tangerine-dream-kraftwerk-gottsching");
+    assert.ok(soulLink >= 0 && electronicLink > soulLink);
   });
 
   it("routes content paths and keeps the swipe landing", () => {
@@ -64,6 +97,9 @@ describe("content pages", () => {
     const record = parseLocation("/record/168883848586/", "");
     assert.deepEqual(record, { name: "record", id: "168883848586" });
     assert.equal(parseLocation("/blog/electronic-vinyl-east-midlands-tangerine-dream-kraftwerk-gottsching/", "").name, "post");
+    const soulRoute = parseLocation("/blog/soul-vinyl-records-uk/", "");
+    assert.equal(soulRoute.name, "post");
+    assert.equal(soulRoute.name === "post" ? soulRoute.slug : "", "soul-vinyl-records-uk");
   });
 
   it("describes an auction as a current bid and links the shop as an online store", () => {

@@ -9,7 +9,7 @@ import { browsePath, readBrowse, type BrowseState } from "../lib/browse.ts";
 import { toggleAmbient } from "../lib/audio.ts";
 import { navigate, type Route } from "../lib/route.ts";
 import { useCargo, useCatalog } from "../state.tsx";
-import { publishedPosts } from "../content/pages.ts";
+import { postBySlug } from "../content/pages.ts";
 import { InfoPage, PostPage } from "../pages/InfoPage.tsx";
 import { SwipePage } from "../pages/SwipePage.tsx";
 
@@ -129,15 +129,15 @@ export function Vault({ route }: { route: Route }) {
   useEffect(() => {
     const meta =
       route.name === "page" ? PAGE_META[route.page] : route.name === "swipe" && location.pathname.includes("/shop") ? PAGE_META.shop : route.name === "swipe" ? PAGE_META.home : undefined;
-    const post = route.name === "post" ? publishedPosts().find((item) => item.slug === route.slug) : undefined;
+    const published = route.name === "post" ? postBySlug(route.slug) : undefined;
     const recordDescription =
       route.name === "record" && record
         ? `${record.artist} — ${record.title}. ${record.format || "Vinyl"}, grade ${record.grade}, ${priceLine(record)}. Used vinyl packed in Mansfield.`
         : "";
     document.title = meta
       ? meta.title
-      : post
-        ? `${post.title} | Stratosfear Records`
+      : published
+        ? `${published.title} | Stratosfear Records`
         : route.name === "record" && record
           ? `${record.artist} — ${record.title} | Stratosfear Records`
           : route.name === "cargo"
@@ -147,7 +147,7 @@ export function Vault({ route }: { route: Route }) {
               : list
                 ? "The vault — Stratosfear Records"
                 : "Stratosfear Records";
-    const description = meta?.description || post?.description || recordDescription;
+    const description = meta?.description || published?.description || recordDescription;
     if (description) document.querySelector('meta[name="description"]')?.setAttribute("content", description);
   }, [route, list, record]);
 
