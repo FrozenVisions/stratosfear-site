@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { PAGE_META } from "../../../shared/seo.ts";
-import { buyLabel, filterProducts, GENRES, genreLabel, isSortId, pageOf, PRICE_BANDS, priceLine, SORTS } from "../../../shared/types.ts";
+import { buyLabel, filterProducts, GENRES, genreLabel, isSortId, PAGE_SIZE, pageOf, PRICE_BANDS, priceLine, SORTS, type PriceBandId, type SortId } from "../../../shared/types.ts";
 import { BasketPanel } from "../components/BasketPanel.tsx";
 import { Sleeve } from "../components/Sleeve.tsx";
 import { SiteFooter } from "../components/SiteFooter.tsx";
@@ -8,6 +8,7 @@ import { SiteNav } from "../components/SiteNav.tsx";
 import { browsePath, readBrowse, type BrowseState } from "../lib/browse.ts";
 import { toggleAmbient } from "../lib/audio.ts";
 import { navigate, type Route } from "../lib/route.ts";
+import { buildCrate, crateGesture, crateLabel, gestureAxis, stepRecordId, type CrateMove, type GestureAxis } from "../lib/swipe.ts";
 import { useCargo, useCatalog } from "../state.tsx";
 import { postBySlug } from "../content/pages.ts";
 import { InfoPage, PostPage } from "../pages/InfoPage.tsx";
@@ -30,6 +31,10 @@ export function Vault({ route }: { route: Route }) {
   const [sound, setSound] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [photoPick, setPhotoPick] = useState<{ id: string; index: number }>({ id: "", index: 0 });
+  const [crateGenre, setCrateGenre] = useState("any");
+  const [crateBand, setCrateBand] = useState<PriceBandId>("any");
+  const [crateSort, setCrateSort] = useState<SortId>("popular");
+  const [crateIndex, setCrateIndex] = useState(0);
   const sky = readBrowse(location.hash);
   const list = sky.layout === "list";
   const recordId = route.name === "record" ? route.id : null;
@@ -39,6 +44,7 @@ export function Vault({ route }: { route: Route }) {
   const post = route.name === "post" ? route.slug : null;
   const navCurrent = info || (swipe ? "shop" : "");
   const sheetFrom = useRef<"swipe" | "sky">("swipe");
+  const openedFrom = useRef<"crate" | "sky">("sky");
   if (route.name === "swipe") sheetFrom.current = "swipe";
   if (route.name === "home" || route.name === "browse") sheetFrom.current = "sky";
   const record = products.find((item) => item.id === recordId) ?? null;
@@ -59,6 +65,22 @@ export function Vault({ route }: { route: Route }) {
     [products, sky.genre, sky.band, sky.q, sky.format, sky.grade, sky.sort],
   );
   const page = pageOf(matched, sky.page);
+  const crateDeck = useMemo(
+    () => buildCrate(products, { genre: crateGenre, band: crateBand, sort: crateSort }),
+    [products, crateGenre, crateBand, crateSort],
+  );
+  const fromCrate = Boolean(record) && openedFrom.current === "crate";
+  const showCrate = swipe || fromCrate;
+  const detailList = fromCrate ? crateDeck : matched;
+  const detailIndex = record ? detailList.findIndex((item) => item.id === record.id) : -1;
+
+  useEffect(() => {
+    if (crateDeck.length === 0) {
+      if (crateIndex !== 0) setCrateIndex(0);
+      return;
+    }
+    if (crateIndex > crateDeck.length - 1) setCrateIndex(crateDeck.length - 1);
+  }, [crateDeck.length, crateIndex]);
 
   useEffect(() => {
     const id = window.setTimeout(() => setArrived(true), 40);
@@ -79,17 +101,28 @@ export function Vault({ route }: { route: Route }) {
 
   const closeSheet = useRef(closePanel);
   closeSheet.current = closePanel;
+  const stepDetailRef = useRef<(move: CrateMove) => void>(() => {});
   const pull = useRef({ y: 0, top: 0, id: -1 });
+  const detailGesture = useRef({ id: -1, x: 0, y: 0, dx: 0, dy: 0, axis: "none" as GestureAxis });
 
   useEffect(() => {
     if (!record && !cargoOpen) return;
     const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const drawer = document.querySelector<HTMLElement>(".drawer");
-    drawer?.querySelector<HTMLButtonElement>(".drawer-close")?.focus();
+    if (!drawer?.contains(document.activeElement)) {
+      drawer?.querySelector<HTMLButtonElement>(".drawer-close")?.focus();
+    }
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         event.preventDefault();
         closeSheet.current();
+        return;
+      }
+      if ((event.key === "ArrowLeft" || event.key === "ArrowRight") && record) {
+        const tag = document.activeElement?.tagName;
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+        event.preventDefault();
+        stepDetailRef.current(event.key === "ArrowRight" ? "next" : "prev");
         return;
       }
       if (event.key !== "Tab" || !drawer) return;
@@ -110,9 +143,45 @@ export function Vault({ route }: { route: Route }) {
     window.addEventListener("keydown", onKey);
     return () => {
       window.removeEventListener("keydown", onKey);
-      previous?.focus();
+      if (!document.querySelector(".drawer")) previous?.focus();
     };
   }, [record, cargoOpen]);
+
+  function detailPointerDown(event: React.PointerEvent<HTMLElement>) {
+    if ((event.target as HTMLElement).closest("button, a")) return;
+    pullStart(event);
+    if (event.button !== 0) return;
+    detailGesture.current = { id: event.pointerId, x: event.clientX, y: event.clientY, dx: 0, dy: 0, axis: "none" };
+  }
+  function detailPointerMove(event: React.PointerEvent<HTMLElement>) {
+    const g = detailGesture.current;
+    if (g.id !== event.pointerId) return;
+    g.dx = event.clientX - g.x;
+    g.dy = event.clientY - g.y;
+    const axis = gestureAxis(g.dx, g.dy, g.axis);
+    if (axis !== g.axis) {
+      g.axis = axis;
+      if (axis === "x") event.currentTarget.setPointerCapture(event.pointerId);
+    }
+  }
+  function detailPointerUp(event: React.PointerEvent<HTMLElement>) {
+    const g = detailGesture.current;
+    if (g.id !== event.pointerId) {
+      pullEnd(event);
+      return;
+    }
+    const axis = g.axis;
+    const dx = g.dx;
+    const dy = g.dy;
+    g.id = -1;
+    if (axis === "x") {
+      const limit = Math.min(110, Math.max(64, event.currentTarget.offsetWidth * 0.18));
+      const decision = crateGesture(dx, dy, limit);
+      if (decision === "next" || decision === "prev") stepDetailRef.current(decision);
+      return;
+    }
+    pullEnd(event);
+  }
 
   function pullStart(event: React.PointerEvent<HTMLElement>) {
     if (event.pointerType === "mouse") return;
@@ -159,8 +228,29 @@ export function Vault({ route }: { route: Route }) {
   }
 
   function openRecord(id: string) {
+    openedFrom.current = "sky";
     navigate(browsePath(`/record/${encodeURIComponent(id)}`, sky, { layout: list ? "list" : "sky" }));
   }
+
+  function stepDetail(move: CrateMove) {
+    if (!record) return;
+    const records = openedFrom.current === "crate" ? crateDeck : matched;
+    const nextId = stepRecordId(
+      records.map((item) => item.id),
+      record.id,
+      move,
+    );
+    if (!nextId) return;
+    const nextIndex = records.findIndex((item) => item.id === nextId);
+    if (openedFrom.current === "crate") {
+      if (nextIndex >= 0) setCrateIndex(nextIndex);
+      navigate(browsePath(`/record/${encodeURIComponent(nextId)}`, sky, { layout: "sky" }));
+      return;
+    }
+    const nextPage = Math.floor(Math.max(nextIndex, 0) / PAGE_SIZE) + 1;
+    navigate(browsePath(`/record/${encodeURIComponent(nextId)}`, sky, { page: nextPage, layout: list ? "list" : "sky" }));
+  }
+  stepDetailRef.current = stepDetail;
 
   function closePanel() {
     if (sheetFrom.current === "swipe") {
@@ -204,8 +294,32 @@ export function Vault({ route }: { route: Route }) {
         <InfoPage id={info} />
       ) : post ? (
         <PostPage slug={post} />
-      ) : swipe ? (
-        <SwipePage />
+      ) : showCrate ? (
+        <SwipePage
+          deck={crateDeck}
+          index={crateDeck.length === 0 ? 0 : Math.min(crateIndex, crateDeck.length - 1)}
+          genre={crateGenre}
+          band={crateBand}
+          sort={crateSort}
+          onGenre={(value) => {
+            setCrateGenre(value);
+            setCrateIndex(0);
+          }}
+          onBand={(value) => {
+            setCrateBand(value);
+            setCrateIndex(0);
+          }}
+          onSort={(value) => {
+            setCrateSort(value);
+            setCrateIndex(0);
+          }}
+          onIndex={setCrateIndex}
+          onOpen={(id) => {
+            openedFrom.current = "crate";
+            navigate(browsePath(`/record/${encodeURIComponent(id)}`, sky, { layout: "sky" }));
+          }}
+          suspended={Boolean(record)}
+        />
       ) : (
         <main id="content" tabIndex={-1}>
           <header className="topbar">
@@ -234,7 +348,7 @@ export function Vault({ route }: { route: Route }) {
               {list ? "Browse as sky" : "Browse as list"}
             </button>
             <button type="button" className="hud-btn" onClick={() => navigate("/swipe")}>
-              Back to swipe
+              Back to the crate
             </button>
           </div>
           <nav className="constellations" aria-label="Genre constellations">
@@ -362,19 +476,40 @@ export function Vault({ route }: { route: Route }) {
             role="dialog"
             aria-modal="true"
             aria-labelledby="rp-title"
-            onPointerDown={pullStart}
-            onPointerUp={pullEnd}
+            onPointerDown={detailPointerDown}
+            onPointerMove={detailPointerMove}
+            onPointerUp={detailPointerUp}
+            onPointerCancel={detailPointerUp}
           >
             <div className="drawer-bar">
+              {detailIndex >= 0 ? <p className="drawer-count">{crateLabel(detailIndex, detailList.length)}</p> : <span />}
               <button type="button" className="drawer-close" aria-label="Close" onClick={closePanel}>
                 <span aria-hidden="true">×</span>
               </button>
             </div>
             <div className="turntable">
+              <button
+                type="button"
+                className="crate-arrow is-prev"
+                aria-label="Previous record"
+                disabled={detailIndex <= 0}
+                onClick={() => stepDetail("prev")}
+              >
+                <span aria-hidden="true">‹</span>
+              </button>
               <div className="tt-platter">
                 <Sleeve id={record.id} photo={record.photos[photoIndex]} eager sizes="280px" alt={`${record.artist} — ${record.title}, photo ${photoIndex + 1}`} />
               </div>
               <div className="tt-arm" aria-hidden="true" />
+              <button
+                type="button"
+                className="crate-arrow is-next"
+                aria-label="Next record"
+                disabled={detailIndex < 0 || detailIndex >= detailList.length - 1}
+                onClick={() => stepDetail("next")}
+              >
+                <span aria-hidden="true">›</span>
+              </button>
             </div>
             {record.photos.length > 1 ? (
               <ul className="rp-photos" aria-label="Photos of this record">
@@ -444,7 +579,7 @@ export function Vault({ route }: { route: Route }) {
             </div>
             <h2 id="cargo-title">Basket</h2>
             {cargo.records.length === 0 ? (
-              <p className="cargo-empty">Your basket is empty. Swipe a record to the right, or add one from its page.</p>
+              <p className="cargo-empty">Your basket is empty. Add a record from the crate, or from its page.</p>
             ) : (
               <ul className="cargo-list">
                 {cargo.records.map((product) => (
