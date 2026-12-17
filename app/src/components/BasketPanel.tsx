@@ -6,9 +6,8 @@ import { formatPrice, type Product } from "../../../shared/types.ts";
 const API = (import.meta.env.VITE_API_BASE || "").trim().replace(/\/$/, "");
 
 const CHOICES: { id: PostageService; label: string }[] = [
+  { id: "uk-tracked", label: "Royal Mail Tracked 48" },
   { id: "uk-door", label: "InPost store to door" },
-  { id: "uk-locker", label: "InPost locker" },
-  { id: "uk-tracked", label: "Royal Mail Tracked 24" },
   { id: "collect", label: "Collect in Mansfield" },
   { id: "europe", label: "Europe" },
   { id: "americas", label: "Americas" },
@@ -16,7 +15,7 @@ const CHOICES: { id: PostageService; label: string }[] = [
 ];
 
 export function BasketPanel({ records }: { records: Product[] }) {
-  const [service, setService] = useState<PostageService>("uk-door");
+  const [service, setService] = useState<PostageService>("uk-tracked");
   const [code, setCode] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");

@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
+import { combinedPostage } from "../shared/postage.ts";
 import { quoteBasket } from "../shared/basket.ts";
 import { checkoutAllowed, checkoutSessionParams } from "../shared/checkout.ts";
 import { paidItemIds, stripeSignatureHeader } from "../shared/stripe-webhook.ts";
@@ -20,8 +21,8 @@ describe("checkout stays off until the live key is allowed", () => {
     );
     assert.equal(quote.recordsPence, 3000);
     assert.equal(quote.discountPence, 300);
-    assert.equal(quote.postagePence, 520);
-    assert.equal(quote.totalPence, 3220);
+    assert.equal(quote.postagePence, 425);
+    assert.equal(quote.totalPence, 3125);
     const params = checkoutSessionParams(
       [
         { id: "a", title: "One", format: "LP", pricePence: 1000 },
@@ -30,7 +31,7 @@ describe("checkout stays off until the live key is allowed", () => {
       "uk-tracked",
       "sr10",
     );
-    assert.equal(params["shipping_options[0][shipping_rate_data][fixed_amount][amount]"], "520");
+    assert.equal(params["shipping_options[0][shipping_rate_data][fixed_amount][amount]"], "425");
     assert.equal(params.success_url, "https://stratosfearrecords.com/checkout/success/");
     assert.equal(params["payment_method_types"], undefined);
     assert.equal(params["phone_number_collection[enabled]"], "true");
@@ -51,6 +52,23 @@ describe("checkout stays off until the live key is allowed", () => {
     const collect = checkoutSessionParams([{ id: "a", title: "One", format: "LP", pricePence: 1000 }], "collect", "");
     assert.equal(collect["shipping_address_collection[allowed_countries][0]"], undefined);
     assert.equal(collect["phone_number_collection[enabled]"], "true");
+  });
+
+  it("matches eBay's separate postage: Tracked 48 £3.75, InPost £2.70, 50p per extra", () => {
+    const one = ["LP"];
+    const three = ["LP", '7"', "12\""];
+    assert.equal(combinedPostage(one, "uk-tracked").pence, 375);
+    assert.equal(combinedPostage(one, "uk-door").pence, 270);
+    assert.equal(combinedPostage(three, "uk-tracked").pence, 475);
+    assert.equal(combinedPostage(three, "uk-door").pence, 370);
+    assert.equal(combinedPostage(['7"'], "uk-tracked").pence, 375);
+    assert.equal(combinedPostage(['7"', '7"'], "uk-door").pence, 320);
+    assert.equal(combinedPostage(three, "uk-locker").pence, 370);
+    assert.equal(combinedPostage(three, "collect").pence, 0);
+    assert.equal(combinedPostage(one, "europe").pence, 1400);
+    assert.equal(combinedPostage(three, "americas").pence, 2600);
+    assert.equal(combinedPostage(three, "australia").pence, 3600);
+    assert.equal(combinedPostage(['7"', '7"'], "europe").pence, 1700);
   });
 
   it("refuses to open checkout while the flag is off, and refuses a test key", async () => {
@@ -116,5 +134,42 @@ describe("checkout stays off until the live key is allowed", () => {
     const blocked = await app.fetch(new Request("https://shop.test/api/sold", { headers: { origin: "https://example.com" } }));
     assert.equal(blocked.status, 403);
     assert.equal(blocked.headers.get("access-control-allow-origin"), null);
+  });
+});
+
+describe("webhook acknowledges events that are not Stratosfear's", () => {
+  const secret = `whsec_${btoa("stratosfear-webhook-secret")}`;
+  async function deliver(payload: string, header?: string, store = new MemoryStore()) {
+    return createApp(store).fetch(
+      new Request("https://shop.test/api/stripe/webhook", {
+        method: "POST",
+        headers: { "stripe-signature": header ?? (await stripeSignatureHeader(payload, secret)) },
+        body: payload,
+      }),
+      { STRIPE_WEBHOOK_SECRET: secret },
+    );
+  }
+
+  it("returns 200 and fulfils nothing for a Whole Lotta Vinyl checkout session", async () => {
+    const store = new MemoryStore();
+    const payload = JSON.stringify({
+      type: "checkout.session.completed",
+      data: { object: { payment_status: "paid", metadata: { cart: "[]", courier_carrier: "Royal Mail" } } },
+    });
+    const response = await deliver(payload, undefined, store);
+    assert.equal(response.status, 200);
+    assert.deepEqual(await response.json(), { received: true, fulfilled: false });
+    assert.deepEqual(await store.listSold(), []);
+  });
+
+  it("returns 200 for an event type it does not use", async () => {
+    const response = await deliver(JSON.stringify({ type: "charge.succeeded", data: { object: {} } }));
+    assert.equal(response.status, 200);
+  });
+
+  it("still returns 400 for a bad or missing signature", async () => {
+    const payload = JSON.stringify({ type: "checkout.session.completed", data: { object: { payment_status: "paid", metadata: { item_ids: "1" } } } });
+    assert.equal((await deliver(payload, `t=${Math.floor(Date.now() / 1000)},v1=${"0".repeat(64)}`)).status, 400);
+    assert.equal((await deliver(payload, "")).status, 400);
   });
 });

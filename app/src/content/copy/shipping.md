@@ -4,22 +4,14 @@ Postage on this shop matches the eBay listings. The basket, when checkout is on,
 
 The sister shop, [Whole Lotta Vinyl](https://www.wholelottavinyl.com/shipping), has its own checkout: InPost to the door and Royal Mail Tracked 24 only, free UK postage when the records reach £40, and free local delivery within 30 miles of NG18 4RB on orders of £50 or more. Orders there that are placed before 2pm, Monday to Friday, usually go the next working day. Those offers are not added on this eBay rate card. This shop still dispatches within one working day.
 
-## UK — LPs, 12" singles and box sets
+## UK
+
+Postage is charged separately from the record, the same as on eBay. It is the same for LPs, 12" singles, box sets and 7" singles.
 
 | Service | Price |
 | --- | --- |
+| Royal Mail Tracked 48 (the default) | £3.75 for the first record, then 50p per extra record |
 | InPost store to door | £2.70 for the first record, then 50p per extra record |
-| InPost locker | £3.40 for the first record, then 50p per extra record |
-| Royal Mail Tracked 24 | £4.70 for the first record, then 50p per extra record |
-| Collection in person (Mansfield) | Free, by appointment |
-
-## UK — 7" singles
-
-| Service | Price |
-| --- | --- |
-| InPost store to door | £2.70 for the first record, then 50p per extra record |
-| InPost locker | £3.50 for the first record, then 50p per extra record |
-| Royal Mail Tracked 24 | £3.80 for the first record, then 50p per extra record |
 | Collection in person (Mansfield) | Free, by appointment |
 
 If you are in Nottingham, Derby, Leicester, Lincoln or elsewhere in the East Midlands, those are the same tracked options, or you can collect in Mansfield.
