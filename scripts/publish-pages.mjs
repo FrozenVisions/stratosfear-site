@@ -131,6 +131,11 @@ for (const [id, folder] of [
   paths.push(meta.path);
 }
 
+const lastmodByPath = {};
+for (const post of PUBLISHED_POSTS) {
+  lastmodByPath[`/blog/${post.slug}/`] = post.datePublished;
+}
+
 for (const post of PUBLISHED_POSTS) {
   const file = new URL(post.file, copyDir);
   const markdown = await readFile(file, "utf8");
@@ -183,7 +188,7 @@ for (const product of stock) {
   paths.push(`/record/${product.id}/`);
 }
 
-await writeFile(new URL("../sitemap.xml", import.meta.url), sitemapXml(paths));
+await writeFile(new URL("../sitemap.xml", import.meta.url), sitemapXml(paths, lastmodByPath));
 await writeFile(
   new URL("../robots.txt", import.meta.url),
   `User-agent: *\nAllow: /\nSitemap: ${absoluteUrl("/sitemap.xml")}\n`,
