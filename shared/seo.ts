@@ -243,9 +243,16 @@ export function breadcrumbJsonLd(items: { name: string; path: string }[]): unkno
   };
 }
 
-export function sitemapXml(paths: readonly string[]): string {
+export function sitemapXml(
+  paths: readonly string[],
+  lastmodByPath: Readonly<Record<string, string>> = {},
+): string {
   const urls = paths
-    .map((path) => `  <url><loc>${absoluteUrl(path)}</loc></url>`)
+    .map((path) => {
+      const lastmod = lastmodByPath[path];
+      const mod = lastmod ? `<lastmod>${lastmod}</lastmod>` : "";
+      return `  <url><loc>${absoluteUrl(path)}</loc>${mod}</url>`;
+    })
     .join("\n");
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
 }

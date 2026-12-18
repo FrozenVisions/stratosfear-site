@@ -56,9 +56,60 @@ describe("content pages", () => {
     assert.match(crumbs, /BreadcrumbList/);
     assert.match(crumbs, /stratosfearrecords.com\/blog\//);
 
+    const jazz = PUBLISHED_POSTS.find((item) => item.slug === "jazz-vinyl-records-uk");
+    assert.ok(jazz);
+    assert.equal(PUBLISHED_POSTS[0]?.slug, "jazz-vinyl-records-uk");
+    assert.equal(jazz.file, "post-3.md");
+    assert.equal(jazz.datePublished, "2026-12-18");
+    assert.match(jazz.title, /jazz vinyl records UK/);
+    assert.match(jazz.headline, /jazz vinyl records UK/);
+    assert.match(jazz.description, /jazz vinyl records UK/);
+    const jazzCopy = await readFile(new URL("post-3.md", copyDir), "utf8");
+    assert.match(jazzCopy, new RegExp(`^# ${jazz.headline}`));
+    assert.match(jazzCopy, /^## .*jazz vinyl records UK/m);
+    for (const id of [
+      "168876659426",
+      "168883870754",
+      "168880295737",
+      "168876695628",
+      "168897776482",
+      "168743534285",
+      "168871672242",
+      "168855539148",
+      "168824176355",
+      "168741845127",
+      "168897776545",
+    ]) {
+      assert.match(jazzCopy, new RegExp(`/record/${id}/`));
+    }
+    assert.equal(jazzCopy.toLowerCase().includes("wholelottavinyl"), false);
+    assert.equal(/buyback/i.test(jazzCopy), false);
+    assert.equal(jazzCopy.includes("£"), false);
+    const jazzWords = jazzCopy.split(/\s+/).filter(Boolean).length;
+    assert.ok(jazzWords >= 1100 && jazzWords <= 1350, `jazz post is ${jazzWords} words`);
+    const jazzPath = `/blog/${jazz.slug}/`;
+    const jazzMap = sitemapXml(["/", jazzPath], { [jazzPath]: jazz.datePublished });
+    assert.match(jazzMap, /stratosfearrecords\.com\/blog\/jazz-vinyl-records-uk\/<\/loc><lastmod>2026-12-18<\/lastmod>/);
+    const jazzArticle = JSON.stringify(articleJsonLd({
+      headline: jazz.headline,
+      description: jazz.description,
+      path: jazzPath,
+      datePublished: jazz.datePublished,
+    }));
+    assert.match(jazzArticle, /"@type":"Article"/);
+    assert.match(jazzArticle, /jazz vinyl records UK/);
+    assert.match(jazzArticle, /2026-12-18/);
+    const jazzCrumbs = JSON.stringify(breadcrumbJsonLd([
+      { name: "Home", path: "/" },
+      { name: "Blog", path: "/blog/" },
+      { name: jazz.title, path: jazzPath },
+    ]));
+    assert.match(jazzCrumbs, /BreadcrumbList/);
+    assert.match(jazzCrumbs, /jazz-vinyl-records-uk/);
+
     const soul = PUBLISHED_POSTS.find((item) => item.slug === "soul-vinyl-records-uk");
     assert.ok(soul);
-    assert.equal(PUBLISHED_POSTS[0]?.slug, "soul-vinyl-records-uk");
+    assert.equal(PUBLISHED_POSTS[1]?.slug, "soul-vinyl-records-uk");
     assert.equal(soul.file, "post-2.md");
     assert.equal(soul.datePublished, "2026-12-16");
     const soulCopy = await readFile(new URL("post-2.md", copyDir), "utf8");
@@ -83,9 +134,10 @@ describe("content pages", () => {
     assert.match(soulCrumbs, /BreadcrumbList/);
     assert.match(soulCrumbs, /soul-vinyl-records-uk/);
     const blog = await readFile(new URL("blog.md", copyDir), "utf8");
+    const jazzLink = blog.indexOf("/blog/jazz-vinyl-records-uk");
     const soulLink = blog.indexOf("/blog/soul-vinyl-records-uk");
     const electronicLink = blog.indexOf("/blog/electronic-vinyl-east-midlands-tangerine-dream-kraftwerk-gottsching");
-    assert.ok(soulLink >= 0 && electronicLink > soulLink);
+    assert.ok(jazzLink >= 0 && soulLink > jazzLink && electronicLink > soulLink);
   });
 
   it("routes content paths and keeps the swipe landing", () => {
@@ -100,6 +152,9 @@ describe("content pages", () => {
     const soulRoute = parseLocation("/blog/soul-vinyl-records-uk/", "");
     assert.equal(soulRoute.name, "post");
     assert.equal(soulRoute.name === "post" ? soulRoute.slug : "", "soul-vinyl-records-uk");
+    const jazzRoute = parseLocation("/blog/jazz-vinyl-records-uk/", "");
+    assert.equal(jazzRoute.name, "post");
+    assert.equal(jazzRoute.name === "post" ? jazzRoute.slug : "", "jazz-vinyl-records-uk");
   });
 
   it("describes an auction as a current bid and links the shop as an online store", () => {
