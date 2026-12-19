@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { cardPhoto } from "../../../shared/images.ts";
 import { PAGE_META } from "../../../shared/seo.ts";
 import { buyLabel, filterProducts, GENRES, genreLabel, isSortId, PAGE_SIZE, pageOf, PRICE_BANDS, priceLine, SORTS, type PriceBandId, type SortId } from "../../../shared/types.ts";
 import { BasketPanel } from "../components/BasketPanel.tsx";
@@ -35,7 +36,7 @@ export function Vault({ route }: { route: Route }) {
   const [crateBand, setCrateBand] = useState<PriceBandId>("any");
   const [crateSort, setCrateSort] = useState<SortId>("popular");
   const [crateIndex, setCrateIndex] = useState(0);
-  const sky = readBrowse(location.hash);
+  const sky = readBrowse(location.hash, location.search);
   const list = sky.layout === "list";
   const recordId = route.name === "record" ? route.id : null;
   const cargoOpen = route.name === "cargo";
@@ -262,6 +263,9 @@ export function Vault({ route }: { route: Route }) {
 
   return (
     <div className={`${arrived ? "vault is-here" : "vault is-arriving"}${list ? " is-list" : ""}`}>
+      <a className="skip-link" href="#content">
+        Skip to content
+      </a>
       <div className="phone-bar">
         <button
           type="button"
@@ -437,7 +441,12 @@ export function Vault({ route }: { route: Route }) {
                     }}
                   >
                     <span className="planet-vis">
-                      <Sleeve id={product.id} photo={product.photos[0]} eager={index === 0} alt="" />
+                      <Sleeve
+                        id={product.id}
+                        photo={product.photos[0]}
+                        eager={index === 0}
+                        alt={`${product.artist} — ${product.title}`}
+                      />
                     </span>
                     <span className="planet-meta">
                       <span className="artist">{product.artist}</span>
@@ -522,7 +531,7 @@ export function Vault({ route }: { route: Route }) {
                       aria-pressed={index === photoIndex}
                       onClick={() => setPhotoPick({ id: record.id, index })}
                     >
-                      <img src={url} alt="" width={56} height={56} loading="lazy" decoding="async" />
+                      <img src={cardPhoto(url)} alt="" width={56} height={56} loading="lazy" decoding="async" />
                     </button>
                   </li>
                 ))}
@@ -584,7 +593,7 @@ export function Vault({ route }: { route: Route }) {
               <ul className="cargo-list">
                 {cargo.records.map((product) => (
                   <li key={product.id}>
-                    <Sleeve id={product.id} photo={product.photos[0]} sizes="56px" alt="" />
+                    <Sleeve id={product.id} photo={product.photos[0]} sizes="56px" alt={`${product.artist} — ${product.title}`} />
                     <p className="cargo-item-title">
                       <strong>{product.title}</strong>
                       <span>{product.artist}</span>

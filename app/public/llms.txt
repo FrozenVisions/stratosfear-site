@@ -1,0 +1,32 @@
+# Stratosfear Records
+
+> Independent vinyl records shop from Mansfield, UK. Used records for buying and collecting, packed in Mansfield and posted tracked.
+
+Stratosfear Records is the online shopfront for used vinyl sold by Chris Faulkes t/a WholelottaVinyl. The shelves are the seller's active eBay listings from £10. There is no walk-in shop.
+
+## Facts
+
+- Name: Stratosfear Records
+- Legal name: Chris Faulkes t/a WholelottaVinyl
+- Place: 33 Lichfield Lane, Mansfield, Nottinghamshire, NG18 4RB, United Kingdom
+- Email: chris@wholelottavinyl.co.uk
+- Phone: 07517 214483
+- Focus: buying and collecting used vinyl records
+- Collection: free, by appointment, Monday to Friday, 10:00 to 20:00
+- Dispatch: within one working day
+- UK postage: from £2.70 InPost store to door for the first LP, 12 inch single or box set
+- Returns: 60 days from delivery, plus the statutory 14-day right to cancel
+- Sister shop: https://www.wholelottavinyl.com/
+- eBay shop: https://www.ebay.co.uk/str/wholelottavinyl
+
+## Pages
+
+- [Home](https://stratosfearrecords.com/): used vinyl records from Mansfield
+- [Shop](https://stratosfearrecords.com/shop/): live crate of used LPs and singles
+- [About](https://stratosfearrecords.com/about/): who runs the shop and how copies are prepared
+- [Shipping](https://stratosfearrecords.com/shipping/): UK, international and collection rates
+- [Returns](https://stratosfearrecords.com/returns/): 60-day returns and the 14-day right to cancel
+- [Contact](https://stratosfearrecords.com/contact/): email and phone
+- [Blog](https://stratosfearrecords.com/blog/): buyer guides
+- [llms.txt](https://stratosfearrecords.com/llms.txt): this file
+- [RSS](https://stratosfearrecords.com/rss.xml): blog feed

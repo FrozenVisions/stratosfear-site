@@ -15,3 +15,9 @@ Used soul LPs from the 15 December 2026 eBay list: The Temptations, Four Tops, S
 Used electronic LPs and a 12-inch from the eBay list, with the grade and the eBay price. The named copies were on the 30 November 2026 report and were still listed at those prices on 1 December 2026.
 
 The [shop](/shop) is the live crate.
+
+## Questions
+
+### What is on the Stratosfear blog?
+
+Short buyer guides to used records on the Stratosfear shelves: what is in the crate, what to check before you buy, and how to look after a record once it arrives.

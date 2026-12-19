@@ -16,3 +16,13 @@ Chris Faulkes t/a WholelottaVinyl
 33 Lichfield Lane, Mansfield, Nottinghamshire, NG18 4RB
 
 The same promise is on [Whole Lotta Vinyl's returns page](https://www.wholelottavinyl.com/returns). Postage rates for this shop are on the [Shipping](/shipping) page.
+
+## Questions
+
+### How long do I have to return a record?
+
+You have 60 days from delivery to return a record. Email within 60 days and a free prepaid UK return label is sent, for a change of mind as well as a fault.
+
+### Do I also have a 14-day right to cancel?
+
+Yes. The statutory 14-day right to cancel still applies. The 60-day window is in addition to that right and does not affect statutory rights.

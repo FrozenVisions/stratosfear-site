@@ -70,7 +70,16 @@ export function SpaceBackdrop() {
 
   return (
     <div className="space-scene" aria-hidden="true">
-      <img className="space-sky" src={`${base}img/strata-sky.webp`} alt="" />
+      <img
+        className="space-sky"
+        src={`${base}img/strata-sky-800.webp`}
+        srcSet={`${base}img/strata-sky-800.webp 800w, ${base}img/strata-sky.webp 1800w`}
+        sizes="100vw"
+        width={1800}
+        height={1800}
+        alt=""
+        decoding="async"
+      />
       <canvas ref={canvasRef} className="space-twinkle" />
       {PLANETS.map(([place, file]) => (
         <img key={place} className={`space-planet ${place}`} src={`${base}img/${file}`} alt="" />
