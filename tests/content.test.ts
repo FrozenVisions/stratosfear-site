@@ -134,6 +134,7 @@ describe("content pages", () => {
     const org = JSON.stringify(organizationJsonLd());
     assert.match(org, /stratosfearrecords.com/);
     assert.match(org, /OnlineStore/);
+    assert.match(org, /MusicStore/);
     assert.match(org, /Chris Faulkes t\/a WholelottaVinyl/);
     assert.match(org, /merchantReturnDays":60/);
     assert.match(org, /tiktok.com\/@wholelottavinylstore/);

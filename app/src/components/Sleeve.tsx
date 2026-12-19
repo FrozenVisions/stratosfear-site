@@ -1,3 +1,5 @@
+import { cardPhoto, ebaySrcSet } from "../../../shared/images.ts";
+
 export function Sleeve({
   id,
   photo,
@@ -12,11 +14,14 @@ export function Sleeve({
   alt?: string;
 }) {
   if (photo) {
+    const src = cardPhoto(photo);
+    const srcSet = ebaySrcSet(photo);
     return (
       <img
         className="sleeve"
         data-id={id}
-        src={photo}
+        src={src}
+        srcSet={srcSet}
         alt={alt}
         width={320}
         height={320}

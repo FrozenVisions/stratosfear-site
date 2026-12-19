@@ -58,3 +58,17 @@ Email [chris@wholelottavinyl.co.uk](mailto:chris@wholelottavinyl.co.uk) or call 
 ## Collection appointments
 
 Collection is by appointment, Monday to Friday, 10:00–20:00. These hours are for click and collect, not a walk-in shop.
+
+## Questions
+
+### How much is UK vinyl postage?
+
+For LPs, 12 inch singles and box sets, InPost store to door is £2.70 for the first record, then 50p per extra record. InPost locker is £3.40, then 50p. Royal Mail Tracked 24 is £4.70, then 50p.
+
+### Can I collect in Mansfield?
+
+Yes. Collection in Mansfield is free, by appointment, Monday to Friday, 10:00 to 20:00.
+
+### When do you dispatch?
+
+Orders are dispatched within one working day.

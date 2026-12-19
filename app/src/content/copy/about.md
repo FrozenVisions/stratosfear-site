@@ -22,3 +22,17 @@ Chris Faulkes t/a WholelottaVinyl
 [07517 214483](tel:+447517214483)
 
 The sister shop, with its own website catalogue, is [wholelottavinyl.com](https://www.wholelottavinyl.com/).
+
+## Questions
+
+### Is Stratosfear Records a walk-in shop?
+
+No. Stratosfear Records is an online used vinyl shop in Mansfield. Click and collect is by appointment, Monday to Friday, 10:00 to 20:00.
+
+### Who runs the shop?
+
+Chris Faulkes t/a WholelottaVinyl, 33 Lichfield Lane, Mansfield, Nottinghamshire, NG18 4RB. Email chris@wholelottavinyl.co.uk or call 07517 214483.
+
+### How is a copy prepared?
+
+Each record is a used copy, visually graded to the Goldmine standard, cleaned on a Pro-Ject VC-S3, sleeved, and packed in Mansfield.

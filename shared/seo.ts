@@ -98,11 +98,13 @@ export function organizationJsonLd(): unknown {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": ["Organization", "OnlineStore", "LocalBusiness", "RecordStore"],
+        "@type": ["Organization", "OnlineStore", "LocalBusiness", "MusicStore", "RecordStore"],
         "@id": `${site}/#organization`,
         name: "Stratosfear Records",
         legalName: LEGAL_NAME,
         url: `${site}/`,
+        logo: absoluteUrl("/img/logo.webp"),
+        image: absoluteUrl("/img/og.jpg"),
         email: "chris@wholelottavinyl.co.uk",
         telephone: "+447517214483",
         address: {
@@ -140,7 +142,7 @@ export function organizationJsonLd(): unknown {
         publisher: { "@id": `${site}/#organization` },
         potentialAction: {
           "@type": "SearchAction",
-          target: `${site}/?q={search_term_string}`,
+          target: `${site}/shop/?q={search_term_string}`,
           "query-input": "required name=search_term_string",
         },
       },
@@ -225,7 +227,7 @@ export function articleJsonLd(article: {
       "@type": "Organization",
       "@id": `${SITE_ORIGIN}/#organization`,
       name: "Stratosfear Records",
-      logo: { "@type": "ImageObject", url: absoluteUrl("/img/logo.png") },
+      logo: { "@type": "ImageObject", url: absoluteUrl("/img/logo.webp") },
     },
   };
 }

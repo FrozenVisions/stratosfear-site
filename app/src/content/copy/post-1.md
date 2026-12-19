@@ -1,5 +1,7 @@
 # Electronic Vinyl For Sale In The East Midlands: A Buyer's Guide To Tangerine Dream, Kraftwerk And Göttsching (From Mansfield)
 
+Stratosfear Records sells used electronic vinyl packed in Mansfield, including Tangerine Dream, Kraftwerk and Göttsching copies checked on the eBay list and posted across the East Midlands.
+
 Used electronic vinyl for sale from Mansfield: Tangerine Dream, Kraftwerk and Göttsching, checked on the 30 November 2026 eBay list, posted across the East Midlands.
 
 If you live in Nottingham, Derby, Leicester, Lincoln or Mansfield, you do not need a walk-in record shop to find used electronic LPs. Stratosfear Records packs from Mansfield and posts tracked across the East Midlands, the rest of the UK, and worldwide. On 30 November 2026 the eBay active list for this shop held 855 used records, priced from £10 to £250. This guide is a buyer's tour of the electronic titles on that list — Tangerine Dream, Kraftwerk, Manuel Göttsching, and a handful of related albums — with the grade, catalogue number and eBay price as they were listed that day.
@@ -93,3 +95,13 @@ The six Tangerine Dream titles, *E2-E4*, the Kraftwerk 12-inch and the other alb
 If you are shopping from the East Midlands, start with the swipe view in the [shop](/shop), or come and collect in Mansfield. If a copy has already sold, it will not be offered again as the same listing.
 
 Browse the crates? [Shop the records](/shop).
+
+## Questions
+
+### Can I buy used electronic vinyl from Mansfield?
+
+Yes. Stratosfear Records packs used electronic LPs and 12 inch singles in Mansfield and posts tracked across the East Midlands, the rest of the UK, and worldwide.
+
+### What should I check before buying electronic vinyl?
+
+Start with the catalogue number, read both halves of the grade, and check the format line, especially for boxes and multi-LP sets.
