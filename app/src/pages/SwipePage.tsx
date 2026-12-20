@@ -194,11 +194,11 @@ export function SwipePage({
   const held = current ? cargo.ids.includes(current.id) : false;
 
   return (
-    <section className="swipe" aria-labelledby="swipe-title">
+    <main className="swipe" id="content" tabIndex={-1} aria-labelledby="swipe-title">
       <div className="swipe-bay">
-        <h2 id="swipe-title" className="sr-only">
-          Records
-        </h2>
+        <h1 id="swipe-title" className="sr-only">
+          Stratosfear Records shop
+        </h1>
         <button type="button" className="hud-btn explore-sky" onClick={() => navigate("/sky")}>
           Explore the sky
         </button>
@@ -278,7 +278,7 @@ export function SwipePage({
                     photo={current.photos[0]}
                     eager
                     sizes="(max-width: 760px) 88vw, 420px"
-                    alt=""
+                    alt={`${current.artist} — ${current.title}`}
                   />
                 </div>
                 <div className="crate-band">
@@ -376,6 +376,6 @@ export function SwipePage({
           </div>
         </div>
       ) : null}
-    </section>
+    </main>
   );
 }

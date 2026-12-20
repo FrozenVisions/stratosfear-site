@@ -38,7 +38,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git rm -rf --ignore-unmatch featured
-          git add -A index.html assets img sleeves ebay-active.json .nojekyll sitemap.xml robots.txt CNAME about contact feedback shipping blog ebay terms privacy returns shop record checkout
+          git add -A index.html assets img sleeves ebay-active.json .nojekyll sitemap.xml robots.txt llms.txt rss.xml CNAME about contact feedback shipping blog ebay terms privacy returns shop record checkout
+          git add -A -- '*.txt'
           git rm -f --ignore-unmatch stock.json
           if git diff --cached --quiet; then
             echo "Build output matches main."
