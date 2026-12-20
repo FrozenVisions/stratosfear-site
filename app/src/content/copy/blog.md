@@ -2,6 +2,12 @@
 
 Short buyer guides to the used records on the Stratosfear shelves: what is in the crate, what to check before you buy, and how to look after a record once it arrives. Posts only name records that were on the eBay active list on the date the post gives, and link to each record's page in the shop.
 
+## Folk vinyl records UK
+
+[folk vinyl records UK: grades, pressings and the copies on the shelf](/blog/folk-vinyl-records-uk)
+
+Used folk, folk-rock and singer-songwriter LPs from the 19 December 2026 eBay list: Martin Carthy, Alan Stivell, Allan Taylor, Bernard Wrigley, The Byrds, Simon & Garfunkel and Crosby Nash, with the grade and catalogue number of each copy.
+
 ## Jazz vinyl records UK
 
 [jazz vinyl records UK: pressings, grading and what is on the shelves](/blog/jazz-vinyl-records-uk)

@@ -56,9 +56,58 @@ describe("content pages", () => {
     assert.match(crumbs, /BreadcrumbList/);
     assert.match(crumbs, /stratosfearrecords.com\/blog\//);
 
+    const folk = PUBLISHED_POSTS.find((item) => item.slug === "folk-vinyl-records-uk");
+    assert.ok(folk);
+    assert.equal(PUBLISHED_POSTS[0]?.slug, "folk-vinyl-records-uk");
+    assert.equal(folk.file, "post-4.md");
+    assert.equal(folk.datePublished, "2026-12-20");
+    assert.match(folk.title, /folk vinyl records UK/);
+    assert.match(folk.headline, /folk vinyl records UK/);
+    assert.match(folk.description, /folk vinyl records UK/);
+    assert.ok(`${folk.title} | Stratosfear Records`.length <= 60);
+    assert.ok(folk.description.length <= 155);
+    const folkCopy = await readFile(new URL("post-4.md", copyDir), "utf8");
+    assert.match(folkCopy, new RegExp(`^# ${folk.headline}`));
+    assert.match(folkCopy, /^## .*folk vinyl records UK/m);
+    assert.match(folkCopy, /19 December 2026/);
+    for (const id of [
+      "168888999081",
+      "168872854694",
+      "168876684949",
+      "168897777927",
+      "168872854677",
+      "168897777937",
+      "168872854712",
+    ]) {
+      assert.match(folkCopy, new RegExp(`/record/${id}/`));
+    }
+    assert.equal(folkCopy.toLowerCase().includes("wholelottavinyl"), false);
+    assert.equal(/buyback|trade-in|valuation|sell your/i.test(folkCopy), false);
+    assert.equal(folkCopy.includes("£"), false);
+    assert.equal(/first pressing/i.test(folkCopy), true);
+    const folkPath = `/blog/${folk.slug}/`;
+    const folkMap = sitemapXml(["/", folkPath], { [folkPath]: folk.datePublished });
+    assert.match(folkMap, /stratosfearrecords\.com\/blog\/folk-vinyl-records-uk\/<\/loc><lastmod>2026-12-20<\/lastmod>/);
+    const folkArticle = JSON.stringify(articleJsonLd({
+      headline: folk.headline,
+      description: folk.description,
+      path: folkPath,
+      datePublished: folk.datePublished,
+    }));
+    assert.match(folkArticle, /"@type":"Article"/);
+    assert.match(folkArticle, /folk vinyl records UK/);
+    assert.match(folkArticle, /2026-12-20/);
+    const folkCrumbs = JSON.stringify(breadcrumbJsonLd([
+      { name: "Home", path: "/" },
+      { name: "Blog", path: "/blog/" },
+      { name: folk.title, path: folkPath },
+    ]));
+    assert.match(folkCrumbs, /BreadcrumbList/);
+    assert.match(folkCrumbs, /folk-vinyl-records-uk/);
+
     const jazz = PUBLISHED_POSTS.find((item) => item.slug === "jazz-vinyl-records-uk");
     assert.ok(jazz);
-    assert.equal(PUBLISHED_POSTS[0]?.slug, "jazz-vinyl-records-uk");
+    assert.equal(PUBLISHED_POSTS[1]?.slug, "jazz-vinyl-records-uk");
     assert.equal(jazz.file, "post-3.md");
     assert.equal(jazz.datePublished, "2026-12-18");
     assert.match(jazz.title, /jazz vinyl records UK/);
@@ -109,7 +158,7 @@ describe("content pages", () => {
 
     const soul = PUBLISHED_POSTS.find((item) => item.slug === "soul-vinyl-records-uk");
     assert.ok(soul);
-    assert.equal(PUBLISHED_POSTS[1]?.slug, "soul-vinyl-records-uk");
+    assert.equal(PUBLISHED_POSTS[2]?.slug, "soul-vinyl-records-uk");
     assert.equal(soul.file, "post-2.md");
     assert.equal(soul.datePublished, "2026-12-16");
     const soulCopy = await readFile(new URL("post-2.md", copyDir), "utf8");
@@ -134,10 +183,11 @@ describe("content pages", () => {
     assert.match(soulCrumbs, /BreadcrumbList/);
     assert.match(soulCrumbs, /soul-vinyl-records-uk/);
     const blog = await readFile(new URL("blog.md", copyDir), "utf8");
+    const folkLink = blog.indexOf("/blog/folk-vinyl-records-uk");
     const jazzLink = blog.indexOf("/blog/jazz-vinyl-records-uk");
     const soulLink = blog.indexOf("/blog/soul-vinyl-records-uk");
     const electronicLink = blog.indexOf("/blog/electronic-vinyl-east-midlands-tangerine-dream-kraftwerk-gottsching");
-    assert.ok(jazzLink >= 0 && soulLink > jazzLink && electronicLink > soulLink);
+    assert.ok(folkLink >= 0 && jazzLink > folkLink && soulLink > jazzLink && electronicLink > soulLink);
   });
 
   it("routes content paths and keeps the swipe landing", () => {
@@ -155,6 +205,9 @@ describe("content pages", () => {
     const jazzRoute = parseLocation("/blog/jazz-vinyl-records-uk/", "");
     assert.equal(jazzRoute.name, "post");
     assert.equal(jazzRoute.name === "post" ? jazzRoute.slug : "", "jazz-vinyl-records-uk");
+    const folkRoute = parseLocation("/blog/folk-vinyl-records-uk/", "");
+    assert.equal(folkRoute.name, "post");
+    assert.equal(folkRoute.name === "post" ? folkRoute.slug : "", "folk-vinyl-records-uk");
   });
 
   it("describes an auction as a current bid and links the shop as an online store", () => {
