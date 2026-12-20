@@ -9,6 +9,15 @@ export type PublishedPost = {
 
 export const PUBLISHED_POSTS: readonly PublishedPost[] = [
   {
+    slug: "folk-vinyl-records-uk",
+    title: "folk vinyl records UK",
+    headline: "folk vinyl records UK: grades, pressings and the copies on the shelf",
+    description:
+      "folk vinyl records UK: used pressings from the Stratosfear crate, from Martin Carthy and Alan Stivell to The Byrds, graded and packed in Mansfield.",
+    datePublished: "2026-12-20",
+    file: "post-4.md",
+  },
+  {
     slug: "jazz-vinyl-records-uk",
     title: "jazz vinyl records UK: pressings, grading and what is on the shelves",
     headline: "jazz vinyl records UK: pressings, grading and what is on the shelves",
