@@ -1,5 +1,7 @@
 # Soul Vinyl Records UK: Motown, Stax And Curtis Mayfield LPs From The Stratosfear Crate
 
+Stratosfear Records sells used soul vinyl LPs packed in Mansfield, including Motown and Stax titles from The Temptations to Curtis Mayfield, each with its own record page.
+
 Used soul vinyl records for the UK, packed in Mansfield: The Temptations, Four Tops, Smokey Robinson & The Miracles, Stevie Wonder, Booker T. & The MG's, Eddie Floyd and Curtis Mayfield, all checked on the 15 December 2026 eBay list.
 
 Most of the Stratosfear shelves are rock, prog and electronic records, so the soul copies are easy to miss in the swipe deck. This guide pulls them into one place. Every record below is a single used copy that was on the eBay active list for this shop on 15 December 2026, listed at £10 or more, and is in the [shop](/shop) with its own record page and photographs of that copy.
@@ -74,3 +76,13 @@ These are one-off copies. When a listing sells or ends, that record comes off th
 If electronic records are more your thing, our earlier guide covers [electronic vinyl for sale: Tangerine Dream, Kraftwerk and Göttsching](/blog/electronic-vinyl-east-midlands-tangerine-dream-kraftwerk-gottsching). More guides are on the [blog](/blog).
 
 Browse the crates? [Shop the records](/shop).
+
+## Questions
+
+### Where can I buy used soul vinyl records in the UK from this shop?
+
+Stratosfear Records lists used soul LPs packed in Mansfield, including Motown and Stax titles from the 15 December 2026 eBay list, with a record page for each copy.
+
+### What should I check before buying a used soul LP?
+
+Read both halves of the grade, match the catalogue number, and look at the photographs of that copy. Grades are vinyl first, then sleeve.

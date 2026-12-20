@@ -5,9 +5,9 @@ import { CargoProvider, CatalogProvider } from "./state.tsx";
 import { Vault } from "./vault/Vault.tsx";
 
 function useRoute(): Route {
-  const [route, setRoute] = useState<Route>(() => parseLocation(location.pathname, location.hash));
+  const [route, setRoute] = useState<Route>(() => parseLocation(location.pathname, location.hash, "/", location.search));
   useLayoutEffect(() => {
-    const sync = () => setRoute(parseLocation(location.pathname, location.hash));
+    const sync = () => setRoute(parseLocation(location.pathname, location.hash, "/", location.search));
     sync();
     window.addEventListener("hashchange", sync);
     window.addEventListener("popstate", sync);

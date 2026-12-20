@@ -11,14 +11,15 @@ export type BrowseState = {
   layout: "sky" | "list";
 };
 
-export function readBrowse(hash: string): BrowseState {
+export function readBrowse(hash: string, search = ""): BrowseState {
   const params = new URLSearchParams(hash.split("?")[1] || "");
+  const query = new URLSearchParams(search.startsWith("?") ? search.slice(1) : search);
   const sort = params.get("sort");
   const page = Number(params.get("page") || "1");
   return {
-    genre: params.get("genre") || "all",
-    band: params.get("band") || "any",
-    q: params.get("q") || "",
+    genre: params.get("genre") || query.get("genre") || "all",
+    band: params.get("band") || query.get("band") || "any",
+    q: params.get("q") || query.get("q") || "",
     format: params.get("format") || "any",
     grade: params.get("grade") || "any",
     sort: isSortId(sort) ? sort : "popular",

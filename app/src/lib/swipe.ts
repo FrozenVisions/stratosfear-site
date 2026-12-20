@@ -1,3 +1,4 @@
+import { cardPhoto } from "../../../shared/images.ts";
 import { filterProducts, type Product, type ProductQuery } from "../../../shared/types.ts";
 
 /** Records with their own sleeve photo come first. Placeholders follow, in the same order. */
@@ -79,7 +80,7 @@ export function neighbourPhotos(items: readonly { photos: readonly string[] }[],
     const url = items[index + offset]?.photos[0];
     if (!url || seen.has(url)) continue;
     seen.add(url);
-    urls.push(url);
+    urls.push(cardPhoto(url));
   }
   return urls;
 }
