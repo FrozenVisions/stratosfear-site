@@ -2,6 +2,12 @@
 
 Short buyer guides to the used records on the Stratosfear shelves: what is in the crate, what to check before you buy, and how to look after a record once it arrives. Posts only name records that were on the eBay active list on the date the post gives, and link to each record's page in the shop.
 
+## Jazz vinyl records UK
+
+[jazz vinyl records UK: pressings, grading and what is on the shelves](/blog/jazz-vinyl-records-uk)
+
+Used jazz LPs from the 17 December 2026 eBay list: Thelonious Monk, Nina Simone, Charlie Parker, the Modern Jazz Quartet, Ella Fitzgerald, Duke Ellington, Lester Young, Sonny Stitt, Dizzy Gillespie, Gloria Lynne, Los Bandidos and the Towson State College Jazz Ensemble, with the grade and catalogue number of each copy.
+
 ## Soul vinyl records UK
 
 [Soul Vinyl Records UK: Motown, Stax And Curtis Mayfield LPs](/blog/soul-vinyl-records-uk)

@@ -9,6 +9,15 @@ export type PublishedPost = {
 
 export const PUBLISHED_POSTS: readonly PublishedPost[] = [
   {
+    slug: "jazz-vinyl-records-uk",
+    title: "jazz vinyl records UK: pressings, grading and what is on the shelves",
+    headline: "jazz vinyl records UK: pressings, grading and what is on the shelves",
+    description:
+      "jazz vinyl records UK: used pressings from the Stratosfear crate, from Thelonious Monk and Nina Simone to Ella Fitzgerald, graded and packed in Mansfield.",
+    datePublished: "2026-12-18",
+    file: "post-3.md",
+  },
+  {
     slug: "soul-vinyl-records-uk",
     title: "Soul Vinyl Records UK | Motown & Stax LPs",
     headline: "Soul Vinyl Records UK: Motown, Stax And Curtis Mayfield LPs From The Stratosfear Crate",
