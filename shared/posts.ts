@@ -9,6 +9,15 @@ export type PublishedPost = {
 
 export const PUBLISHED_POSTS: readonly PublishedPost[] = [
   {
+    slug: "rock-vinyl-records-uk",
+    title: "rock vinyl records UK",
+    headline: "rock vinyl records UK: grades, pressings and the copies on the shelf",
+    description:
+      "rock vinyl records UK: used pressings from the Stratosfear crate, from Kiss and Uriah Heep to The Undertones, graded and packed in Mansfield.",
+    datePublished: "2026-12-22",
+    file: "post-5.md",
+  },
+  {
     slug: "folk-vinyl-records-uk",
     title: "folk vinyl records UK",
     headline: "folk vinyl records UK: grades, pressings and the copies on the shelf",
