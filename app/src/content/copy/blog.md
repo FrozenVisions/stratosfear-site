@@ -2,6 +2,12 @@
 
 Short buyer guides to the used records on the Stratosfear shelves: what is in the crate, what to check before you buy, and how to look after a record once it arrives. Posts only name records that were on the eBay active list on the date the post gives, and link to each record's page in the shop.
 
+## Rock vinyl records UK
+
+[rock vinyl records UK: grades, pressings and the copies on the shelf](/blog/rock-vinyl-records-uk)
+
+Used rock LPs and 12-inch singles from the 21 December 2026 eBay list: Kiss, Uriah Heep, The Sensational Alex Harvey Band, Demon, Gary Moore, John Mayall, Peter Green, Argent, Paul Kantner, The Undertones, Transvision Vamp, Blood Circus, Voodoo X, Coast, Buddy Holly & The Crickets and Jerry Lee Lewis, with the grade and catalogue number of each copy.
+
 ## Folk vinyl records UK
 
 [folk vinyl records UK: grades, pressings and the copies on the shelf](/blog/folk-vinyl-records-uk)

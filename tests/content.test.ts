@@ -56,9 +56,70 @@ describe("content pages", () => {
     assert.match(crumbs, /BreadcrumbList/);
     assert.match(crumbs, /stratosfearrecords.com\/blog\//);
 
+    const rock = PUBLISHED_POSTS.find((item) => item.slug === "rock-vinyl-records-uk");
+    assert.ok(rock);
+    assert.equal(PUBLISHED_POSTS[0]?.slug, "rock-vinyl-records-uk");
+    assert.equal(rock.file, "post-5.md");
+    assert.equal(rock.datePublished, "2026-12-22");
+    assert.match(rock.title, /rock vinyl records UK/);
+    assert.match(rock.headline, /rock vinyl records UK/);
+    assert.match(rock.description, /rock vinyl records UK/);
+    assert.ok(`${rock.title} | Stratosfear Records`.length <= 60);
+    assert.ok(rock.description.length <= 155);
+    const rockCopy = await readFile(new URL("post-5.md", copyDir), "utf8");
+    assert.match(rockCopy, new RegExp(`^# ${rock.headline}`));
+    assert.match(rockCopy, /^## .*rock vinyl records UK/m);
+    assert.match(rockCopy, /21 December 2026/);
+    for (const id of [
+      "168871672227",
+      "168897777929",
+      "168889008144",
+      "168894223525",
+      "168871662866",
+      "168884388866",
+      "168872854727",
+      "168884666240",
+      "168878156296",
+      "168872854726",
+      "168872854725",
+      "168871672223",
+      "168878081529",
+      "168872854733",
+      "168872854730",
+      "168890810187",
+      "168897776500",
+    ]) {
+      assert.match(rockCopy, new RegExp(`/record/${id}/`));
+    }
+    assert.equal(rockCopy.includes("168887091710"), false);
+    assert.equal(rockCopy.includes("168887092997"), false);
+    assert.equal(rockCopy.toLowerCase().includes("wholelottavinyl"), false);
+    assert.equal(/buyback|trade-in|valuation|sell your/i.test(rockCopy), false);
+    assert.equal(rockCopy.includes("£"), false);
+    assert.equal(/first pressing/i.test(rockCopy), true);
+    const rockPath = `/blog/${rock.slug}/`;
+    const rockMap = sitemapXml(["/", rockPath], { [rockPath]: rock.datePublished });
+    assert.match(rockMap, /stratosfearrecords\.com\/blog\/rock-vinyl-records-uk\/<\/loc><lastmod>2026-12-22<\/lastmod>/);
+    const rockArticle = JSON.stringify(articleJsonLd({
+      headline: rock.headline,
+      description: rock.description,
+      path: rockPath,
+      datePublished: rock.datePublished,
+    }));
+    assert.match(rockArticle, /"@type":"Article"/);
+    assert.match(rockArticle, /rock vinyl records UK/);
+    assert.match(rockArticle, /2026-12-22/);
+    const rockCrumbs = JSON.stringify(breadcrumbJsonLd([
+      { name: "Home", path: "/" },
+      { name: "Blog", path: "/blog/" },
+      { name: rock.title, path: rockPath },
+    ]));
+    assert.match(rockCrumbs, /BreadcrumbList/);
+    assert.match(rockCrumbs, /rock-vinyl-records-uk/);
+
     const folk = PUBLISHED_POSTS.find((item) => item.slug === "folk-vinyl-records-uk");
     assert.ok(folk);
-    assert.equal(PUBLISHED_POSTS[0]?.slug, "folk-vinyl-records-uk");
+    assert.equal(PUBLISHED_POSTS[1]?.slug, "folk-vinyl-records-uk");
     assert.equal(folk.file, "post-4.md");
     assert.equal(folk.datePublished, "2026-12-20");
     assert.match(folk.title, /folk vinyl records UK/);
@@ -107,7 +168,7 @@ describe("content pages", () => {
 
     const jazz = PUBLISHED_POSTS.find((item) => item.slug === "jazz-vinyl-records-uk");
     assert.ok(jazz);
-    assert.equal(PUBLISHED_POSTS[1]?.slug, "jazz-vinyl-records-uk");
+    assert.equal(PUBLISHED_POSTS[2]?.slug, "jazz-vinyl-records-uk");
     assert.equal(jazz.file, "post-3.md");
     assert.equal(jazz.datePublished, "2026-12-18");
     assert.match(jazz.title, /jazz vinyl records UK/);
@@ -158,7 +219,7 @@ describe("content pages", () => {
 
     const soul = PUBLISHED_POSTS.find((item) => item.slug === "soul-vinyl-records-uk");
     assert.ok(soul);
-    assert.equal(PUBLISHED_POSTS[2]?.slug, "soul-vinyl-records-uk");
+    assert.equal(PUBLISHED_POSTS[3]?.slug, "soul-vinyl-records-uk");
     assert.equal(soul.file, "post-2.md");
     assert.equal(soul.datePublished, "2026-12-16");
     const soulCopy = await readFile(new URL("post-2.md", copyDir), "utf8");
@@ -183,11 +244,12 @@ describe("content pages", () => {
     assert.match(soulCrumbs, /BreadcrumbList/);
     assert.match(soulCrumbs, /soul-vinyl-records-uk/);
     const blog = await readFile(new URL("blog.md", copyDir), "utf8");
+    const rockLink = blog.indexOf("/blog/rock-vinyl-records-uk");
     const folkLink = blog.indexOf("/blog/folk-vinyl-records-uk");
     const jazzLink = blog.indexOf("/blog/jazz-vinyl-records-uk");
     const soulLink = blog.indexOf("/blog/soul-vinyl-records-uk");
     const electronicLink = blog.indexOf("/blog/electronic-vinyl-east-midlands-tangerine-dream-kraftwerk-gottsching");
-    assert.ok(folkLink >= 0 && jazzLink > folkLink && soulLink > jazzLink && electronicLink > soulLink);
+    assert.ok(rockLink >= 0 && folkLink > rockLink && jazzLink > folkLink && soulLink > jazzLink && electronicLink > soulLink);
   });
 
   it("routes content paths and keeps the swipe landing", () => {
@@ -208,6 +270,9 @@ describe("content pages", () => {
     const folkRoute = parseLocation("/blog/folk-vinyl-records-uk/", "");
     assert.equal(folkRoute.name, "post");
     assert.equal(folkRoute.name === "post" ? folkRoute.slug : "", "folk-vinyl-records-uk");
+    const rockRoute = parseLocation("/blog/rock-vinyl-records-uk/", "");
+    assert.equal(rockRoute.name, "post");
+    assert.equal(rockRoute.name === "post" ? rockRoute.slug : "", "rock-vinyl-records-uk");
   });
 
   it("describes an auction as a current bid and links the shop as an online store", () => {
