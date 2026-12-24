@@ -27,6 +27,7 @@ describe("discovery files and helpers", () => {
   it("lists published blog posts in RSS", () => {
     const rss = rssXml();
     assert.match(rss, /<rss version="2.0">/);
+    assert.match(rss, /used-vinyl-grading-guide-uk/);
     assert.match(rss, /rock-vinyl-records-uk/);
     assert.match(rss, /folk-vinyl-records-uk/);
     assert.match(rss, /jazz-vinyl-records-uk/);
