@@ -9,6 +9,15 @@ export type PublishedPost = {
 
 export const PUBLISHED_POSTS: readonly PublishedPost[] = [
   {
+    slug: "used-vinyl-grading-guide-uk",
+    title: "used vinyl grading guide UK",
+    headline: "used vinyl grading guide UK: sleeve grades, vinyl grades and listing titles",
+    description:
+      "used vinyl grading guide UK: how sleeve and vinyl grades work on used LPs and 12-inch singles, from EX/EX to VG/G+, packed in Mansfield.",
+    datePublished: "2026-12-24",
+    file: "post-6.md",
+  },
+  {
     slug: "rock-vinyl-records-uk",
     title: "rock vinyl records UK",
     headline: "rock vinyl records UK: grades, pressings and the copies on the shelf",

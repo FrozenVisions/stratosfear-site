@@ -2,6 +2,12 @@
 
 Short buyer guides to the used records on the Stratosfear shelves: what is in the crate, what to check before you buy, and how to look after a record once it arrives. Posts only name records that were on the eBay active list on the date the post gives, and link to each record's page in the shop.
 
+## Used vinyl grading guide UK
+
+[used vinyl grading guide UK: sleeve grades, vinyl grades and listing titles](/blog/used-vinyl-grading-guide-uk)
+
+Used LPs and a 12-inch single from the 22 December 2026 eBay list, showing EX/EX, EX/VG+, VG+/VG+, VG+/VG, VG/VG, VG/G+ and VG+/G+, with the grade and catalogue number of each copy.
+
 ## Rock vinyl records UK
 
 [rock vinyl records UK: grades, pressings and the copies on the shelf](/blog/rock-vinyl-records-uk)

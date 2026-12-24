@@ -56,9 +56,65 @@ describe("content pages", () => {
     assert.match(crumbs, /BreadcrumbList/);
     assert.match(crumbs, /stratosfearrecords.com\/blog\//);
 
+    const grading = PUBLISHED_POSTS.find((item) => item.slug === "used-vinyl-grading-guide-uk");
+    assert.ok(grading);
+    assert.equal(PUBLISHED_POSTS[0]?.slug, "used-vinyl-grading-guide-uk");
+    assert.equal(grading.file, "post-6.md");
+    assert.equal(grading.datePublished, "2026-12-24");
+    assert.match(grading.title, /used vinyl grading guide UK/);
+    assert.match(grading.headline, /used vinyl grading guide UK/);
+    assert.match(grading.description, /used vinyl grading guide UK/);
+    assert.ok(`${grading.title} | Stratosfear Records`.length <= 60);
+    assert.ok(grading.description.length <= 155);
+    const gradingCopy = await readFile(new URL("post-6.md", copyDir), "utf8");
+    assert.match(gradingCopy, new RegExp(`^# ${grading.headline}`));
+    assert.match(gradingCopy, /^## .*used vinyl grading guide UK/m);
+    assert.match(gradingCopy, /22 December 2026/);
+    for (const id of [
+      "168884666240",
+      "168884694519",
+      "168883838525",
+      "168872854711",
+      "168872854677",
+      "168874065472",
+      "168884699973",
+      "168874061439",
+      "168878074256",
+      "168871662866",
+      "168876659426",
+      "168872854674",
+      "168872854727",
+      "168872854733",
+    ]) {
+      assert.match(gradingCopy, new RegExp(`/record/${id}/`));
+    }
+    assert.equal(gradingCopy.toLowerCase().includes("wholelottavinyl"), false);
+    assert.equal(/buyback|trade-in|valuation|sell your/i.test(gradingCopy), false);
+    assert.equal(gradingCopy.includes("£"), false);
+    assert.equal(/first pressing/i.test(gradingCopy), true);
+    const gradingPath = `/blog/${grading.slug}/`;
+    const gradingMap = sitemapXml(["/", gradingPath], { [gradingPath]: grading.datePublished });
+    assert.match(gradingMap, /stratosfearrecords\.com\/blog\/used-vinyl-grading-guide-uk\/<\/loc><lastmod>2026-12-24<\/lastmod>/);
+    const gradingArticle = JSON.stringify(articleJsonLd({
+      headline: grading.headline,
+      description: grading.description,
+      path: gradingPath,
+      datePublished: grading.datePublished,
+    }));
+    assert.match(gradingArticle, /"@type":"Article"/);
+    assert.match(gradingArticle, /used vinyl grading guide UK/);
+    assert.match(gradingArticle, /2026-12-24/);
+    const gradingCrumbs = JSON.stringify(breadcrumbJsonLd([
+      { name: "Home", path: "/" },
+      { name: "Blog", path: "/blog/" },
+      { name: grading.title, path: gradingPath },
+    ]));
+    assert.match(gradingCrumbs, /BreadcrumbList/);
+    assert.match(gradingCrumbs, /used-vinyl-grading-guide-uk/);
+
     const rock = PUBLISHED_POSTS.find((item) => item.slug === "rock-vinyl-records-uk");
     assert.ok(rock);
-    assert.equal(PUBLISHED_POSTS[0]?.slug, "rock-vinyl-records-uk");
+    assert.equal(PUBLISHED_POSTS[1]?.slug, "rock-vinyl-records-uk");
     assert.equal(rock.file, "post-5.md");
     assert.equal(rock.datePublished, "2026-12-22");
     assert.match(rock.title, /rock vinyl records UK/);
@@ -119,7 +175,7 @@ describe("content pages", () => {
 
     const folk = PUBLISHED_POSTS.find((item) => item.slug === "folk-vinyl-records-uk");
     assert.ok(folk);
-    assert.equal(PUBLISHED_POSTS[1]?.slug, "folk-vinyl-records-uk");
+    assert.equal(PUBLISHED_POSTS[2]?.slug, "folk-vinyl-records-uk");
     assert.equal(folk.file, "post-4.md");
     assert.equal(folk.datePublished, "2026-12-20");
     assert.match(folk.title, /folk vinyl records UK/);
@@ -168,7 +224,7 @@ describe("content pages", () => {
 
     const jazz = PUBLISHED_POSTS.find((item) => item.slug === "jazz-vinyl-records-uk");
     assert.ok(jazz);
-    assert.equal(PUBLISHED_POSTS[2]?.slug, "jazz-vinyl-records-uk");
+    assert.equal(PUBLISHED_POSTS[3]?.slug, "jazz-vinyl-records-uk");
     assert.equal(jazz.file, "post-3.md");
     assert.equal(jazz.datePublished, "2026-12-18");
     assert.match(jazz.title, /jazz vinyl records UK/);
@@ -219,7 +275,7 @@ describe("content pages", () => {
 
     const soul = PUBLISHED_POSTS.find((item) => item.slug === "soul-vinyl-records-uk");
     assert.ok(soul);
-    assert.equal(PUBLISHED_POSTS[3]?.slug, "soul-vinyl-records-uk");
+    assert.equal(PUBLISHED_POSTS[4]?.slug, "soul-vinyl-records-uk");
     assert.equal(soul.file, "post-2.md");
     assert.equal(soul.datePublished, "2026-12-16");
     const soulCopy = await readFile(new URL("post-2.md", copyDir), "utf8");
@@ -244,12 +300,13 @@ describe("content pages", () => {
     assert.match(soulCrumbs, /BreadcrumbList/);
     assert.match(soulCrumbs, /soul-vinyl-records-uk/);
     const blog = await readFile(new URL("blog.md", copyDir), "utf8");
+    const gradingLink = blog.indexOf("/blog/used-vinyl-grading-guide-uk");
     const rockLink = blog.indexOf("/blog/rock-vinyl-records-uk");
     const folkLink = blog.indexOf("/blog/folk-vinyl-records-uk");
     const jazzLink = blog.indexOf("/blog/jazz-vinyl-records-uk");
     const soulLink = blog.indexOf("/blog/soul-vinyl-records-uk");
     const electronicLink = blog.indexOf("/blog/electronic-vinyl-east-midlands-tangerine-dream-kraftwerk-gottsching");
-    assert.ok(rockLink >= 0 && folkLink > rockLink && jazzLink > folkLink && soulLink > jazzLink && electronicLink > soulLink);
+    assert.ok(gradingLink >= 0 && rockLink > gradingLink && folkLink > rockLink && jazzLink > folkLink && soulLink > jazzLink && electronicLink > soulLink);
   });
 
   it("routes content paths and keeps the swipe landing", () => {
@@ -273,6 +330,9 @@ describe("content pages", () => {
     const rockRoute = parseLocation("/blog/rock-vinyl-records-uk/", "");
     assert.equal(rockRoute.name, "post");
     assert.equal(rockRoute.name === "post" ? rockRoute.slug : "", "rock-vinyl-records-uk");
+    const gradingRoute = parseLocation("/blog/used-vinyl-grading-guide-uk/", "");
+    assert.equal(gradingRoute.name, "post");
+    assert.equal(gradingRoute.name === "post" ? gradingRoute.slug : "", "used-vinyl-grading-guide-uk");
   });
 
   it("describes an auction as a current bid and links the shop as an online store", () => {
