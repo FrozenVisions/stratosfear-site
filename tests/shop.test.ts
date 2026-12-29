@@ -5,11 +5,12 @@ import { filterProducts, formatPrice, MIN_PRICE_PENCE, pageOf, recordGradeRank }
 import { swipeDecision, withPhotosFirst } from "../app/src/lib/swipe.ts";
 import { createApp } from "../worker/src/app.ts";
 import { MemoryStore } from "../worker/src/store.ts";
+import { loadLocalCatalogue } from "./catalogue-fixture.ts";
 
 const SESSION = "6b9f1c2e-8a4d-4e1b-9c3a-1d2e3f4a5b6c";
 
 function app() {
-  return createApp(new MemoryStore());
+  return createApp(new MemoryStore(), loadLocalCatalogue);
 }
 
 async function read(response: Response) {
@@ -110,6 +111,10 @@ describe("products API", () => {
     const body = await read(await app().fetch(new Request("https://shop.test/api/health"), {}));
     assert.equal(body.checkout, false);
     assert.equal(body.preview, true);
+    const catalogue = body.catalogue as { ok: boolean; count: number; minPricePence: number };
+    assert.equal(catalogue.ok, true);
+    assert.ok(catalogue.count > 0);
+    assert.ok(catalogue.minPricePence >= MIN_PRICE_PENCE);
   });
 });
 

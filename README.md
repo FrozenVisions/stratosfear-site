@@ -72,6 +72,8 @@ No account is wired up in this repo, and no DNS or domain is changed. When you h
 3. Put the printed database id into `wrangler.jsonc` (`d1_databases[0].database_id`). The placeholder id is only for local dev.
 4. `npx wrangler d1 migrations apply stratosfear --remote`
 5. `npx wrangler deploy`
+
+Checkout prices baskets from the published `https://stratosfearrecords.com/ebay-active.json`, not from a catalogue bundled into the Worker. After this change, apply `worker/migrations/0003_min_price.sql` with the same remote migrate command, then deploy once. Later stock syncs only need the Pages rebuild.
 6. Optional: `npx wrangler secret put ADMIN_TOKEN`
 7. Checkout stays off until both of these are set, then deploy again:
 
@@ -81,7 +83,7 @@ npx wrangler secret put STRIPE_SECRET_KEY
 npx wrangler secret put STRIPE_WEBHOOK_SECRET
 ```
 
-`STRIPE_SECRET_KEY` must be a live restricted key (`rk_live_…`). Test keys are refused. `CHECKOUT_ENABLED` is `"true"` in `wrangler.jsonc`. Point the webhook at `https://stratosfear-records.wholelottavinyl.workers.dev/api/stripe/webhook` for `checkout.session.completed` and `checkout.session.async_payment_succeeded`. After this repo changes, apply `worker/migrations/0002_sold.sql` with `npx wrangler d1 migrations apply stratosfear --remote` and redeploy from the box. The site build reads `VITE_API_BASE` from `.env.production`. Success and cancel pages are `/checkout/success/` and `/checkout/cancel/`.
+`STRIPE_SECRET_KEY` must be a live restricted key (`rk_live_…`). Test keys are refused. `CHECKOUT_ENABLED` is `"true"` in `wrangler.jsonc`. Point the webhook at `https://stratosfear-records.wholelottavinyl.workers.dev/api/stripe/webhook` for `checkout.session.completed` and `checkout.session.async_payment_succeeded`. After this repo changes, apply any pending files in `worker/migrations/` with `npx wrangler d1 migrations apply stratosfear --remote` and redeploy from the box. `GET /api/health` reports the live catalogue count and minimum price. The site build reads `VITE_API_BASE` from `.env.production`. Success and cancel pages are `/checkout/success/` and `/checkout/cancel/`.
 
 8. Rebuild the site with the Worker origin:
 
