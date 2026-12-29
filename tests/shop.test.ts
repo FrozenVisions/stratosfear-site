@@ -17,7 +17,7 @@ async function read(response: Response) {
 }
 
 describe("example catalogue", () => {
-  it("is clearly example stock, unique, and priced at £10 or more", () => {
+  it("is clearly example stock, unique, and priced at £9.95 or more", () => {
     const ids = new Set<string>();
     const sources = new Set<string>();
     for (const product of EXAMPLE_PRODUCTS) {
@@ -41,7 +41,7 @@ describe("example catalogue", () => {
     assert.ok(jazz.every((product) => product.genre === "Jazz"));
     assert.ok(jazz.every((product) => product.pricePence > 1500 && product.pricePence <= 2000));
     const low = filterProducts(EXAMPLE_PRODUCTS, { band: "10-15" });
-    assert.ok(low.every((product) => product.pricePence >= 1000 && product.pricePence <= 1500));
+    assert.ok(low.every((product) => product.pricePence >= MIN_PRICE_PENCE && product.pricePence <= 1500));
     assert.equal(formatPrice(1800), "£18");
     assert.ok(recordGradeRank("M/M") > recordGradeRank("NM/VG+"));
     assert.ok(recordGradeRank("NM/EX") > recordGradeRank("EX/VG"));
@@ -86,13 +86,13 @@ describe("example catalogue", () => {
 });
 
 describe("products API", () => {
-  it("lists example stock and hides nothing under £10", async () => {
+  it("lists example stock and hides nothing under £9.95", async () => {
     const response = await app().fetch(new Request("https://shop.test/api/products"), {});
     assert.equal(response.status, 200);
     const body = await read(response);
     const products = body.products as { pricePence: number; example: boolean }[];
     assert.ok(products.length >= 10);
-    assert.ok(products.every((product) => product.example && product.pricePence >= 1000));
+    assert.ok(products.every((product) => product.example && product.pricePence >= MIN_PRICE_PENCE));
   });
 
   it("filters by genre and price band", async () => {

@@ -2,7 +2,7 @@
 """Sync Stratosfear Records stock from the WLV eBay All-active listings report.
 
 Idempotent: same report + same repo state -> same output.
-Rules (Chris, 2 Dec 2026): only eBay listings at GBP 10 or more; stock, prices and
+Rules (Chris, 29 Dec 2026): only eBay listings at GBP 9.95 or more; stock, prices and
 photos come from eBay only; anything not in the report (sold/ended) is removed.
 
 Usage:
@@ -15,7 +15,7 @@ have a photo.
 """
 import argparse, collections, csv, datetime as dt, glob, json, os, re, sys, urllib.request, zoneinfo
 
-MIN_PRICE = 10.0
+MIN_PRICE = 9.95
 EXPORTS = "/workspace/ebay/exports"
 REPO = "/workspace/stratosfear/repo"
 GRADE = r'(?:NM|M|EX|VG|G|P)[+-]?'
@@ -141,7 +141,7 @@ def main():
     old = json.load(open(data_path, encoding='utf-8'))
     old_by = {x['item']: x for x in old}
     if len(live) < 0.6 * len(old):
-        sys.exit(f'SANITY STOP: report has {len(live)} GBP10+ items vs {len(old)} on site (>40% drop). Not syncing; check the report.')
+        sys.exit(f'SANITY STOP: report has {len(live)} GBP9.95+ items vs {len(old)} on site (>40% drop). Not syncing; check the report.')
 
     cache_path = os.path.join(a.repo, 'data', 'ebay-photos.json')
     cache = json.load(open(cache_path)) if os.path.exists(cache_path) else {}
@@ -183,7 +183,7 @@ def main():
 
     removed = sorted(set(old_by) - {x['item'] for x in out})
     added = sorted({x['item'] for x in out} - set(old_by))
-    stats = dict(report=report, report_rows=len(rows), report_gbp10_plus=len(live), before=len(old), after=len(out),
+    stats = dict(report=report, report_rows=len(rows), report_gbp995_plus=len(live), before=len(old), after=len(out),
                  removed=len(removed), added=len(added), no_photo=len(nophoto), hidden_photoless=len(nophoto) if a.hide_photoless else 0,
                  one_photo_only=len(onephoto),
                  two_plus_photos=sum(1 for x in out if len(x['photos']) >= 2), photo_sources=len(src_files),

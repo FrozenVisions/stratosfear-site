@@ -5,7 +5,7 @@ export const PAGE_FAQS: Record<string, readonly FaqItem[]> = {
     {
       question: "What is Stratosfear Records?",
       answer:
-        "Stratosfear Records is an independent online vinyl shop in Mansfield, UK. It sells used LPs and singles from the same eBay stock as Whole Lotta Vinyl, from £10.",
+        "Stratosfear Records is an independent online vinyl shop in Mansfield, UK. It sells used LPs and singles from the same eBay stock as Whole Lotta Vinyl, from £9.95.",
     },
     {
       question: "Where are the records packed?",
@@ -26,7 +26,7 @@ export const PAGE_FAQS: Record<string, readonly FaqItem[]> = {
     },
     {
       question: "What is the lowest price?",
-      answer: "Every copy on this shop is listed from £10 upwards, matching the eBay Buy It Now price.",
+      answer: "Every copy on this shop is listed from £9.95 upwards, matching the eBay Buy It Now price.",
     },
     {
       question: "Can I buy here or on eBay?",

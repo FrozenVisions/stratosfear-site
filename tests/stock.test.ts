@@ -5,7 +5,7 @@ import { ebayActiveToProducts, type EbayActiveRow } from "../shared/ebay-stock.t
 import { buyLabel, filterProducts, priceLine, SORTS } from "../shared/types.ts";
 
 describe("eBay active listings", () => {
-  it("is the only shelf, at eBay prices from £10 up", async () => {
+  it("is the only shelf, at eBay prices from £9.95 up", async () => {
     const raw = await readFile(new URL("../data/ebay-active.json", import.meta.url), "utf8");
     assert.equal(raw.includes("wholelottavinyl"), false);
     assert.equal(raw.includes("supabase.co"), false);
@@ -16,10 +16,10 @@ describe("eBay active listings", () => {
     assert.equal(products.length, rows.length);
     assert.equal(new Set(products.map((product) => product.id)).size, products.length);
     const prices = products.map((product) => product.pricePence);
-    assert.ok(Math.min(...prices) >= 1000, "every record is £10 or more");
+    assert.ok(Math.min(...prices) >= 995, "every record is £9.95 or more");
     assert.equal(Math.max(...prices), Math.max(...rows.map((row) => Math.round(row.price * 100))));
     for (const row of rows) {
-      assert.ok(row.price >= 10, `${row.item} is under £10`);
+      assert.ok(row.price >= 9.95, `${row.item} is under £9.95`);
       assert.equal(row.ebay_url, `https://www.ebay.co.uk/itm/${row.item}`);
     }
     assert.equal(rows.filter((row) => row.listing_type === "AUCTION").length, 0);
@@ -81,5 +81,32 @@ describe("eBay active listings", () => {
     assert.equal(products[1]?.listingType, "fixed");
     assert.equal(products[1]?.pricePence, 4000);
     assert.equal(priceLine(products[1]!), "£40");
+  });
+
+  it("keeps a £9.95 Buy It Now row and drops anything cheaper", () => {
+    const kept = ebayActiveToProducts([
+      {
+        item: "995",
+        ebay_url: "https://www.ebay.co.uk/itm/995",
+        title: "Floor copy",
+        artist: "Floor",
+        price: 9.95,
+        listing_type: "FIXED_PRICE",
+        photos: ["https://i.ebayimg.com/images/g/floor/s-l1600.jpg"],
+      },
+    ]);
+    assert.equal(kept.length, 1);
+    assert.equal(kept[0]?.pricePence, 995);
+    const dropped = ebayActiveToProducts([
+      {
+        item: "994",
+        ebay_url: "https://www.ebay.co.uk/itm/994",
+        title: "Too cheap",
+        artist: "Floor",
+        price: 9.94,
+        listing_type: "FIXED_PRICE",
+      },
+    ]);
+    assert.equal(dropped.length, 0);
   });
 });

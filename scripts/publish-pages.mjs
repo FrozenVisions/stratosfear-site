@@ -109,7 +109,7 @@ home = withMeta(home, {
   canonical: absoluteUrl("/"),
   jsonLd: pageGraph(null, "home"),
   prerender: `<h1>Stratosfear Records</h1>
-<p class="answer-first">Stratosfear Records is an independent online vinyl shop in Mansfield, UK, selling used LPs and singles for buying and collecting, from £10.</p>
+<p class="answer-first">Stratosfear Records is an independent online vinyl shop in Mansfield, UK, selling used LPs and singles for buying and collecting, from £9.95.</p>
 ${faqHtml(homeFaq)}`,
   image: shareImage,
 });

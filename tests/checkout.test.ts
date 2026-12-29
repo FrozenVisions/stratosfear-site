@@ -5,6 +5,7 @@ import { checkoutAllowed, checkoutSessionParams } from "../shared/checkout.ts";
 import { paidItemIds, stripeSignatureHeader } from "../shared/stripe-webhook.ts";
 import { EXAMPLE_PRODUCTS } from "../shared/catalog.ts";
 import ebayRows from "../data/ebay-active.json" with { type: "json" };
+import { ebayActiveToProducts, type EbayActiveRow } from "../shared/ebay-stock.ts";
 import { createApp } from "../worker/src/app.ts";
 import { MemoryStore } from "../worker/src/store.ts";
 
@@ -88,6 +89,19 @@ describe("checkout stays off until the live key is allowed", () => {
     assert.deepEqual(body.ebayEndQueued, [product.id]);
     assert.equal((await store.getProduct(product.id))?.status, "sold");
     assert.equal((await store.listSold()).includes(product.id), true);
+  });
+
+  it("prices a £9.95 record from the live shelves", () => {
+    const products = ebayActiveToProducts(ebayRows as EbayActiveRow[]);
+    const cheap = products.find((product) => product.pricePence === 995);
+    assert.ok(cheap, "the shelves include a £9.95 record");
+    const quote = quoteBasket(
+      [{ id: cheap.id, format: cheap.format, pricePence: cheap.pricePence }],
+      "uk-door",
+      "",
+    );
+    assert.equal(quote.recordsPence, 995);
+    assert.equal(quote.payable.length, 1);
   });
 
   it("refuses checkout for an id already recorded as sold", async () => {

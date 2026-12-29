@@ -116,7 +116,7 @@ function parseProduct(value: unknown): { product: Product } | { error: string } 
   if (!(STATUSES as readonly string[]).includes(status)) return { error: "Unknown status" };
   if (!(SOURCES as readonly string[]).includes(source)) return { error: "Unknown source" };
   if (typeof value.pricePence !== "number" || !Number.isInteger(value.pricePence) || value.pricePence < MIN_PRICE_PENCE) {
-    return { error: "Price must be a whole number of pence, at least 1000" };
+    return { error: `Price must be a whole number of pence, at least ${MIN_PRICE_PENCE}` };
   }
   const photos = photoList(value.photos);
   if (!photos) return { error: "Photos must be an array of https URLs" };
@@ -167,7 +167,7 @@ function parsePatch(value: unknown): { patch: ProductPatch } | { error: string }
   }
   if (value.pricePence !== undefined) {
     if (typeof value.pricePence !== "number" || !Number.isInteger(value.pricePence) || value.pricePence < MIN_PRICE_PENCE) {
-      return { error: "Price must be a whole number of pence, at least 1000" };
+      return { error: `Price must be a whole number of pence, at least ${MIN_PRICE_PENCE}` };
     }
     patch.pricePence = value.pricePence;
   }

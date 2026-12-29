@@ -4,7 +4,7 @@ These terms are for Stratosfear Records, the shopfront at this website. The sell
 
 ## What you are buying
 
-The shelves are the seller’s active eBay listings at £10 or more. The price on a card is the Buy It Now price from eBay. It is not a bid, and it is not a price taken from another website. Checkout on this site charges that price. Stripe takes the card payment. You can still buy the same copy on its eBay listing, and then eBay’s checkout is the contract for that payment.
+The shelves are the seller’s active eBay listings at £9.95 or more. The price on a card is the Buy It Now price from eBay. It is not a bid, and it is not a price taken from another website. Checkout on this site charges that price. Stripe takes the card payment. You can still buy the same copy on its eBay listing, and then eBay’s checkout is the contract for that payment.
 
 ## Postage and dispatch
 

@@ -1,6 +1,6 @@
 # Stratosfear Records
 
-A records-only vinyl shop from Mansfield, UK, run by Chris Faulkes. The shelves are his active eBay listings at £10 or more. Checkout on this site does not take payment yet; each record links to its eBay listing.
+A records-only vinyl shop from Mansfield, UK, run by Chris Faulkes. The shelves are his active eBay listings at £9.95 or more. Checkout on this site does not take payment yet; each record links to its eBay listing.
 
 The front end is a Vite + React shop with a dim canvas space scene behind the pages. The API is a Cloudflare Worker with D1: products, a cargo hold, and an admin path that stays off until a token is set.
 
@@ -45,7 +45,7 @@ In another terminal, `npm run dev`. Vite proxies `/api` to `http://127.0.0.1:878
 | POST | `/api/admin/products` | Create a row. Hidden unless `ADMIN_TOKEN` is set. |
 | PATCH | `/api/admin/products/:id` | Update status, price, grade, notes, photos. |
 
-Prices are integer pence and must be at least 1000 (£10). `source` is `example`, `wlv`, `ebay` or `discogs`, with `source_id`, so a later sold-sync can mark the same item sold once.
+Prices are integer pence and must be at least 995 (£9.95). `source` is `example`, `wlv`, `ebay` or `discogs`, with `source_id`, so a later sold-sync can mark the same item sold once.
 
 Admin calls need `Authorization: Bearer <token>`. Do not commit the token. For local dev, put it in `.dev.vars` (gitignored):
 
