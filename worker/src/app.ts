@@ -11,10 +11,9 @@ import {
   type ProductSource,
   type ProductStatus,
 } from "../../shared/types.ts";
-import ebayRows from "../../data/ebay-active.json" with { type: "json" };
 import { quoteBasket } from "../../shared/basket.ts";
 import { checkoutAllowed, checkoutEnabled, checkoutSessionParams } from "../../shared/checkout.ts";
-import { ebayActiveToProducts, type EbayActiveRow } from "../../shared/ebay-stock.ts";
+import { loadLiveCatalogue, type CatalogueLoader } from "../../shared/live-catalogue.ts";
 import { isPostageService } from "../../shared/postage.ts";
 import { paidItemIds, verifyStripeSignature } from "../../shared/stripe-webhook.ts";
 import type { ProductPatch, Store } from "./store.ts";
@@ -116,7 +115,7 @@ function parseProduct(value: unknown): { product: Product } | { error: string } 
   if (!(STATUSES as readonly string[]).includes(status)) return { error: "Unknown status" };
   if (!(SOURCES as readonly string[]).includes(source)) return { error: "Unknown source" };
   if (typeof value.pricePence !== "number" || !Number.isInteger(value.pricePence) || value.pricePence < MIN_PRICE_PENCE) {
-    return { error: "Price must be a whole number of pence, at least 1000" };
+    return { error: `Price must be a whole number of pence, at least ${MIN_PRICE_PENCE}` };
   }
   const photos = photoList(value.photos);
   if (!photos) return { error: "Photos must be an array of https URLs" };
@@ -167,7 +166,7 @@ function parsePatch(value: unknown): { patch: ProductPatch } | { error: string }
   }
   if (value.pricePence !== undefined) {
     if (typeof value.pricePence !== "number" || !Number.isInteger(value.pricePence) || value.pricePence < MIN_PRICE_PENCE) {
-      return { error: "Price must be a whole number of pence, at least 1000" };
+      return { error: `Price must be a whole number of pence, at least ${MIN_PRICE_PENCE}` };
     }
     patch.pricePence = value.pricePence;
   }
@@ -209,7 +208,7 @@ function queryFrom(url: URL): ProductQuery {
   };
 }
 
-export function createApp(store: Store) {
+export function createApp(store: Store, loadCatalogue: CatalogueLoader = loadLiveCatalogue) {
   return {
     async fetch(request: Request, env: AppEnv = {}): Promise<Response> {
       const url = new URL(request.url);
@@ -227,11 +226,24 @@ export function createApp(store: Store) {
       const path = url.pathname.replace(/\/+$/, "") || "/";
 
       if (request.method === "GET" && path === "/api/health") {
+        const catalogue = await loadCatalogue();
         return json(request, {
           ok: true,
           service: "stratosfear-records",
           preview: true,
           checkout: checkoutEnabled(env),
+          catalogue: catalogue.ok
+            ? {
+                ok: true,
+                source: catalogue.source,
+                count: catalogue.count,
+                minPricePence: catalogue.minPricePence,
+              }
+            : {
+                ok: false,
+                source: catalogue.source,
+                error: catalogue.error,
+              },
         });
       }
 
@@ -356,10 +368,11 @@ export function createApp(store: Store) {
         if (!ids.length) return json(request, { error: "The basket is empty." }, 400);
         const sold = new Set(await store.listSold());
         if (ids.some((id) => sold.has(id))) return json(request, { error: "A record in the basket has already sold." }, 409);
-        const catalogue = ebayActiveToProducts(ebayRows as EbayActiveRow[]);
+        const catalogue = await loadCatalogue();
+        if (!catalogue.ok) return json(request, { error: "The shop catalogue is unavailable." }, 503);
         const items = [];
         for (const id of ids) {
-          const product = catalogue.find((item) => item.id === id);
+          const product = catalogue.products.find((item) => item.id === id);
           if (!product || product.status !== "in_stock") return json(request, { error: "A record in the basket is no longer for sale." }, 409);
           items.push({
             id: product.id,

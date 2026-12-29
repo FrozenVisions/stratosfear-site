@@ -1,3 +1,4 @@
+import { loadLiveCatalogue } from "../../shared/live-catalogue.ts";
 import { createApp } from "./app.ts";
 import { D1Store } from "./d1.ts";
 
@@ -12,6 +13,6 @@ export interface Env {
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const store = new D1Store(env.DB);
-    return createApp(store).fetch(request, env);
+    return createApp(store, loadLiveCatalogue).fetch(request, env);
   },
 };

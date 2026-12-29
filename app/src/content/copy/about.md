@@ -1,6 +1,6 @@
 # About Stratosfear Records
 
-Stratosfear Records is the night-sky shopfront for the same used vinyl Chris Faulkes sells as Whole Lotta Vinyl. The shelves here are his active eBay listings, from £10 up. There is no walk-in store.
+Stratosfear Records is the night-sky shopfront for the same used vinyl Chris Faulkes sells as Whole Lotta Vinyl. The shelves here are his active eBay listings, from £9.95 up. There is no walk-in store.
 
 ## The story
 

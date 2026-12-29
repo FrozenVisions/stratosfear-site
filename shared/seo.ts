@@ -10,19 +10,19 @@ export const PAGE_META: Record<string, PageMeta> = {
   home: {
     title: "Vinyl Records UK | Stratosfear, Mansfield",
     description:
-      "Used vinyl records for sale from Mansfield: LPs and 12 inch singles from £10, posted tracked across the East Midlands, the UK and worldwide.",
+      "Used vinyl records for sale from Mansfield: LPs and 12 inch singles from £9.95, posted tracked across the East Midlands, the UK and worldwide.",
     path: "/",
   },
   shop: {
     title: "LP Records For Sale UK | Stratosfear Shop",
     description:
-      "Used LP records for sale from £10, plus 12 inch singles, packed in Mansfield and posted to Nottingham, Derby, Leicester, Lincoln and beyond.",
+      "Used LP records for sale from £9.95, plus 12 inch singles, packed in Mansfield and posted to Nottingham, Derby, Leicester, Lincoln and beyond.",
     path: "/shop/",
   },
   about: {
     title: "About Stratosfear Records | Mansfield Vinyl",
     description:
-      "Stratosfear Records is an online used vinyl shop in Mansfield, East Midlands, run by Chris Faulkes — the same stock as the eBay shop, from £10.",
+      "Stratosfear Records is an online used vinyl shop in Mansfield, East Midlands, run by Chris Faulkes — the same stock as the eBay shop, from £9.95.",
     path: "/about/",
   },
   contact: {

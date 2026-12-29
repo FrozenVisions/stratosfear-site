@@ -58,14 +58,14 @@ export type PriceBand = {
   test: (pricePence: number) => boolean;
 };
 
+export const MIN_PRICE_PENCE = 995;
+
 export const PRICE_BANDS: readonly PriceBand[] = [
-  { id: "10-15", label: "£10–15", test: (p) => p >= 1000 && p <= 1500 },
+  { id: "10-15", label: "£9.95–15", test: (p) => p >= MIN_PRICE_PENCE && p <= 1500 },
   { id: "15-20", label: "£15–20", test: (p) => p > 1500 && p <= 2000 },
   { id: "20plus", label: "£20+", test: (p) => p > 2000 },
-  { id: "any", label: "Any", test: (p) => p >= 1000 },
+  { id: "any", label: "Any", test: (p) => p >= MIN_PRICE_PENCE },
 ];
-
-export const MIN_PRICE_PENCE = 1000;
 
 export const SOURCES: readonly ProductSource[] = ["example", "wlv", "ebay", "discogs"];
 

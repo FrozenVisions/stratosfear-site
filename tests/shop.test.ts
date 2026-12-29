@@ -5,11 +5,12 @@ import { filterProducts, formatPrice, MIN_PRICE_PENCE, pageOf, recordGradeRank }
 import { swipeDecision, withPhotosFirst } from "../app/src/lib/swipe.ts";
 import { createApp } from "../worker/src/app.ts";
 import { MemoryStore } from "../worker/src/store.ts";
+import { loadLocalCatalogue } from "./catalogue-fixture.ts";
 
 const SESSION = "6b9f1c2e-8a4d-4e1b-9c3a-1d2e3f4a5b6c";
 
 function app() {
-  return createApp(new MemoryStore());
+  return createApp(new MemoryStore(), loadLocalCatalogue);
 }
 
 async function read(response: Response) {
@@ -17,7 +18,7 @@ async function read(response: Response) {
 }
 
 describe("example catalogue", () => {
-  it("is clearly example stock, unique, and priced at £10 or more", () => {
+  it("is clearly example stock, unique, and priced at £9.95 or more", () => {
     const ids = new Set<string>();
     const sources = new Set<string>();
     for (const product of EXAMPLE_PRODUCTS) {
@@ -41,7 +42,7 @@ describe("example catalogue", () => {
     assert.ok(jazz.every((product) => product.genre === "Jazz"));
     assert.ok(jazz.every((product) => product.pricePence > 1500 && product.pricePence <= 2000));
     const low = filterProducts(EXAMPLE_PRODUCTS, { band: "10-15" });
-    assert.ok(low.every((product) => product.pricePence >= 1000 && product.pricePence <= 1500));
+    assert.ok(low.every((product) => product.pricePence >= MIN_PRICE_PENCE && product.pricePence <= 1500));
     assert.equal(formatPrice(1800), "£18");
     assert.ok(recordGradeRank("M/M") > recordGradeRank("NM/VG+"));
     assert.ok(recordGradeRank("NM/EX") > recordGradeRank("EX/VG"));
@@ -86,13 +87,13 @@ describe("example catalogue", () => {
 });
 
 describe("products API", () => {
-  it("lists example stock and hides nothing under £10", async () => {
+  it("lists example stock and hides nothing under £9.95", async () => {
     const response = await app().fetch(new Request("https://shop.test/api/products"), {});
     assert.equal(response.status, 200);
     const body = await read(response);
     const products = body.products as { pricePence: number; example: boolean }[];
     assert.ok(products.length >= 10);
-    assert.ok(products.every((product) => product.example && product.pricePence >= 1000));
+    assert.ok(products.every((product) => product.example && product.pricePence >= MIN_PRICE_PENCE));
   });
 
   it("filters by genre and price band", async () => {
@@ -110,6 +111,10 @@ describe("products API", () => {
     const body = await read(await app().fetch(new Request("https://shop.test/api/health"), {}));
     assert.equal(body.checkout, false);
     assert.equal(body.preview, true);
+    const catalogue = body.catalogue as { ok: boolean; count: number; minPricePence: number };
+    assert.equal(catalogue.ok, true);
+    assert.ok(catalogue.count > 0);
+    assert.ok(catalogue.minPricePence >= MIN_PRICE_PENCE);
   });
 });
 

@@ -90,7 +90,7 @@ Full rates and the returns wording are on the [Shipping](/shipping) page. For a 
 
 ## Browse the records
 
-The six Tangerine Dream titles, *E2-E4*, the Kraftwerk 12-inch and the other albums above were all on the 30 November 2026 eBay list. They also sit in the Stratosfear shop, alongside the rest of those 855 used records — LPs, 12-inch singles, and a small number of 7-inch items, from £10.
+The six Tangerine Dream titles, *E2-E4*, the Kraftwerk 12-inch and the other albums above were all on the 30 November 2026 eBay list. They also sit in the Stratosfear shop, alongside the rest of those 855 used records — LPs, 12-inch singles, and a small number of 7-inch items, from £9.95.
 
 If you are shopping from the East Midlands, start with the swipe view in the [shop](/shop), or come and collect in Mansfield. If a copy has already sold, it will not be offered again as the same listing.
 
